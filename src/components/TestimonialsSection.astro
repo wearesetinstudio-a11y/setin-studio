@@ -12,7 +12,7 @@ const testimonials = [
 		name: 'Nedelka Velasco',
 		role: 'CEO of NRV',
 		logo: '/logos/nrv.svg',
-		logoHeight: 38,
+		logoHeight: 34,
 		logoName: 'NRV Control Systems',
 	},
 	{
@@ -21,7 +21,7 @@ const testimonials = [
 		name: 'Karen Núñez',
 		role: 'CEO of See More Logistics',
 		logo: '/logos/see-more.svg',
-		logoHeight: 42,
+		logoHeight: 32,
 		logoName: 'See More Logistics',
 	},
 	{
@@ -30,7 +30,7 @@ const testimonials = [
 		name: 'Thays Ríos Gun',
 		role: 'Owner of TRG',
 		logo: '/logos/trg.svg',
-		logoHeight: 48,
+		logoHeight: 44,
 		logoName: 'TRG Abogada',
 	},
 	{
@@ -39,7 +39,7 @@ const testimonials = [
 		name: 'Andrea Vega Alvarado',
 		role: 'Founder of Mexi Munchies',
 		logo: '/logos/meximunchies.svg',
-		logoHeight: 48,
+		logoHeight: 40,
 		logoName: 'Mexi Munchies',
 	},
 	{
@@ -48,72 +48,131 @@ const testimonials = [
 		name: 'Sergio Vega Alvarado',
 		role: 'Founder of Snacks Lovers PTY',
 		logo: '/logos/snacks-lovers.svg',
-		logoHeight: 48,
+		logoHeight: 42,
 		logoName: 'Snacks Lovers',
-	},
+	}
 ].map((item) => {
 	const alts = getClientLogoAlts(item.logoName);
 	return { ...item, logoAlts: alts, logoAltsJson: JSON.stringify(alts) };
 });
 
-const loopTestimonials = [...testimonials, ...testimonials];
+const total = testimonials.length;
+const first = testimonials[0];
+const totalLabel = String(total).padStart(2, '0');
+const testimonialsJson = JSON.stringify(
+	testimonials.map(({ quote, name, role, logo, logoHeight, logoAlts }) => ({
+		quote,
+		name,
+		role,
+		logo,
+		logoHeight,
+		logoAlts,
+	})),
+);
 ---
 
-<section id="testimonials" class="relative z-20 bg-[#F5F5F5] px-[var(--page-gutter)] py-[var(--section-padding-y)] lg:pr-0">
-	<div class="grid gap-12 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:items-start lg:gap-20">
-		<div class="testimonials-intro">
-			<h2 id="testimonials-heading" class="testimonials-heading max-w-md uppercase leading-[1.15]">
-				<span class="testimonials-heading__line" data-reveal-line data-i18n="testimonials.heading1">{t(locale, 'testimonials.heading1')}</span>
-				<span class="testimonials-heading__line" data-reveal-line data-i18n="testimonials.heading2">{t(locale, 'testimonials.heading2')}</span>
-			</h2>
-			<p
-				class="body-txt-1 testimonials-description mt-6 max-w-md leading-relaxed text-black/55"
-				data-i18n="testimonials.description"
+<section
+	id="testimonials"
+	class="testimonials relative z-20 bg-[#F5F5F5] px-[var(--page-gutter)] py-[var(--section-padding-y)]"
+	data-testimonials={testimonialsJson}
+>
+	<div class="testimonials-layout">
+		<h2 id="testimonials-heading" class="testimonials-heading uppercase leading-[1.15]">
+			<span class="testimonials-heading__line" data-reveal-line data-i18n="testimonials.heading1"
+				>{t(locale, 'testimonials.heading1')}</span
 			>
-				{t(locale, 'testimonials.description')}
+			<span class="testimonials-heading__line" data-reveal-line data-i18n="testimonials.heading2"
+				>{t(locale, 'testimonials.heading2')}</span
+			>
+		</h2>
+
+		<div class="testimonials-nav" role="group" aria-label="Review navigation">
+			<div class="testimonials-nav__arrows">
+				<button
+					type="button"
+					class="testimonials-nav__btn"
+					data-testimonials-prev
+					aria-label={t(locale, 'testimonials.prev')}
+					data-i18n-aria="testimonials.prev"
+				>
+					<img
+						src="/icons/simple-arrow.svg"
+						alt=""
+						width="22"
+						height="18"
+						class="testimonials-nav__arrow testimonials-nav__arrow--prev"
+						aria-hidden="true"
+						decoding="async"
+					/>
+				</button>
+				<button
+					type="button"
+					class="testimonials-nav__btn"
+					data-testimonials-next
+					aria-label={t(locale, 'testimonials.next')}
+					data-i18n-aria="testimonials.next"
+				>
+					<img
+						src="/icons/simple-arrow.svg"
+						alt=""
+						width="22"
+						height="18"
+						class="testimonials-nav__arrow"
+						aria-hidden="true"
+						decoding="async"
+					/>
+				</button>
+			</div>
+			<p class="testimonials-nav__counter" aria-live="polite">
+				<span data-testimonials-current>01</span>
+				<span class="testimonials-nav__counter-sep"> / </span>
+				<span data-testimonials-total>{totalLabel}</span>
 			</p>
 		</div>
 
-		<div class="testimonials-scroll min-w-0">
-			<div id="testimonials-viewport" class="testimonials-scroll__viewport" aria-live="off">
-				<div id="testimonials-track" class="testimonials-scroll__track">
-					{
-						loopTestimonials.map((testimonial, index) => (
-							<article class="testimonial-card" data-testimonial-index={index % testimonials.length}>
-								<p class="body-txt-1 testimonial-card__quote">{testimonial.quote}</p>
+		<figure class="testimonials-figure" aria-live="polite">
+			<blockquote class="testimonials-quote" data-testimonials-quote>
+				{first.quote}
+			</blockquote>
 
-								<div class="testimonial-card__footer mt-auto pt-10">
-									<img
-										src={testimonial.logo}
-										alt={index < testimonials.length ? testimonial.logoAlts.en : ''}
-										width="205"
-										height={testimonial.logoHeight}
-										style={`max-height: ${testimonial.logoHeight}px`}
-										class="testimonial-card__logo h-auto w-auto max-w-[9.5rem] shrink-0 object-contain object-left"
-										data-alts={index < testimonials.length ? testimonial.logoAltsJson : undefined}
-										aria-hidden={index >= testimonials.length ? 'true' : undefined}
-									/>
-									<span
-										class="testimonial-card__divider h-10 w-px shrink-0 bg-black/10"
-										aria-hidden="true"
-									/>
-									<div>
-										<p class="testimonial-card__name uppercase">{testimonial.name}</p>
-										<p class="testimonial-card__role mt-1 uppercase">{testimonial.role}</p>
-									</div>
-								</div>
-							</article>
-						))
-					}
+			<figcaption class="testimonials-attribution" data-testimonials-attribution>
+				<img
+					src={first.logo}
+					alt={first.logoAlts.en}
+					width="205"
+					height={first.logoHeight}
+					style={`--logo-h: ${first.logoHeight}px`}
+					class="testimonials-attribution__logo"
+					data-testimonials-logo
+					data-alts={first.logoAltsJson}
+					decoding="async"
+				/>
+				<span class="testimonials-attribution__divider" aria-hidden="true"></span>
+				<div class="testimonials-attribution__meta">
+					<p class="testimonials-attribution__name" data-testimonials-name>{first.name}</p>
+					<p class="testimonials-attribution__role" data-testimonials-role>{first.role}</p>
 				</div>
-			</div>
-		</div>
+			</figcaption>
+		</figure>
 	</div>
 </section>
 
 <style is:global>
+	.testimonials-layout {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		grid-template-areas:
+			'heading nav'
+			'figure figure';
+		gap: 2.5rem 1rem;
+		align-items: center;
+	}
+
 	.testimonials-heading {
+		grid-area: heading;
 		color: #000000;
+		max-width: 22rem;
+		padding-right: 0.75rem;
 	}
 
 	.testimonials-heading__line {
@@ -130,98 +189,290 @@ const loopTestimonials = [...testimonials, ...testimonials];
 		color: #000000;
 	}
 
-	.testimonials-scroll__viewport {
-		position: relative;
-		overflow: hidden;
-		border-left: 1px solid rgba(0, 0, 0, 0.12);
-		padding-left: 1.25rem;
-		cursor: grab;
-		touch-action: pan-y;
-	}
-
-	.testimonials-scroll__viewport.is-dragging {
-		cursor: grabbing;
-		user-select: none;
-	}
-
-	.testimonials-scroll__track {
+	.testimonials-nav {
+		grid-area: nav;
 		display: flex;
-		width: max-content;
-		gap: 1.25rem;
-	}
-
-	.testimonial-card {
-		display: flex;
-		width: 22.5rem;
-		min-height: 26rem;
-		flex-shrink: 0;
 		flex-direction: column;
-		background-color: #ffffff;
-		padding: 2.5rem;
+		align-items: center;
+		justify-content: center;
+		gap: 0.75rem;
 	}
 
-	.testimonial-card__quote {
-		font-weight: 500;
-		line-height: 1.5;
-		color: rgba(0, 0, 0, 0.82);
-	}
-
-	.testimonial-card__footer {
+	.testimonials-nav__arrows {
 		display: flex;
 		align-items: center;
-		gap: 1.25rem;
+		gap: 0.5rem;
+		order: 1;
 	}
 
-	.testimonial-card__logo {
-		filter: brightness(0);
-		opacity: 0.22;
-	}
-
-	.testimonial-card__name {
-		font-size: 0.875rem;
-		font-weight: 600;
-		line-height: 1.3;
-		color: rgba(0, 0, 0, 0.45);
-	}
-
-	.testimonial-card__role {
-		font-size: 0.75rem;
+	.testimonials-nav__counter {
+		order: 2;
+		margin: 0;
+		font-size: 1.125rem;
 		font-weight: 500;
-		line-height: 1.3;
-		color: rgba(0, 0, 0, 0.3);
+		letter-spacing: 0.02em;
+		color: rgba(0, 0, 0, 0.35);
+		font-variant-numeric: tabular-nums;
+		text-align: center;
 	}
 
-	@media (max-width: 767px) {
-		.testimonial-card {
-			width: 18.5rem;
-			min-height: 18rem;
-			padding: 1.5rem;
+	.testimonials-nav__btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 3rem;
+		height: 3rem;
+		padding: 0;
+		border: 0;
+		background: #ffffff;
+		color: #0a0a0b;
+		cursor: pointer;
+		transition:
+			transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+			background-color 0.25s ease;
+	}
+
+	.testimonials-nav__btn:focus-visible {
+		outline: 2px solid #0a0a0b;
+		outline-offset: 3px;
+		background-color: #e8e8e8;
+	}
+
+	.testimonials-nav__arrow {
+		display: block;
+		width: auto;
+		height: 0.9rem;
+		flex-shrink: 0;
+		filter: brightness(0);
+		transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	.testimonials-nav__arrow--prev {
+		transform: scaleX(-1);
+	}
+
+	.testimonials-nav__btn:focus-visible .testimonials-nav__arrow:not(.testimonials-nav__arrow--prev) {
+		transform: translateX(4px);
+	}
+
+	.testimonials-nav__btn:focus-visible .testimonials-nav__arrow--prev {
+		transform: scaleX(-1) translateX(4px);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.testimonials-nav__btn:hover {
+			background-color: #e8e8e8;
 		}
 
-		.testimonial-card__footer {
-			flex-direction: column;
-			align-items: flex-start;
-			gap: 0.75rem;
-			padding-top: 1.5rem;
+		.testimonials-nav__btn:hover .testimonials-nav__arrow:not(.testimonials-nav__arrow--prev) {
+			transform: translateX(4px);
 		}
 
-		.testimonial-card__divider {
-			display: none;
+		.testimonials-nav__btn:hover .testimonials-nav__arrow--prev {
+			transform: scaleX(-1) translateX(4px);
 		}
 
-		.testimonial-card__logo {
-			max-width: 7.5rem;
+		.testimonials-nav__btn:active {
+			transform: scale(0.96);
+			background-color: #dedede;
+		}
+	}
+
+	@media (hover: none), (pointer: coarse) {
+		.testimonials-nav__btn:active {
+			transform: scale(0.96);
+			background-color: #e8e8e8;
+		}
+
+		.testimonials-nav__btn:active .testimonials-nav__arrow:not(.testimonials-nav__arrow--prev) {
+			transform: translateX(4px);
+		}
+
+		.testimonials-nav__btn:active .testimonials-nav__arrow--prev {
+			transform: scaleX(-1) translateX(4px);
+		}
+	}
+
+	.testimonials-figure {
+		grid-area: figure;
+		align-self: start;
+		margin: 0;
+		min-width: 0;
+	}
+
+	.testimonials-figure.is-leaving .testimonials-quote,
+	.testimonials-figure.is-leaving .testimonials-attribution {
+		opacity: 0;
+		transition:
+			opacity 0.2s ease;
+	}
+
+	.testimonials-quote {
+		margin: 0;
+		font-size: 1.2rem;
+		font-weight: 500;
+		letter-spacing: var(--letter-spacing-body);
+		line-height: 1.55;
+		color: rgba(0, 0, 0, 0.72);
+		max-width: 42rem;
+	}
+
+	.testimonials-quote__line {
+		display: block;
+		overflow: hidden;
+	}
+
+	.testimonials-quote__line-inner {
+		display: block;
+		transform: translate3d(0, 110%, 0);
+		transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+		transition-delay: calc(var(--line-i, 0) * 70ms);
+	}
+
+	.testimonials-quote.is-revealed .testimonials-quote__line-inner {
+		transform: translate3d(0, 0, 0);
+	}
+
+	.testimonials-attribution {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 1.25rem;
+		margin-top: 2.5rem;
+		opacity: 0;
+		transform: translate3d(0, 0.6rem, 0);
+		transition:
+			opacity 0.45s ease,
+			transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+		transition-delay: 0ms;
+	}
+
+	.testimonials-attribution.is-revealed {
+		opacity: 1;
+		transform: translate3d(0, 0, 0);
+	}
+
+	.testimonials-attribution__logo {
+		display: block;
+		width: auto;
+		height: auto;
+		max-width: 8.5rem;
+		max-height: calc(var(--logo-h, 36px) * 0.85);
+		object-fit: contain;
+		object-position: left center;
+		filter: brightness(0);
+		opacity: 0.28;
+	}
+
+	.testimonials-attribution__divider {
+		display: none;
+		width: 1px;
+		height: 2.75rem;
+		flex-shrink: 0;
+		background: rgba(0, 0, 0, 0.12);
+	}
+
+	.testimonials-attribution__name {
+		margin: 0;
+		font-size: 1.0625rem;
+		font-weight: 400;
+		line-height: 1.3;
+		color: #0a0a0b;
+	}
+
+	.testimonials-attribution__role {
+		margin: 0.3rem 0 0;
+		font-size: 0.9375rem;
+		font-weight: 500;
+		line-height: 1.35;
+		color: rgba(0, 0, 0, 0.4);
+	}
+
+	@media (min-width: 1024px) {
+		.testimonials-layout {
+			grid-template-columns: auto minmax(0, 1fr) minmax(0, 36rem) auto;
+			grid-template-areas: 'heading . figure nav';
+			column-gap: 1.25rem;
+			row-gap: 4rem;
+			align-items: start;
+		}
+
+		.testimonials-heading {
+			max-width: 18rem;
+		}
+
+		.testimonials-figure {
+			padding-right: 3.5rem;
+		}
+
+		.testimonials-nav {
+			gap: 0.85rem;
+			padding-top: 0.15rem;
+		}
+
+		.testimonials-nav__counter {
+			font-size: 1.25rem;
+		}
+
+		.testimonials-quote {
+			font-size: 1.45rem;
+			line-height: 1.5;
+			max-width: none;
+		}
+
+		.testimonials-attribution {
+			flex-direction: row;
+			align-items: center;
+			gap: 1.5rem;
+			margin-top: 3rem;
+		}
+
+		.testimonials-attribution__logo {
+			max-width: 10.5rem;
+			max-height: var(--logo-h, 40px);
+		}
+
+		.testimonials-attribution__divider {
+			display: block;
+		}
+
+		.testimonials-attribution__name {
+			font-size: 1.125rem;
+		}
+
+		.testimonials-attribution__role {
+			font-size: 1rem;
 		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.testimonials-scroll__viewport {
-			cursor: default;
+		.testimonials-figure.is-leaving .testimonials-quote,
+		.testimonials-figure.is-leaving .testimonials-attribution,
+		.testimonials-quote__line-inner,
+		.testimonials-attribution,
+		.testimonials-nav__btn,
+		.testimonials-nav__arrow {
+			transition: none;
+			transform: none;
+			opacity: 1;
+		}
+
+		.testimonials-nav__arrow--prev {
+			transform: scaleX(-1);
 		}
 	}
 </style>
 
 <script>
+	type TestimonialItem = {
+		quote: string;
+		name: string;
+		role: string;
+		logo: string;
+		logoHeight: number;
+		logoAlts: { en: string; pl?: string; es?: string };
+	};
+
 	function wrapLetters(element: HTMLElement) {
 		const text = element.textContent ?? '';
 		element.textContent = '';
@@ -280,153 +531,250 @@ const loopTestimonials = [...testimonials, ...testimonials];
 		window.addEventListener('resize', updateTestimonialsHeadingReveal, { passive: true });
 	}
 
-	function initTestimonialsMarquee() {
-		const viewport = document.getElementById('testimonials-viewport');
-		const track = document.getElementById('testimonials-track');
+	function padIndex(index: number) {
+		return String(index + 1).padStart(2, '0');
+	}
 
-		if (!viewport || !track || viewport.dataset.marqueeInit === 'true') return;
+	function buildQuoteLines(quoteEl: HTMLElement, text: string) {
+		quoteEl.classList.remove('is-revealed');
+		quoteEl.textContent = '';
 
-		viewport.dataset.marqueeInit = 'true';
+		const measure = document.createElement('span');
+		measure.setAttribute('aria-hidden', 'true');
+		measure.style.display = 'inline';
+		quoteEl.appendChild(measure);
 
-		const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-		const baseSpeed = 0.45;
-		const hoverSpeed = 0.07;
-		let offset = 0;
-		let loopWidth = 0;
-		let isDragging = false;
-		let isHovered = false;
-		let dragStartX = 0;
-		let dragStartOffset = 0;
-		let resumeAt = 0;
-		let rafId = 0;
-		let isVisible = false;
+		const tokens = text.split(/(\s+)/).filter((token) => token.length > 0);
+		const wordSpans: HTMLSpanElement[] = [];
 
-		function normalizeOffset() {
-			if (loopWidth <= 0) return;
-
-			while (offset >= 0) offset -= loopWidth;
-			while (offset < -loopWidth) offset += loopWidth;
+		for (const token of tokens) {
+			const span = document.createElement('span');
+			span.textContent = token;
+			measure.appendChild(span);
+			wordSpans.push(span);
 		}
 
-		function applyTransform() {
-			track.style.transform = `translate3d(${offset}px, 0, 0)`;
-		}
+		const lines: string[] = [];
+		let currentLine = '';
+		let currentTop: number | null = null;
 
-		function measureLoop() {
-			loopWidth = track.scrollWidth / 2;
-			normalizeOffset();
-			applyTransform();
-		}
+		for (const span of wordSpans) {
+			const top = span.offsetTop;
+			const value = span.textContent ?? '';
 
-		function tick() {
-			if (isVisible && !isDragging && !reducedMotion && Date.now() >= resumeAt) {
-				const speed = isHovered ? hoverSpeed : baseSpeed;
-				offset += speed;
-				normalizeOffset();
-				applyTransform();
-			}
-
-			if (isVisible || isDragging) {
-				rafId = requestAnimationFrame(tick);
+			if (currentTop === null || Math.abs(top - currentTop) <= 1) {
+				currentLine += value;
+				currentTop = top;
 			} else {
-				rafId = 0;
-				track.style.willChange = '';
+				lines.push(currentLine);
+				currentLine = value;
+				currentTop = top;
 			}
 		}
 
-		function startLoop() {
-			if (!rafId) {
-				track.style.willChange = 'transform';
-				rafId = requestAnimationFrame(tick);
+		if (currentLine) lines.push(currentLine);
+
+		quoteEl.textContent = '';
+
+		lines.forEach((lineText, lineIndex) => {
+			const line = document.createElement('span');
+			line.className = 'testimonials-quote__line';
+			line.style.setProperty('--line-i', String(lineIndex));
+
+			const inner = document.createElement('span');
+			inner.className = 'testimonials-quote__line-inner';
+			inner.textContent = lineText;
+			line.appendChild(inner);
+			quoteEl.appendChild(line);
+		});
+
+		return lines.length;
+	}
+
+	function initTestimonialsCarousel() {
+		const section = document.getElementById('testimonials');
+		if (!section || section.dataset.carouselInit === 'true') return;
+
+		const raw = section.dataset.testimonials;
+		if (!raw) return;
+
+		let items: TestimonialItem[] = [];
+		try {
+			items = JSON.parse(raw) as TestimonialItem[];
+		} catch {
+			return;
+		}
+
+		if (!items.length) return;
+
+		section.dataset.carouselInit = 'true';
+
+		const figure = section.querySelector('.testimonials-figure') as HTMLElement | null;
+		const quoteEl = section.querySelector('[data-testimonials-quote]') as HTMLElement | null;
+		const attributionEl = section.querySelector(
+			'[data-testimonials-attribution]',
+		) as HTMLElement | null;
+		const nameEl = section.querySelector('[data-testimonials-name]') as HTMLElement | null;
+		const roleEl = section.querySelector('[data-testimonials-role]') as HTMLElement | null;
+		const logoEl = section.querySelector('[data-testimonials-logo]') as HTMLImageElement | null;
+		const currentEl = section.querySelector('[data-testimonials-current]') as HTMLElement | null;
+		const prevBtn = section.querySelector('[data-testimonials-prev]') as HTMLButtonElement | null;
+		const nextBtn = section.querySelector('[data-testimonials-next]') as HTMLButtonElement | null;
+
+		if (
+			!figure ||
+			!quoteEl ||
+			!attributionEl ||
+			!nameEl ||
+			!roleEl ||
+			!logoEl ||
+			!currentEl ||
+			!prevBtn ||
+			!nextBtn
+		) {
+			return;
+		}
+
+		let index = 0;
+		let isAnimating = false;
+		let revealTimer = 0;
+		let resizeTimer = 0;
+		const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		const lineStaggerMs = 70;
+		const lineDurationMs = 550;
+
+		function applyMeta(item: TestimonialItem) {
+			nameEl!.textContent = item.name;
+			roleEl!.textContent = item.role;
+			logoEl!.src = item.logo;
+			logoEl!.alt = item.logoAlts.en ?? '';
+			logoEl!.style.setProperty('--logo-h', `${item.logoHeight}px`);
+			logoEl!.setAttribute('height', String(item.logoHeight));
+			logoEl!.dataset.alts = JSON.stringify(item.logoAlts);
+			currentEl!.textContent = padIndex(index);
+		}
+
+		function lockFigureHeight() {
+			quoteEl!.style.minHeight = '';
+			figure!.style.minHeight = '';
+
+			const previousVisibility = figure!.style.visibility;
+			figure!.style.visibility = 'hidden';
+
+			let tallest = 0;
+			for (const item of items) {
+				applyMeta(item);
+				buildQuoteLines(quoteEl!, item.quote);
+				quoteEl!.classList.add('is-revealed');
+				attributionEl!.classList.add('is-revealed');
+				tallest = Math.max(tallest, figure!.getBoundingClientRect().height);
 			}
+
+			figure!.style.visibility = previousVisibility;
+			figure!.style.minHeight = tallest > 0 ? `${Math.ceil(tallest)}px` : '';
 		}
 
-		function scheduleResume() {
-			resumeAt = Date.now() + 2000;
-		}
+		function revealQuote(animate: boolean) {
+			figure!.classList.remove('is-leaving');
+			const lineCount = quoteEl!.querySelectorAll('.testimonials-quote__line').length;
 
-		function onPointerDown(event: PointerEvent) {
-			if (reducedMotion) return;
-
-			isDragging = true;
-			dragStartX = event.clientX;
-			dragStartOffset = offset;
-			resumeAt = Number.POSITIVE_INFINITY;
-			viewport.classList.add('is-dragging');
-			viewport.setPointerCapture(event.pointerId);
-		}
-
-		function onPointerMove(event: PointerEvent) {
-			if (!isDragging) return;
-
-			offset = dragStartOffset + (event.clientX - dragStartX);
-			normalizeOffset();
-			applyTransform();
-			startLoop();
-		}
-
-		function onPointerUp(event: PointerEvent) {
-			if (!isDragging) return;
-
-			isDragging = false;
-			viewport.classList.remove('is-dragging');
-
-			if (viewport.hasPointerCapture(event.pointerId)) {
-				viewport.releasePointerCapture(event.pointerId);
+			if (!animate || reducedMotion) {
+				quoteEl!.classList.add('is-revealed');
+				attributionEl!.style.transitionDelay = '0ms';
+				attributionEl!.classList.add('is-revealed');
+				isAnimating = false;
+				return;
 			}
 
-			scheduleResume();
-		}
+			void quoteEl!.offsetWidth;
+			quoteEl!.classList.add('is-revealed');
 
-		function onMouseEnter() {
-			isHovered = true;
-		}
+			const attributionDelay = Math.max(140, (lineCount - 1) * lineStaggerMs + 180);
+			attributionEl!.style.transitionDelay = `${attributionDelay}ms`;
+			attributionEl!.classList.add('is-revealed');
 
-		function onMouseLeave() {
-			isHovered = false;
-		}
-
-		measureLoop();
-		viewport.addEventListener('pointerdown', onPointerDown);
-		viewport.addEventListener('pointermove', onPointerMove);
-		viewport.addEventListener('pointerup', onPointerUp);
-		viewport.addEventListener('pointercancel', onPointerUp);
-		viewport.addEventListener('mouseenter', onMouseEnter);
-		viewport.addEventListener('mouseleave', onMouseLeave);
-		window.addEventListener('resize', measureLoop, { passive: true });
-
-		const testimonialsSection = document.getElementById('testimonials');
-		if (testimonialsSection) {
-			const visibilityObserver = new IntersectionObserver(
-				(entries) => {
-					for (const entry of entries) {
-						isVisible = entry.isIntersecting;
-						if (isVisible) startLoop();
-					}
+			window.clearTimeout(revealTimer);
+			revealTimer = window.setTimeout(
+				() => {
+					isAnimating = false;
 				},
-				{ threshold: 0, rootMargin: '100px 0px' },
+				attributionDelay + lineDurationMs,
 			);
-			visibilityObserver.observe(testimonialsSection);
 		}
 
-		offset = -loopWidth;
-		applyTransform();
+		function showItem(item: TestimonialItem, animate: boolean) {
+			applyMeta(item);
+			buildQuoteLines(quoteEl!, item.quote);
 
-		return () => {
-			cancelAnimationFrame(rafId);
-			window.removeEventListener('resize', measureLoop);
-			viewport.removeEventListener('pointerdown', onPointerDown);
-			viewport.removeEventListener('pointermove', onPointerMove);
-			viewport.removeEventListener('pointerup', onPointerUp);
-			viewport.removeEventListener('pointercancel', onPointerUp);
-			viewport.removeEventListener('mouseenter', onMouseEnter);
-			viewport.removeEventListener('mouseleave', onMouseLeave);
-		};
+			if (!animate || reducedMotion) {
+				revealQuote(false);
+				return;
+			}
+
+			requestAnimationFrame(() => revealQuote(true));
+		}
+
+		function goTo(nextIndex: number) {
+			if (isAnimating || !items.length) return;
+
+			const wrapped = ((nextIndex % items.length) + items.length) % items.length;
+			if (wrapped === index) return;
+
+			index = wrapped;
+			const item = items[index];
+
+			if (reducedMotion) {
+				showItem(item, false);
+				return;
+			}
+
+			isAnimating = true;
+			attributionEl!.style.transitionDelay = '0ms';
+			figure!.classList.add('is-leaving');
+
+			window.setTimeout(() => {
+				attributionEl!.classList.remove('is-revealed');
+				quoteEl!.classList.remove('is-revealed');
+				showItem(item, true);
+			}, 200);
+		}
+
+		function refreshLayout(animateCurrent = false) {
+			lockFigureHeight();
+			showItem(items[index], animateCurrent);
+		}
+
+		refreshLayout(false);
+
+		prevBtn.addEventListener('click', () => goTo(index - 1));
+		nextBtn.addEventListener('click', () => goTo(index + 1));
+
+		section.addEventListener('keydown', (event) => {
+			if (event.key === 'ArrowLeft') {
+				event.preventDefault();
+				goTo(index - 1);
+			} else if (event.key === 'ArrowRight') {
+				event.preventDefault();
+				goTo(index + 1);
+			}
+		});
+
+		window.addEventListener(
+			'resize',
+			() => {
+				window.clearTimeout(resizeTimer);
+				resizeTimer = window.setTimeout(() => {
+					if (isAnimating) return;
+					refreshLayout(false);
+				}, 120);
+			},
+			{ passive: true },
+		);
 	}
 
 	function initTestimonialsSection() {
 		initTestimonialsHeadingReveal();
-		initTestimonialsMarquee();
+		initTestimonialsCarousel();
 	}
 
 	if (document.readyState === 'loading') {

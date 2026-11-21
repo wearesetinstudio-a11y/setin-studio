@@ -95,7 +95,7 @@ blockquote,
 .project-overview__text,
 .project-content-block__text,
 .project-case-section__text,
-.testimonial-card__quote {
+.testimonials-quote {
 	letter-spacing: var(--letter-spacing-body);
 	font-size: var(--body-txt-1-size);
 }
@@ -161,7 +161,7 @@ label,
 	}
 }
 
-/* Subtitle 1 â€” e.g. â€śOur storyâ€ť */
+/* Subtitle 1 — e.g. “Our story” */
 .text-subtitle-1,
 .about-visual__eyebrow {
 	font-weight: 600;

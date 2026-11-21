@@ -67,11 +67,13 @@ export const dictionaries: Record<Locale, Dictionary> = {
 		'testimonials.heading2': 'of clients',
 		'testimonials.description':
 			'Every digital landmark we create is a result of deep trust and precise execution.',
+		'testimonials.prev': 'Previous review',
+		'testimonials.next': 'Next review',
 
 		'contact.heading': 'Start your legacy',
 		'contact.description':
 			"Every great brand begins with a single conversation. Whether you're building from the ground up or redefining your edge, let's create something that lasts.",
-		'contact.email': 'Send us e-mail',
+		'contact.email': 'Work with us',
 		'contact.modal.title': 'Get in touch',
 		'contact.modal.firstName': 'First name',
 		'contact.modal.secondName': 'Second name',
@@ -241,11 +243,13 @@ export const dictionaries: Record<Locale, Dictionary> = {
 		'testimonials.heading2': 'klientów',
 		'testimonials.description':
 			'Każdy cyfrowy punkt orientacyjny, który tworzymy, jest wynikiem głębokiego zaufania i precyzyjnej realizacji.',
+		'testimonials.prev': 'Poprzednia opinia',
+		'testimonials.next': 'Następna opinia',
 
 		'contact.heading': 'Zacznij dziedzictwo',
 		'contact.description':
 			'Każda wielka marka zaczyna się od jednej rozmowy. Niezależnie czy budujesz od zera, czy redefiniujesz swoją przewagę — stwórzmy coś, co przetrwa.',
-		'contact.email': 'Napisz e-mail',
+		'contact.email': 'Napisz do nas',
 		'contact.modal.title': 'Napisz do nas',
 		'contact.modal.firstName': 'Imię',
 		'contact.modal.secondName': 'Nazwisko',
@@ -415,11 +419,13 @@ export const dictionaries: Record<Locale, Dictionary> = {
 		'testimonials.heading2': 'de los clientes',
 		'testimonials.description':
 			'Cada hito digital que creamos es resultado de una confianza profunda y una ejecución precisa.',
+		'testimonials.prev': 'Reseña anterior',
+		'testimonials.next': 'Reseña siguiente',
 
 		'contact.heading': 'Empieza tu legado',
 		'contact.description':
 			'Toda gran marca comienza con una sola conversación. Ya sea que construyas desde cero o redefines tu ventaja, creemos algo que dure.',
-		'contact.email': 'Envíanos un e-mail',
+		'contact.email': 'Contáctanos',
 		'contact.modal.title': 'Hablemos',
 		'contact.modal.firstName': 'Nombre',
 		'contact.modal.secondName': 'Apellido',

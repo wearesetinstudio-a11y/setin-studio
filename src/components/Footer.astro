@@ -137,10 +137,11 @@ function formatLocationTime(timeZone: string, date = new Date()) {
 				</p>
 
 				<div id="contact-email-wrap" class="contact-email-cta-wrap mt-8 w-full min-w-0 max-w-full md:mt-10 md:max-w-[22rem]">
-					<a
-						href={emailHref}
+					<button
+						type="button"
 						id="contact-email-cta"
-						class="contact-email-cta group relative box-border block w-full max-w-full px-5 py-5 md:px-8 md:py-6"
+						class="contact-email-cta group relative box-border block w-full max-w-full px-5 py-5 text-left md:px-8 md:py-6"
+						data-open-contact
 					>
 						<span class="contact-email-cta__inner relative z-10 flex w-full items-center justify-between">
 							<span class="contact-email-cta__label-wrap flex h-[1.5em] flex-col overflow-hidden">
@@ -168,7 +169,7 @@ function formatLocationTime(timeZone: string, date = new Date()) {
 								aria-hidden="true"
 							/>
 						</span>
-					</a>
+					</button>
 				</div>
 
 				<div class="contact-social mt-10 md:mt-12">
@@ -500,6 +501,11 @@ function formatLocationTime(timeZone: string, date = new Date()) {
 	}
 
 	.contact-email-cta {
+		appearance: none;
+		border: 0;
+		cursor: pointer;
+		font: inherit;
+		color: inherit;
 		background-color: rgba(255, 255, 255, 0.1);
 		max-width: 100%;
 		transition:
