@@ -63,9 +63,8 @@ const loopTestimonials = [...testimonials, ...testimonials];
 	<div class="grid gap-12 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:items-start lg:gap-20">
 		<div class="testimonials-intro">
 			<h2 id="testimonials-heading" class="testimonials-heading max-w-md uppercase leading-[1.15]">
-				<span data-reveal-line data-i18n="testimonials.heading1">{t(locale, 'testimonials.heading1')}</span>
-				<br />
-				<span data-reveal-line data-i18n="testimonials.heading2">{t(locale, 'testimonials.heading2')}</span>
+				<span class="testimonials-heading__line" data-reveal-line data-i18n="testimonials.heading1">{t(locale, 'testimonials.heading1')}</span>
+				<span class="testimonials-heading__line" data-reveal-line data-i18n="testimonials.heading2">{t(locale, 'testimonials.heading2')}</span>
 			</h2>
 			<p
 				class="body-txt-1 testimonials-description mt-6 max-w-md leading-relaxed text-black/55"
@@ -115,6 +114,11 @@ const loopTestimonials = [...testimonials, ...testimonials];
 <style is:global>
 	.testimonials-heading {
 		color: #000000;
+	}
+
+	.testimonials-heading__line {
+		display: block;
+		white-space: nowrap;
 	}
 
 	#testimonials-heading .reveal-char {

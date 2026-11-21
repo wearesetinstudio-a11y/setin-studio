@@ -122,8 +122,7 @@ button,
 label,
 .text-ui,
 .hero-headline,
-.about-hero__title,
-.project-hero__title {
+.about-hero__title {
 	font-weight: 600;
 }
 
@@ -142,23 +141,23 @@ label,
 	}
 
 	.about-hero__title {
-		font-size: 2.4rem;
+		font-size: 2.75rem;
 	}
 }
 
-/* H3 â€” project hero headline */
+/* H3 — project hero headline */
 .text-h3,
 .project-hero__title {
-	font-weight: 600;
+	font-weight: 500;
 	line-height: 1.18;
 	letter-spacing: -0.01em;
-	font-size: 2.75rem;
+	font-size: 3.5rem;
 }
 
 @media (max-width: 767px) {
 	.text-h3,
 	.project-hero__title {
-		font-size: 2rem;
+		font-size: 2.5rem;
 	}
 }
 
@@ -179,17 +178,32 @@ label,
 	}
 }
 
-/* Subtitle 2 â€” section headings (home + project sections) */
+/* Subtitle 2 — section headings (match “Our story” size + weight) */
 .text-subtitle-2,
 .clients-heading,
 .projects-heading,
 .testimonials-heading,
 .contact-heading,
-.about-content__heading,
 .about-studio-intro__heading,
-.project-content-block__heading,
-.project-overview__heading,
 .section-headline {
+	font-weight: 600;
+	text-transform: uppercase;
+	line-height: 1.12;
+	letter-spacing: -0.01em;
+	font-size: 3rem;
+}
+
+.project-overview__heading,
+.project-content-block__heading {
+	font-weight: 500;
+	text-transform: none;
+	line-height: 1.12;
+	letter-spacing: -0.01em;
+	font-size: 2.4rem;
+}
+
+/* About belief line — keep previous smaller size */
+.about-content__heading {
 	font-weight: 600;
 	text-transform: uppercase;
 	line-height: 1.12;
@@ -203,17 +217,23 @@ label,
 	.projects-heading,
 	.testimonials-heading,
 	.contact-heading,
-	.about-content__heading,
 	.about-studio-intro__heading,
-	.project-content-block__heading,
-	.project-overview__heading,
 	.section-headline {
+		font-size: 2.2rem;
+	}
+
+	.project-overview__heading,
+	.project-content-block__heading {
+		font-size: 2rem;
+	}
+
+	.about-content__heading {
 		font-size: 1.5rem;
 	}
 }
 
 .project-card__title {
-	font-weight: 600;
+	font-weight: 500;
 }
 
 .clients-heading,

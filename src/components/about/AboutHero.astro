@@ -50,7 +50,7 @@ const foundersSrc1280 = withPublicAssetVersion('/images/brothers-intro-1280.webp
 	>
 		<h1
 			id="hero-headline"
-			class="about-hero__title about-hero-headline max-w-4xl uppercase text-setin-fg"
+			class="about-hero__title about-hero-headline uppercase text-setin-fg"
 			data-about-hero-headline
 			data-i18n="aboutPage.hero"
 		>
@@ -105,11 +105,19 @@ const foundersSrc1280 = withPublicAssetVersion('/images/brothers-intro-1280.webp
 
 	.about-hero__title {
 		line-height: 1.3;
+		max-width: 100%;
+		font-size: 2.75rem;
 	}
 
 	@media (min-width: 768px) {
 		.about-hero__title {
-			font-size: 3rem;
+			/* One line — scale down so it never clips inside the gutters */
+			font-size: min(4.5rem, calc((100vw - 2 * var(--page-gutter)) / 15));
+			white-space: nowrap;
+		}
+
+		.about-hero-headline .hero-reveal-line {
+			white-space: nowrap;
 		}
 	}
 

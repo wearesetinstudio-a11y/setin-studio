@@ -49,10 +49,9 @@ const logoRows = [
 
 <section id="clients-section" class="relative z-20 bg-[#0A0A0B] px-[var(--page-gutter)] py-[var(--section-padding-y)]">
 	<div class="grid gap-6 md:grid-cols-2 md:gap-16">
-		<h2 id="clients-heading" class="clients-heading max-w-sm uppercase leading-[1.15]">
-			<span data-reveal-line data-i18n="clients.heading1">{t(locale, 'clients.heading1')}</span>
-			<br />
-			<span data-reveal-line data-i18n="clients.heading2">{t(locale, 'clients.heading2')}</span>
+		<h2 id="clients-heading" class="clients-heading uppercase leading-[1.15]">
+			<span class="clients-heading__line" data-reveal-line data-i18n="clients.heading1">{t(locale, 'clients.heading1')}</span>
+			<span class="clients-heading__line" data-reveal-line data-i18n="clients.heading2">{t(locale, 'clients.heading2')}</span>
 		</h2>
 		<p class="body-txt-1 clients-description max-w-md leading-relaxed md:ml-auto" data-i18n="clients.description">{t(locale, 'clients.description')}</p>
 	</div>
@@ -91,6 +90,11 @@ const logoRows = [
 <style is:global>
 	.clients-heading {
 		line-height: 1.15;
+	}
+
+	.clients-heading__line {
+		display: block;
+		white-space: nowrap;
 	}
 
 	.clients-description {

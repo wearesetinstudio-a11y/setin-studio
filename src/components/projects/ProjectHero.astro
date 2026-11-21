@@ -12,7 +12,7 @@ const { heroImage = '', heroLines, client } = Astro.props;
 const locale = getLocaleFromPath(Astro.url.pathname);
 const heroIsVideo = /\.(mp4|webm)(\?|$)/i.test(heroImage);
 const heroVideoType = /\.webm(\?|$)/i.test(heroImage) ? 'video/webm' : 'video/mp4';
-const clientLabel = client.toUpperCase();
+const clientLabel = client;
 const heroRawText = heroLines.join('\n').trim();
 ---
 
@@ -72,7 +72,7 @@ const heroRawText = heroLines.join('\n').trim();
 			<div class="project-hero__title-wrap min-w-0 flex-1">
 				<h3
 					id="hero-headline"
-					class="project-hero__title project-hero-headline text-h3 w-full uppercase text-white"
+					class="project-hero__title project-hero-headline text-h3 w-full text-white"
 					data-project-hero-headline
 					data-raw-text={heroRawText}
 				>
@@ -85,7 +85,7 @@ const heroRawText = heroLines.join('\n').trim();
 					[<span data-i18n="project.client">{t(locale, 'project.client')}</span>]
 				</p>
 				<p
-					class="project-hero__client-name mt-3 font-semibold uppercase leading-[1.08] tracking-tight text-white"
+					class="project-hero__client-name mt-3 font-medium leading-[1.08] tracking-tight text-white"
 					data-project-field="client"
 				>
 					{clientLabel}

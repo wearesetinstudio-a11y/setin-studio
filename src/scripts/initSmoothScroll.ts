@@ -133,6 +133,7 @@ function initAnchorScrollClicks() {
 
 			const anchor = target.closest('a');
 			if (!(anchor instanceof HTMLAnchorElement)) return;
+			if (anchor.hasAttribute('data-open-contact')) return;
 
 			const hrefAttr = anchor.getAttribute('href');
 			if (!hrefAttr || !hrefAttr.includes('#')) return;

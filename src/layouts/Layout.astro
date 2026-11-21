@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import '../styles/page-transition.css';
 import CookieBanner from '../components/CookieBanner.astro';
+import ContactModal from '../components/ContactModal.astro';
 import { ClientRouter } from 'astro:transitions';
 import { t, type Locale } from '../i18n/dictionaries.ts';
 import {
@@ -358,6 +359,7 @@ const themeColorMapJson = JSON.stringify(themeColorMap).replace(/</g, '\\u003c')
 		</div>
 
 		<slot />
+		<ContactModal />
 		<CookieBanner />
 
 		<div id="site-cursor" class="site-cursor" aria-hidden="true" transition:persist="site-cursor">

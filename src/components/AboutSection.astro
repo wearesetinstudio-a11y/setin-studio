@@ -68,7 +68,7 @@ const foundersSrc1280 = withPublicAssetVersion('/images/brothers-intro-1280.webp
 		id="about-content"
 		class="about-content relative z-10 grid min-w-0 gap-6 bg-[#0A0A0B] px-[var(--page-gutter)] py-[var(--section-padding-y)] md:grid-cols-2 md:gap-20"
 	>
-		<h2 id="about-heading" class="about-content__heading min-w-0 w-full max-w-full uppercase leading-[1.15] md:max-w-lg">
+		<h2 id="about-heading" class="about-content__heading about-content__heading--sentence min-w-0 w-full max-w-full leading-[1.15] md:max-w-lg">
 			<span data-reveal-line data-i18n="about.heading">
 				{t(locale, 'about.heading')}
 			</span>
@@ -188,6 +188,11 @@ const foundersSrc1280 = withPublicAssetVersion('/images/brothers-intro-1280.webp
 		overflow-wrap: break-word;
 		line-height: 1.15;
 		max-width: 100%;
+	}
+
+	.about-content__heading.about-content__heading--sentence {
+		text-transform: none;
+		font-weight: 500;
 	}
 
 	@media (max-width: 767px) {

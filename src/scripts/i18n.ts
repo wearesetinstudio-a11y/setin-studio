@@ -171,9 +171,8 @@ export function applyTranslations(
 		const next = (titles[locale] || titles.en || '').trim();
 		if (!next) return;
 
-		const display = next.toUpperCase();
 		card.querySelectorAll('[data-project-title-text]').forEach((node) => {
-			node.textContent = display;
+			node.textContent = next;
 		});
 
 		let alts: Partial<Record<Locale, string>> = {};

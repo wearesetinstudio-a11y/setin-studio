@@ -9,7 +9,7 @@ const locale = getLocaleFromPath(Astro.url.pathname);
 	<div class="grid min-w-0 gap-6 md:grid-cols-2 md:gap-20 lg:gap-24">
 		<h2
 			id="about-studio-heading"
-			class="about-studio-intro__heading min-w-0 w-full max-w-full uppercase leading-[1.15] md:max-w-lg"
+			class="about-studio-intro__heading about-studio-intro__heading--sentence min-w-0 w-full max-w-full leading-[1.15] md:max-w-lg"
 		>
 			<span data-reveal-line data-i18n="aboutPage.introHeading">{t(locale, 'aboutPage.introHeading')}</span>
 		</h2>
@@ -26,6 +26,11 @@ const locale = getLocaleFromPath(Astro.url.pathname);
 		overflow-wrap: break-word;
 		line-height: 1.15;
 		max-width: 100%;
+	}
+
+	.about-studio-intro__heading.about-studio-intro__heading--sentence {
+		text-transform: none;
+		font-weight: 500;
 	}
 
 	.about-studio-intro__body {

@@ -63,8 +63,8 @@ export const dictionaries: Record<Locale, Dictionary> = {
 			'Our work is a mix of two worlds. We look at the human side of your business to understand your goals, and then we use high-end technology to make them real. Because we are brothers, we work as one. This means your project is always consistent, from the first sketch to the final line of code. We are here to help you grow and leave a mark on the digital world.',
 		'about.readMore': 'Read more about us',
 
-		'testimonials.heading1': 'What they say',
-		'testimonials.heading2': 'about the setin',
+		'testimonials.heading1': 'The Voice',
+		'testimonials.heading2': 'of clients',
 		'testimonials.description':
 			'Every digital landmark we create is a result of deep trust and precise execution.',
 
@@ -72,6 +72,15 @@ export const dictionaries: Record<Locale, Dictionary> = {
 		'contact.description':
 			"Every great brand begins with a single conversation. Whether you're building from the ground up or redefining your edge, let's create something that lasts.",
 		'contact.email': 'Send us e-mail',
+		'contact.modal.title': 'Get in touch',
+		'contact.modal.firstName': 'First name',
+		'contact.modal.secondName': 'Second name',
+		'contact.modal.contact': 'E-mail / WhatsApp number',
+		'contact.modal.message': 'Text message',
+		'contact.modal.send': 'Send message',
+		'contact.modal.footnote': 'We will respond in 24 hours',
+		'contact.modal.toast': 'We are in touch',
+		'contact.modal.close': 'Close',
 
 		'footer.sitemap': 'Sitemap',
 		'footer.services': 'Services',
@@ -228,8 +237,8 @@ export const dictionaries: Record<Locale, Dictionary> = {
 			'Nasza praca łączy dwa światy. Patrzymy na ludzką stronę Twojego biznesu, by zrozumieć cele, a potem używamy zaawansowanej technologii, by je zrealizować. Jesteśmy braćmi, więc działamy jako jeden zespół. Dzięki temu projekt jest spójny — od pierwszego szkicu po ostatnią linię kodu. Jesteśmy tu, by pomóc Ci rosnąć i zostawić ślad w cyfrowym świecie.',
 		'about.readMore': 'Więcej o nas',
 
-		'testimonials.heading1': 'Co mówią',
-		'testimonials.heading2': 'o setin',
+		'testimonials.heading1': 'Głos',
+		'testimonials.heading2': 'klientów',
 		'testimonials.description':
 			'Każdy cyfrowy punkt orientacyjny, który tworzymy, jest wynikiem głębokiego zaufania i precyzyjnej realizacji.',
 
@@ -237,6 +246,15 @@ export const dictionaries: Record<Locale, Dictionary> = {
 		'contact.description':
 			'Każda wielka marka zaczyna się od jednej rozmowy. Niezależnie czy budujesz od zera, czy redefiniujesz swoją przewagę — stwórzmy coś, co przetrwa.',
 		'contact.email': 'Napisz e-mail',
+		'contact.modal.title': 'Napisz do nas',
+		'contact.modal.firstName': 'Imię',
+		'contact.modal.secondName': 'Nazwisko',
+		'contact.modal.contact': 'E-mail / numer WhatsApp',
+		'contact.modal.message': 'Wiadomość',
+		'contact.modal.send': 'Wyślij wiadomość',
+		'contact.modal.footnote': 'Odpowiemy w ciągu 24 godzin',
+		'contact.modal.toast': 'Jesteśmy w kontakcie',
+		'contact.modal.close': 'Zamknij',
 
 		'footer.sitemap': 'Mapa strony',
 		'footer.services': 'Usługi',
@@ -393,8 +411,8 @@ export const dictionaries: Record<Locale, Dictionary> = {
 			'Nuestro trabajo une dos mundos. Miramos el lado humano de tu negocio para entender tus objetivos y luego usamos tecnología de alto nivel para hacerlos reales. Como somos hermanos, trabajamos como uno. Eso significa que tu proyecto siempre es coherente, desde el primer boceto hasta la última línea de código. Estamos aquí para ayudarte a crecer y dejar huella en el mundo digital.',
 		'about.readMore': 'Más sobre nosotros',
 
-		'testimonials.heading1': 'Lo que dicen',
-		'testimonials.heading2': 'sobre setin',
+		'testimonials.heading1': 'La voz',
+		'testimonials.heading2': 'de los clientes',
 		'testimonials.description':
 			'Cada hito digital que creamos es resultado de una confianza profunda y una ejecución precisa.',
 
@@ -402,6 +420,15 @@ export const dictionaries: Record<Locale, Dictionary> = {
 		'contact.description':
 			'Toda gran marca comienza con una sola conversación. Ya sea que construyas desde cero o redefines tu ventaja, creemos algo que dure.',
 		'contact.email': 'Envíanos un e-mail',
+		'contact.modal.title': 'Hablemos',
+		'contact.modal.firstName': 'Nombre',
+		'contact.modal.secondName': 'Apellido',
+		'contact.modal.contact': 'E-mail / número de WhatsApp',
+		'contact.modal.message': 'Mensaje',
+		'contact.modal.send': 'Enviar mensaje',
+		'contact.modal.footnote': 'Responderemos en 24 horas',
+		'contact.modal.toast': 'Estamos en contacto',
+		'contact.modal.close': 'Cerrar',
 
 		'footer.sitemap': 'Mapa del sitio',
 		'footer.services': 'Servicios',

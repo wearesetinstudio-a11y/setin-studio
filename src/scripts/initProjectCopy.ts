@@ -120,7 +120,7 @@ export function applyProjectCopy(locale: Locale) {
 
 	const clientName = document.querySelector<HTMLElement>('[data-project-field="client"]');
 	if (clientName && typeof copy.client === 'string' && copy.client) {
-		clientName.textContent = copy.client.toUpperCase();
+		clientName.textContent = copy.client;
 	}
 
 	document.querySelectorAll<HTMLElement>('[data-project-field]').forEach((element) => {

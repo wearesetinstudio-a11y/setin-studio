@@ -9,6 +9,7 @@ import '../styles/global.css';
 import '../styles/page-transition.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import ContactModal from '../components/ContactModal.astro';
 import { isLocale, type Locale } from '../i18n/dictionaries.ts';
 import { SITE_URL, htmlLang } from '../i18n/seo.ts';
 import { getSiteCounts } from '../utils/getSiteCounts.ts';
@@ -240,6 +241,7 @@ const ogUrl = `${SITE_URL}/pitches/${pitchSlug}`;
 				<Footer locale={locale} />
 			</div>
 		</div>
+		<ContactModal />
 
 		<div id="site-cursor" class="site-cursor" aria-hidden="true">
 			<span class="site-cursor__trail"></span>
