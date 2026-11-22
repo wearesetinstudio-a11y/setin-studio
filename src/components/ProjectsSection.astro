@@ -381,7 +381,7 @@ const filterCategories = standalone
 			const locale = getCursorLocale();
 			const fallback: Record<string, Record<string, string>> = {
 				en: { 'projects.view': 'view', 'projects.soon': 'soon' },
-				pl: { 'projects.view': 'zobacz', 'projects.soon': 'wkrótce' },
+				pl: { 'projects.view': 'zobacz', 'projects.soon': 'wkrÃ³tce' },
 				es: { 'projects.view': 'ver', 'projects.soon': 'pronto' },
 			};
 			cursorLabel.textContent = fallback[locale]?.[i18nKey] ?? fallback.en[i18nKey] ?? 'view';
@@ -602,7 +602,7 @@ const filterCategories = standalone
 				return;
 			}
 
-			// Filtered results fill left › right so a single card always starts on the left.
+			// Filtered results fill left -> right so a single card always starts on the left.
 			visible
 				.sort((a, b) => listOrderOf(a) - listOrderOf(b))
 				.forEach((item, index) => {
