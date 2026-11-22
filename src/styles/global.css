@@ -35,7 +35,7 @@
 	--color-setin-fg: #f5f5f5;
 	--color-setin-muted: #a3a3a3;
 	--color-setin-border: #2a2b2c;
-	--letter-spacing-body: 0;
+	--letter-spacing-body: -0.01em;
 	--letter-spacing-ui: -0.1px;
 	--page-gutter: 20px;
 	--section-padding-y: 100px;
@@ -93,7 +93,7 @@ blockquote,
 .testimonials-quote {
 	letter-spacing: var(--letter-spacing-body);
 	font-size: var(--body-txt-1-size);
-	font-weight: 600;
+	font-weight: 500;
 	line-height: 1.4;
 }
 
