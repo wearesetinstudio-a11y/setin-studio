@@ -37,7 +37,7 @@
 	--color-setin-border: #2a2b2c;
 	--letter-spacing-body: 0;
 	--letter-spacing-ui: -0.1px;
-	--page-gutter: 16px;
+	--page-gutter: 20px;
 	--section-padding-y: 100px;
 	--band-padding-y: 80px;
 	--body-txt-1-size: 1.2rem;
@@ -94,6 +94,7 @@ blockquote,
 	letter-spacing: var(--letter-spacing-body);
 	font-size: var(--body-txt-1-size);
 	font-weight: 600;
+	line-height: 1.4;
 }
 
 /* Light surfaces: keep body copy dark even after client-side i18n rewrites (no Astro scope attrs). */
@@ -277,7 +278,8 @@ body.intro-active {
 }
 
 .prose-setin {
-	@apply text-setin-muted leading-relaxed;
+	@apply text-setin-muted;
+	line-height: 1.4;
 
 	& h2 {
 		@apply mt-12 mb-4 text-setin-fg text-xl font-medium;
