@@ -397,7 +397,7 @@ function formatHeroLocationTime(timeZone: string, date = new Date()) {
 			if (tail) tail.style.height = '0px';
 
 			// Start: aside top aligns with headline top.
-			// End of scroll: services bottom aligns with headline bottom â†’ next sections follow.
+			// End of scroll: services bottom aligns with headline bottom › next sections follow.
 			const shellHeight = headlineWrap.clientHeight || Math.round(window.innerHeight * 0.9);
 			const headlineHeight = headline?.offsetHeight ?? 0;
 			const contentHeight = aside.offsetHeight;
@@ -428,7 +428,7 @@ function formatHeroLocationTime(timeZone: string, date = new Date()) {
 			const width = window.innerWidth;
 			const isMobile = window.matchMedia('(max-width: 767px)').matches;
 
-			// Mobile URL-bar show/hide fires resize with the same width â€” skip reflow
+			// Mobile URL-bar show/hide fires resize with the same width — skip reflow
 			// or the absolute pin (headline/description) jumps mid-scroll.
 			if (isMobile && lastHeroLayoutWidth > 0 && width === lastHeroLayoutWidth) {
 				return;
@@ -534,7 +534,7 @@ function formatHeroLocationTime(timeZone: string, date = new Date()) {
 		object-position: center 46%;
 		transform: scale(1.08) translateZ(0);
 		transform-origin: 50% 46%;
-		/* Dawn start â€” JS brightens to 1 on hero scroll end */
+		/* Dawn start — JS brightens to 1 on hero scroll end */
 		filter: brightness(0.72) contrast(0.98);
 	}
 
@@ -550,7 +550,7 @@ function formatHeroLocationTime(timeZone: string, date = new Date()) {
 		pointer-events: none;
 	}
 
-	/* Soft CRT / old-TV edge falloff â€” center stays open on the monument */
+	/* Soft CRT / old-TV edge falloff — center stays open on the monument */
 	.hero-background-stack__vignette {
 		background:
 			radial-gradient(
@@ -743,9 +743,14 @@ function formatHeroLocationTime(timeZone: string, date = new Date()) {
 
 	@media (max-width: 767px) {
 		.hero-section__primary {
-			/* Lock to small viewport â€” absolute pin won't jump on URL-bar toggle */
-			min-height: 90svh;
-			height: 90svh;
+			/* Shorter shell so bottom-pinned headline starts higher */
+			min-height: 78svh;
+			height: 78svh;
+			padding-top: 5.5rem;
+		}
+
+		.hero-section__pin {
+			bottom: 0.75rem;
 		}
 
 		/* Headline + description in the pin; services flow below via tail */
@@ -822,7 +827,7 @@ function formatHeroLocationTime(timeZone: string, date = new Date()) {
 		flex-direction: column;
 		margin: 0;
 		font-size: clamp(3.5rem, 6.5vw, 5.75rem);
-		line-height: 1.05;
+		line-height: 1.15;
 	}
 
 	.hero-monument__row {
@@ -900,7 +905,7 @@ function formatHeroLocationTime(timeZone: string, date = new Date()) {
 	}
 
 	.hero-description {
-		font-weight: 500;
+		font-weight: 600;
 		line-height: 1.625;
 		color: #ffffff;
 		opacity: 0;

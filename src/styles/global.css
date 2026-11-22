@@ -40,7 +40,7 @@
 	--page-gutter: 16px;
 	--section-padding-y: 100px;
 	--band-padding-y: 80px;
-	--body-txt-1-size: 1.1rem;
+	--body-txt-1-size: 1.2rem;
 	--body-text-size: var(--body-txt-1-size);
 }
 
@@ -52,11 +52,6 @@
 	}
 }
 
-@media (max-width: 767px) {
-	:root {
-		--body-txt-1-size: 1rem;
-	}
-}
 
 html {
 	scroll-behavior: auto;
@@ -75,7 +70,7 @@ body {
 	@apply text-setin-fg antialiased;
 }
 
-/* Body txt 1 â€” default body copy across the site */
+/* Body txt 1 — default body copy across the site */
 .body-txt-1,
 p,
 li,
@@ -98,6 +93,7 @@ blockquote,
 .testimonials-quote {
 	letter-spacing: var(--letter-spacing-body);
 	font-size: var(--body-txt-1-size);
+	font-weight: 600;
 }
 
 /* Light surfaces: keep body copy dark even after client-side i18n rewrites (no Astro scope attrs). */
@@ -149,7 +145,7 @@ label,
 .text-h3,
 .project-hero__title {
 	font-weight: 500;
-	line-height: 1.18;
+	line-height: 1.15;
 	letter-spacing: -0.01em;
 	font-size: 3.5rem;
 }
@@ -166,7 +162,7 @@ label,
 .about-visual__eyebrow {
 	font-weight: 600;
 	text-transform: uppercase;
-	line-height: 1.12;
+	line-height: 1.15;
 	letter-spacing: -0.01em;
 	font-size: 3rem;
 }
@@ -184,11 +180,18 @@ label,
 .projects-heading,
 .testimonials-heading,
 .contact-heading,
-.about-studio-intro__heading,
 .section-headline {
 	font-weight: 600;
 	text-transform: uppercase;
-	line-height: 1.12;
+	line-height: 1.15;
+	letter-spacing: -0.01em;
+	font-size: 3rem;
+}
+
+.about-studio-intro__heading {
+	font-weight: 600;
+	text-transform: uppercase;
+	line-height: 1.15;
 	letter-spacing: -0.01em;
 	font-size: 3rem;
 }
@@ -197,7 +200,7 @@ label,
 .project-content-block__heading {
 	font-weight: 500;
 	text-transform: none;
-	line-height: 1.12;
+	line-height: 1.15;
 	letter-spacing: -0.01em;
 	font-size: 2.4rem;
 }
@@ -206,7 +209,7 @@ label,
 .about-content__heading {
 	font-weight: 600;
 	text-transform: uppercase;
-	line-height: 1.12;
+	line-height: 1.15;
 	letter-spacing: -0.01em;
 	font-size: 2.25rem;
 }
