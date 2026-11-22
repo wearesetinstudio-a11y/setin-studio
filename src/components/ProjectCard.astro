@@ -21,7 +21,7 @@ const titles = {
 };
 const imageAlts = getProjectImageAlts(project);
 const coverAlt = imageAlts.en;
-const label = title;
+const label = title.toUpperCase();
 const categoryTags = normalizeProjectCategories(tags);
 const thumbnailSrc = withPublicAssetVersion(thumbnail);
 const videoSrc = video ? withPublicAssetVersion(video) : '';
@@ -96,7 +96,7 @@ const imageAltsJson = JSON.stringify(imageAlts);
 
 			<div class="project-card__meta mt-5 flex items-end justify-between gap-4">
 				<div class="project-card__info min-w-0 flex-1">
-					<h3 class="project-card__title font-medium tracking-[0.02em]">
+					<h3 class="project-card__title font-semibold uppercase tracking-[0.02em]">
 						<span class="project-card__title-mask">
 							<span class="project-card__title-copy" data-project-title-text>{label}</span>
 							<span class="project-card__title-copy" data-project-title-text aria-hidden="true">{label}</span>
@@ -181,7 +181,7 @@ const imageAltsJson = JSON.stringify(imageAlts);
 
 			<div class="project-card__meta mt-5 flex items-end justify-between gap-4">
 				<div class="project-card__info min-w-0 flex-1">
-					<h3 class="project-card__title font-medium tracking-[0.02em] text-black">
+					<h3 class="project-card__title font-semibold uppercase tracking-[0.02em] text-black">
 						<span class="project-card__title-mask">
 							<span class="project-card__title-copy" data-project-title-text>{label}</span>
 							<span class="project-card__title-copy" data-project-title-text aria-hidden="true">{label}</span>
@@ -213,8 +213,8 @@ const imageAltsJson = JSON.stringify(imageAlts);
 	.project-card__title {
 		overflow: hidden;
 		font-size: 1.05rem;
-		font-weight: 500;
-		line-height: 1.15;
+		font-weight: 600;
+		line-height: 1.05;
 	}
 
 	@media (min-width: 768px) {
@@ -235,7 +235,7 @@ const imageAltsJson = JSON.stringify(imageAlts);
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
-		line-height: 1.15;
+		line-height: 1.05;
 		transition: transform 300ms ease;
 	}
 
