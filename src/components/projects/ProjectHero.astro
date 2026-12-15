@@ -81,7 +81,7 @@ const heroRawText = heroLines.join('\n').trim();
 			</div>
 
 			<div class="project-hero__client shrink-0 lg:text-right" data-project-hero-client>
-				<p class="project-hero__client-label text-[1.2rem] font-semibold uppercase tracking-[0.14em] text-white">
+				<p class="project-hero__client-label font-semibold uppercase text-white">
 					[<span data-i18n="project.client">{t(locale, 'project.client')}</span>]
 				</p>
 				<p
@@ -110,11 +110,21 @@ const heroRawText = heroLines.join('\n').trim();
 		object-position: center center;
 	}
 
+	.project-hero__client-label {
+		font-size: 0.875rem;
+		letter-spacing: 0.08em;
+	}
+
 	.project-hero__client-name {
-		font-size: 1.2rem;
+		font-size: 1.05rem;
 	}
 
 	@media (min-width: 768px) {
+		.project-hero__client-label {
+			font-size: 1.2rem;
+			letter-spacing: 0.14em;
+		}
+
 		.project-hero__client-name {
 			font-size: 1.8rem;
 		}

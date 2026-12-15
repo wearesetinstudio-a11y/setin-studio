@@ -161,7 +161,7 @@ label,
 @media (max-width: 767px) {
 	.text-h3,
 	.project-hero__title {
-		font-size: 2.5rem;
+		font-size: 1.75rem;
 	}
 }
 
@@ -235,7 +235,7 @@ label,
 
 	.project-overview__heading,
 	.project-content-block__heading {
-		font-size: 2rem;
+		font-size: 1.5rem;
 	}
 
 	.about-content__heading {
