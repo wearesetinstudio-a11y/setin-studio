@@ -40,13 +40,13 @@ const valueClass =
 	]}
 >
 	<dt class={labelClass} data-i18n={labelKey}>{label}</dt>
-	<dd class={valueClass}>
+	<dd class:list={[valueClass, 'min-w-0']}>
 		{
 			isLink ? (
 				<a
 					href={value.startsWith('http') ? value : `https://${value}`}
 					class:list={[
-						'underline underline-offset-4 transition-colors',
+						'project-info-row__link block min-w-0 overflow-hidden text-ellipsis whitespace-nowrap underline underline-offset-4 transition-colors',
 						theme === 'dark'
 							? 'decoration-white/30 hover:decoration-white'
 							: 'decoration-black/30 hover:decoration-black',
@@ -54,6 +54,7 @@ const valueClass =
 					target="_blank"
 					rel="noreferrer"
 					data-project-field={fieldKey}
+					title={(linkText || value).replace(/^https?:\/\//, '').replace(/\/$/, '')}
 				>
 					{(linkText || value).replace(/^https?:\/\//, '').replace(/\/$/, '')}
 				</a>

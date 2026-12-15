@@ -131,27 +131,58 @@ function displayLabel(label: string): string {
 		max-width: 100%;
 	}
 
-	.project-sidebar__nav,
+	.project-sidebar__nav {
+		display: flex;
+		flex-direction: column;
+		gap: 0;
+	}
+
 	.project-sidebar-mobile__nav {
 		display: flex;
 		flex-direction: column;
-		gap: 18px;
+		gap: 28px;
 	}
 
 	.project-sidebar__link {
+		position: relative;
 		display: block;
 		width: 100%;
-		font-size: 1.1rem;
-		font-weight: 600;
+		padding-block: 1.2rem;
+		font-size: 1rem;
+		font-weight: 500;
 		line-height: 1.2;
 		letter-spacing: 0;
 		text-decoration: none;
 		text-transform: uppercase;
 		white-space: nowrap;
+		transition: font-weight 180ms ease;
+	}
+
+	.project-sidebar__link::after {
+		position: absolute;
+		right: 0;
+		bottom: 0;
+		left: 0;
+		height: 1px;
+		content: '';
+		background: rgba(0, 0, 0, 0.06);
+	}
+
+	.project-sidebar__link:last-child::after {
+		display: none;
+	}
+
+	.project-sidebar__link.is-active {
+		font-weight: 600;
 	}
 
 	.project-sidebar__link--mobile {
+		padding-block: 0;
 		font-size: 1rem;
+	}
+
+	.project-sidebar__link--mobile::after {
+		display: none;
 	}
 
 	.project-sidebar-mobile {

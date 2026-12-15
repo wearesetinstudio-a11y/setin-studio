@@ -1,5 +1,4 @@
 ---
-import { getClientLogoAlts } from '../utils/projectImageAlt';
 import { t } from '../i18n/dictionaries.ts';
 import { getLocaleFromPath } from '../i18n/seo.ts';
 
@@ -11,62 +10,41 @@ const testimonials = [
 			'I am more than pleased with the result. Our website has gone from being merely informative to becoming a true representation of who we are as a company.',
 		name: 'Nedelka Velasco',
 		role: 'CEO of NRV',
-		logo: '/logos/nrv.svg',
-		logoHeight: 34,
-		logoName: 'NRV Control Systems',
 	},
 	{
 		quote:
 			"The way the guys built our new Webflow site moved See more to finally show our clients a professional side we're actually proud of.",
 		name: 'Karen Núñez',
 		role: 'CEO of See More Logistics',
-		logo: '/logos/see-more.svg',
-		logoHeight: 32,
-		logoName: 'See More Logistics',
 	},
 	{
 		quote:
 			'Thank you again, I really like how elegant it looks but also showing a youth image as I asked you!',
 		name: 'Thays Ríos Gun',
 		role: 'Owner of TRG',
-		logo: '/logos/trg.svg',
-		logoHeight: 44,
-		logoName: 'TRG Abogada',
 	},
 	{
 		quote:
 			'The fresh look and energy provided by the brothers allowed us to show the world what MexiMunchies is all about.',
 		name: 'Andrea Vega Alvarado',
 		role: 'Founder of Mexi Munchies',
-		logo: '/logos/meximunchies.svg',
-		logoHeight: 40,
-		logoName: 'Mexi Munchies',
 	},
 	{
 		quote:
 			'A total transformation. The guys provided the strategic branding we needed to stand out on market and connect with our audience.',
 		name: 'Sergio Vega Alvarado',
 		role: 'Founder of Snacks Lovers PTY',
-		logo: '/logos/snacks-lovers.svg',
-		logoHeight: 42,
-		logoName: 'Snacks Lovers',
-	}
-].map((item) => {
-	const alts = getClientLogoAlts(item.logoName);
-	return { ...item, logoAlts: alts, logoAltsJson: JSON.stringify(alts) };
-});
+	},
+];
 
 const total = testimonials.length;
 const first = testimonials[0];
 const totalLabel = String(total).padStart(2, '0');
 const testimonialsJson = JSON.stringify(
-	testimonials.map(({ quote, name, role, logo, logoHeight, logoAlts }) => ({
+	testimonials.map(({ quote, name, role }) => ({
 		quote,
 		name,
 		role,
-		logo,
-		logoHeight,
-		logoAlts,
 	})),
 );
 ---
@@ -136,22 +114,8 @@ const testimonialsJson = JSON.stringify(
 			</blockquote>
 
 			<figcaption class="testimonials-attribution" data-testimonials-attribution>
-				<img
-					src={first.logo}
-					alt={first.logoAlts.en}
-					width="205"
-					height={first.logoHeight}
-					style={`--logo-h: ${first.logoHeight}px`}
-					class="testimonials-attribution__logo"
-					data-testimonials-logo
-					data-alts={first.logoAltsJson}
-					decoding="async"
-				/>
-				<span class="testimonials-attribution__divider" aria-hidden="true"></span>
-				<div class="testimonials-attribution__meta">
-					<p class="testimonials-attribution__name" data-testimonials-name>{first.name}</p>
-					<p class="testimonials-attribution__role" data-testimonials-role>{first.role}</p>
-				</div>
+				<p class="testimonials-attribution__name" data-testimonials-name>{first.name}</p>
+				<p class="testimonials-attribution__role" data-testimonials-role>{first.role}</p>
 			</figcaption>
 		</figure>
 	</div>
@@ -334,10 +298,6 @@ const testimonialsJson = JSON.stringify(
 	}
 
 	.testimonials-attribution {
-		display: flex;
-		flex-direction: column;
-		align-items: flex-start;
-		gap: 1.25rem;
 		margin-top: 2.5rem;
 		opacity: 0;
 		transform: translate3d(0, 0.6rem, 0);
@@ -350,26 +310,6 @@ const testimonialsJson = JSON.stringify(
 	.testimonials-attribution.is-revealed {
 		opacity: 1;
 		transform: translate3d(0, 0, 0);
-	}
-
-	.testimonials-attribution__logo {
-		display: block;
-		width: auto;
-		height: auto;
-		max-width: 8.5rem;
-		max-height: calc(var(--logo-h, 36px) * 0.85);
-		object-fit: contain;
-		object-position: left center;
-		filter: brightness(0);
-		opacity: 0.28;
-	}
-
-	.testimonials-attribution__divider {
-		display: none;
-		width: 1px;
-		height: 2.75rem;
-		flex-shrink: 0;
-		background: rgba(0, 0, 0, 0.12);
 	}
 
 	.testimonials-attribution__name {
@@ -421,19 +361,7 @@ const testimonialsJson = JSON.stringify(
 		}
 
 		.testimonials-attribution {
-			flex-direction: row;
-			align-items: center;
-			gap: 1.5rem;
 			margin-top: 3rem;
-		}
-
-		.testimonials-attribution__logo {
-			max-width: 10.5rem;
-			max-height: var(--logo-h, 40px);
-		}
-
-		.testimonials-attribution__divider {
-			display: block;
 		}
 
 		.testimonials-attribution__name {
@@ -468,9 +396,6 @@ const testimonialsJson = JSON.stringify(
 		quote: string;
 		name: string;
 		role: string;
-		logo: string;
-		logoHeight: number;
-		logoAlts: { en: string; pl?: string; es?: string };
 	};
 
 	function wrapLetters(element: HTMLElement) {
@@ -616,7 +541,6 @@ const testimonialsJson = JSON.stringify(
 		) as HTMLElement | null;
 		const nameEl = section.querySelector('[data-testimonials-name]') as HTMLElement | null;
 		const roleEl = section.querySelector('[data-testimonials-role]') as HTMLElement | null;
-		const logoEl = section.querySelector('[data-testimonials-logo]') as HTMLImageElement | null;
 		const currentEl = section.querySelector('[data-testimonials-current]') as HTMLElement | null;
 		const prevBtn = section.querySelector('[data-testimonials-prev]') as HTMLButtonElement | null;
 		const nextBtn = section.querySelector('[data-testimonials-next]') as HTMLButtonElement | null;
@@ -627,7 +551,6 @@ const testimonialsJson = JSON.stringify(
 			!attributionEl ||
 			!nameEl ||
 			!roleEl ||
-			!logoEl ||
 			!currentEl ||
 			!prevBtn ||
 			!nextBtn
@@ -646,11 +569,6 @@ const testimonialsJson = JSON.stringify(
 		function applyMeta(item: TestimonialItem) {
 			nameEl!.textContent = item.name;
 			roleEl!.textContent = item.role;
-			logoEl!.src = item.logo;
-			logoEl!.alt = item.logoAlts.en ?? '';
-			logoEl!.style.setProperty('--logo-h', `${item.logoHeight}px`);
-			logoEl!.setAttribute('height', String(item.logoHeight));
-			logoEl!.dataset.alts = JSON.stringify(item.logoAlts);
 			currentEl!.textContent = padIndex(index);
 		}
 

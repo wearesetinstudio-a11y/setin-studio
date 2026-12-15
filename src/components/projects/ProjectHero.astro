@@ -135,6 +135,9 @@ const heroRawText = heroLines.join('\n').trim();
 		display: block;
 		overflow: hidden;
 		padding-top: 0.08em;
+		/* Room for descenders (g, p, y) clipped by overflow:hidden */
+		padding-bottom: 0.22em;
+		margin-bottom: -0.12em;
 	}
 
 	.project-hero-headline .hero-reveal-line {
