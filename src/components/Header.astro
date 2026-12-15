@@ -1566,9 +1566,13 @@ const headerClass = waitForIntro ? 'is-intro-pending pointer-events-none' : '';
 				return;
 			}
 
-			// Project case pages: solid project color once the light body reaches the nav.
-			if (projectBody) {
-				header.classList.toggle('header-solid', overProjectLight);
+			// Project case pages: solid at 50% of hero height (not when headline/body hits the nav).
+			const projectHero = document.getElementById('project-hero');
+			if (projectHero || projectBody) {
+				const pastHalfHero = projectHero
+					? window.scrollY >= projectHero.offsetHeight * 0.5
+					: overProjectLight;
+				header.classList.toggle('header-solid', pastHalfHero || overProjectLight);
 				header.classList.remove('header-over-light');
 				return;
 			}

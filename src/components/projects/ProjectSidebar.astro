@@ -166,6 +166,7 @@ function displayLabel(label: string): string {
 		height: 1px;
 		content: '';
 		background: rgba(0, 0, 0, 0.06);
+		transition: background-color 180ms ease;
 	}
 
 	.project-sidebar__link:last-child::after {
@@ -174,6 +175,20 @@ function displayLabel(label: string): string {
 
 	.project-sidebar__link.is-active {
 		font-weight: 600;
+	}
+
+	.project-sidebar__link.is-active::after {
+		background: rgba(0, 0, 0, 0.16);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.project-sidebar__link:hover::after {
+			background: rgba(0, 0, 0, 0.14);
+		}
+
+		.project-sidebar__link.is-active:hover::after {
+			background: rgba(0, 0, 0, 0.2);
+		}
 	}
 
 	.project-sidebar__link--mobile {
