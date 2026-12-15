@@ -40,7 +40,7 @@
 	--page-gutter: 20px;
 	--section-padding-y: 100px;
 	--band-padding-y: 80px;
-	--body-txt-1-size: 1.1rem;
+	--body-txt-1-size: 1rem;
 	--body-text-size: var(--body-txt-1-size);
 }
 
@@ -161,7 +161,7 @@ label,
 @media (max-width: 767px) {
 	.text-h3,
 	.project-hero__title {
-		font-size: 1.75rem;
+		font-size: 2rem;
 	}
 }
 
@@ -235,7 +235,7 @@ label,
 
 	.project-overview__heading,
 	.project-content-block__heading {
-		font-size: 1.5rem;
+		font-size: 1.8rem;
 	}
 
 	.about-content__heading {
