@@ -766,10 +766,6 @@ function formatHeroLocationTime(timeZone: string, date = new Date()) {
 			right: 0;
 			margin-top: 1.5rem;
 		}
-
-		.hero-monument {
-			font-size: clamp(2.6rem, 11vw, 3.35rem);
-		}
 	}
 
 	@media (min-width: 768px) {
@@ -828,6 +824,12 @@ function formatHeroLocationTime(timeZone: string, date = new Date()) {
 		margin: 0;
 		font-size: clamp(3.5rem, 6.5vw, 5.75rem);
 		line-height: 1.15;
+	}
+
+	@media (max-width: 767px) {
+		.hero-monument {
+			font-size: clamp(2.6rem, 11vw, 3.35rem);
+		}
 	}
 
 	.hero-monument__row {

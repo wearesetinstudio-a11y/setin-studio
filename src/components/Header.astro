@@ -11,6 +11,8 @@ interface Props {
 	projectCount?: number;
 	waitForIntro?: boolean;
 	theme?: 'default' | 'light-bg';
+	/** Keep the dark solid bar from first paint (e.g. white Projects index). */
+	alwaysSolid?: boolean;
 	/** Optional lockup (e.g. Setin × client) for pitch/proposal pages. */
 	logoSrc?: string;
 	logoAlt?: string;
@@ -19,9 +21,8 @@ interface Props {
 }
 
 const {
-	projectCount = 0,
 	waitForIntro = false,
-	theme = 'default',
+	alwaysSolid = false,
 	logoSrc = '/logo-setin.svg',
 	logoAlt = STUDIO_LOGO_ALTS.en,
 	logoWidth = 111,
@@ -44,107 +45,139 @@ const hasLocalContact =
 	/^\/projects\/[^/]+$/.test(barePath);
 
 const workWithUsHref = hasLocalContact ? '#contact' : '/#contact';
-const isLightBg = theme === 'light-bg';
 const isLockupLogo = logoSrc !== '/logo-setin.svg';
 
 const nav = [
-	{ href: '/projects', label: t(locale, 'nav.projects'), count: projectCount, i18nKey: 'nav.projects' },
+	{ href: '/', label: t(locale, 'nav.main'), i18nKey: 'nav.main' },
+	{ href: '/projects', label: t(locale, 'nav.projects'), i18nKey: 'nav.projects' },
 	{ href: '/services', label: t(locale, 'nav.services'), i18nKey: 'nav.services' },
 	{ href: '/about', label: t(locale, 'nav.about'), i18nKey: 'nav.about' },
 ];
 
-const headerClass = waitForIntro ? 'is-intro-pending pointer-events-none' : '';
+const headerClass = [
+	waitForIntro ? 'is-intro-pending pointer-events-none' : '',
+	alwaysSolid ? 'header-solid' : '',
+]
+	.filter(Boolean)
+	.join(' ');
 ---
 
 <header
 	id="site-header"
 	data-wait-intro={waitForIntro ? 'true' : 'false'}
-	data-theme={theme}
+	data-theme="default"
+	data-always-solid={alwaysSolid ? 'true' : 'false'}
 	class:list={[
 		'site-header fixed inset-x-0 top-0 z-50 bg-transparent transition-all duration-500 ease-[cubic-bezier(0.76,0,0.24,1)]',
-		isLightBg && 'site-header--light-bg',
 		headerClass,
 	]}
 >
-	<div class="site-header__bar grid h-[72px] w-full grid-cols-[1fr_auto] items-center md:h-[100px]">
-		<a
-			href={localizeInternalHref(locale, '/')}
-			class="site-header__logo-link justify-self-start block w-fit transition-opacity hover:opacity-70"
-			aria-label={logoAlt || 'Setin Studio — home'}
-			data-i18n-aria={isLockupLogo ? undefined : 'nav.homeAria'}
-		>
-			<img
-				src={logoSrc}
-				alt={logoAlt}
-				width={logoWidth}
-				height={logoHeight}
-				class:list={[
-					'site-header__logo-setin w-auto',
-					isLockupLogo ? 'h-8 md:h-12' : 'h-[32px]',
-				]}
-				data-alts={isLockupLogo ? undefined : JSON.stringify(STUDIO_LOGO_ALTS)}
-				aria-hidden={logoAlt ? undefined : 'true'}
-			/>
-		</a>
+	<div class="site-header__bar relative grid h-[72px] w-full grid-cols-[1fr_auto] items-center md:h-[100px]">
+		<div class="site-header__brand flex items-center justify-self-start">
+			<a
+				href={localizeInternalHref(locale, '/')}
+				class="site-header__logo-link block w-fit transition-opacity hover:opacity-70"
+				aria-label={logoAlt || 'Setin Studio — home'}
+				data-i18n-aria={isLockupLogo ? undefined : 'nav.homeAria'}
+			>
+				<img
+					src={logoSrc}
+					alt={logoAlt}
+					width={logoWidth}
+					height={logoHeight}
+					class:list={[
+						'site-header__logo-setin w-auto',
+						isLockupLogo ? 'site-header__logo-lockup h-8 md:h-12' : 'h-[32px]',
+					]}
+					data-alts={isLockupLogo ? undefined : JSON.stringify(STUDIO_LOGO_ALTS)}
+					aria-hidden={logoAlt ? undefined : 'true'}
+				/>
+			</a>
+			<p class="site-header__scroll-pct" data-scroll-pct aria-hidden="true">
+				<span aria-hidden="true">[</span><span data-scroll-pct-value>0%</span><span aria-hidden="true">]</span>
+			</p>
+		</div>
 
-		<nav
-			class="site-header__nav hidden items-center justify-self-end gap-8 md:flex lg:gap-10"
-			aria-label="Main"
-			data-i18n-aria="nav.mainAria"
-		>
-			{
-				nav.map((item) => (
-					<RollingLink
-						href={localizeInternalHref(locale, item.href)}
-						label={item.label}
-						count={item.count}
-						inverted={isLightBg}
-						i18nKey={item.i18nKey}
-						current={isActiveNavHref(item.href, barePath)}
-					/>
-				))
-			}
-			<LanguageSwitcher inverted={isLightBg} />
+		<div class="site-header__cluster hidden items-center justify-self-end gap-8 lg:flex lg:gap-10">
+			<nav
+				class="site-header__nav flex items-center gap-6 lg:gap-8"
+				aria-label="Main"
+				data-i18n-aria="nav.mainAria"
+			>
+				{
+					nav.map((item) => (
+						<RollingLink
+							href={localizeInternalHref(locale, item.href)}
+							label={item.label}
+							i18nKey={item.i18nKey}
+							current={isActiveNavHref(item.href, barePath)}
+							bracketed
+						/>
+					))
+				}
+			</nav>
+
+			<div class="site-header__tools flex items-center gap-8 lg:gap-10">
+				<LanguageSwitcher />
+				<WorkWithUsButton
+					href={workWithUsHref.startsWith('/') ? localizeInternalHref(locale, workWithUsHref) : workWithUsHref}
+					variant="light"
+					label="Work with us"
+					i18nKey="nav.workWithUs"
+				/>
+			</div>
+		</div>
+
+		<div class="site-header__mobile-actions flex items-center justify-self-end lg:hidden">
 			<WorkWithUsButton
 				href={workWithUsHref.startsWith('/') ? localizeInternalHref(locale, workWithUsHref) : workWithUsHref}
-				variant={isLightBg ? 'dark' : 'light'}
+				variant="light"
 				label="Work with us"
 				i18nKey="nav.workWithUs"
 			/>
-		</nav>
-
-		<button
-			type="button"
-			id="mobile-nav-toggle"
-			class="mobile-nav-toggle relative -mr-1 flex h-10 w-10 items-center justify-center justify-self-end md:hidden"
-			aria-expanded="false"
-			aria-controls="mobile-nav-panel"
-			aria-label="Open menu"
-			data-i18n-aria="nav.openMenu"
-		>
-			<span class="mobile-nav-toggle__orb" aria-hidden="true">
-				<span class="mobile-nav-toggle__dot mobile-nav-toggle__dot--a">
-					<span class="mobile-nav-toggle__glow"></span>
-					<span class="mobile-nav-toggle__core"></span>
+			<button
+				type="button"
+				id="mobile-nav-toggle"
+				class="mobile-nav-toggle relative -mr-1 flex h-10 w-10 items-center justify-center"
+				aria-expanded="false"
+				aria-controls="mobile-nav-panel"
+				aria-label="Open menu"
+				data-i18n-aria="nav.openMenu"
+			>
+				<span class="mobile-nav-toggle__orb" aria-hidden="true">
+					<span class="mobile-nav-toggle__dot mobile-nav-toggle__dot--a">
+						<span class="mobile-nav-toggle__glow"></span>
+						<span class="mobile-nav-toggle__core"></span>
+					</span>
+					<span class="mobile-nav-toggle__dot mobile-nav-toggle__dot--b">
+						<span class="mobile-nav-toggle__glow"></span>
+						<span class="mobile-nav-toggle__core"></span>
+					</span>
+					<span class="mobile-nav-toggle__dot mobile-nav-toggle__dot--c">
+						<span class="mobile-nav-toggle__glow"></span>
+						<span class="mobile-nav-toggle__core"></span>
+					</span>
+					<span class="mobile-nav-toggle__ring"></span>
 				</span>
-				<span class="mobile-nav-toggle__dot mobile-nav-toggle__dot--b">
-					<span class="mobile-nav-toggle__glow"></span>
-					<span class="mobile-nav-toggle__core"></span>
-				</span>
-				<span class="mobile-nav-toggle__dot mobile-nav-toggle__dot--c">
-					<span class="mobile-nav-toggle__glow"></span>
-					<span class="mobile-nav-toggle__core"></span>
-				</span>
-				<span class="mobile-nav-toggle__ring"></span>
-			</span>
-		</button>
+			</button>
+		</div>
 	</div>
-	<div class="site-header__rule" aria-hidden="true"></div>
+	<div
+		class="site-header__progress"
+		role="progressbar"
+		aria-valuemin="0"
+		aria-valuemax="100"
+		aria-valuenow="0"
+		aria-label="Scroll progress"
+		data-scroll-progress
+	>
+		<div class="site-header__progress-fill" data-scroll-progress-fill></div>
+	</div>
 </header>
 
 <div
 	id="mobile-nav-panel"
-	class="mobile-nav-panel fixed inset-x-0 top-0 z-[45] h-[100dvh] overflow-hidden md:hidden"
+	class="mobile-nav-panel fixed inset-x-0 top-0 z-[45] h-[100dvh] overflow-hidden lg:hidden"
 	aria-hidden="true"
 >
 	<div class="mobile-nav-bars" aria-hidden="true">
@@ -167,7 +200,7 @@ const headerClass = waitForIntro ? 'is-intro-pending pointer-events-none' : '';
 							<a
 								href={localizeInternalHref(locale, item.href)}
 								class:list={[
-									'mobile-nav-link mobile-nav-item text-[2rem] font-semibold uppercase leading-none text-setin-fg',
+									'mobile-nav-link mobile-nav-item text-[2rem] font-medium lowercase text-setin-fg',
 									current && 'mobile-nav-link--current',
 								]}
 								style={`--nav-i: ${index}`}
@@ -176,13 +209,8 @@ const headerClass = waitForIntro ? 'is-intro-pending pointer-events-none' : '';
 								aria-current={current ? 'page' : undefined}
 							>
 								<span class="mobile-nav-item__reveal">
-									<span
-										class="mobile-nav-item__motion"
-										data-i18n-count={item.count !== undefined ? item.i18nKey : undefined}
-										data-count={item.count !== undefined ? String(item.count) : undefined}
-										data-i18n={item.count === undefined ? item.i18nKey : undefined}
-									>
-										{item.count !== undefined ? `${item.label} [${item.count}]` : item.label}
+									<span class="mobile-nav-item__motion">
+										<span aria-hidden="true">[</span><span data-i18n={item.i18nKey}>{item.label}</span><span aria-hidden="true">]</span>
 									</span>
 								</span>
 							</a>
@@ -221,6 +249,8 @@ const headerClass = waitForIntro ? 'is-intro-pending pointer-events-none' : '';
 <style is:global>
 	.site-header__logo-link,
 	.site-header__nav > *,
+	.site-header__tools > *,
+	.site-header__mobile-actions .work-with-us-button,
 	.site-header .mobile-nav-toggle {
 		opacity: 1;
 		transform: translateY(0);
@@ -232,6 +262,8 @@ const headerClass = waitForIntro ? 'is-intro-pending pointer-events-none' : '';
 
 	.site-header.is-intro-pending .site-header__logo-link,
 	.site-header.is-intro-pending .site-header__nav > *,
+	.site-header.is-intro-pending .site-header__tools > *,
+	.site-header.is-intro-pending .site-header__mobile-actions .work-with-us-button,
 	.site-header.is-intro-pending .mobile-nav-toggle {
 		opacity: 0;
 		transform: translateY(0.45rem);
@@ -239,6 +271,8 @@ const headerClass = waitForIntro ? 'is-intro-pending pointer-events-none' : '';
 
 	.site-header.is-intro-revealing .site-header__logo-link.is-nav-revealed,
 	.site-header.is-intro-revealing .site-header__nav > *.is-nav-revealed,
+	.site-header.is-intro-revealing .site-header__tools > *.is-nav-revealed,
+	.site-header.is-intro-revealing .site-header__mobile-actions .work-with-us-button.is-nav-revealed,
 	.site-header.is-intro-revealing .mobile-nav-toggle.is-nav-revealed {
 		opacity: 1;
 		transform: translateY(0);
@@ -248,6 +282,8 @@ const headerClass = waitForIntro ? 'is-intro-pending pointer-events-none' : '';
 	@media (prefers-reduced-motion: reduce) {
 		.site-header__logo-link,
 		.site-header__nav > *,
+		.site-header__tools > *,
+		.site-header__mobile-actions .work-with-us-button,
 		.site-header .mobile-nav-toggle {
 			transition: none !important;
 			transition-delay: 0ms !important;
@@ -256,20 +292,14 @@ const headerClass = waitForIntro ? 'is-intro-pending pointer-events-none' : '';
 		}
 	}
 
-	.site-header.header-solid {
+	.site-header.header-solid,
+	.site-header[data-always-solid='true'] {
 		background-color: var(--theme-color, #0A0A0B);
-	}
-
-	/* White pages (projects index): solid bar stays white.
-	   Project case pages keep --theme-color, same as the footer and preloader. */
-	.site-header--light-bg.header-solid,
-	.site-header.header-solid.header-over-light {
-		background-color: #ffffff;
 	}
 
 	/*
 	 * Top of page: wider chrome (smaller inset).
-	 * On scroll: inset settles to --page-gutter and the hairline fades in.
+	 * On scroll: inset settles to --page-gutter.
 	 */
 	.site-header {
 		--header-inline: 12px;
@@ -290,71 +320,174 @@ const headerClass = waitForIntro ? 'is-intro-pending pointer-events-none' : '';
 		transition: padding-inline 0.55s cubic-bezier(0.76, 0, 0.24, 1);
 	}
 
-	/* Same hairline as hero service rows — margin-aligned, not full-bleed */
-	.site-header__rule {
-		height: 1px;
-		margin-inline: var(--header-inline);
-		background-color: rgba(255, 255, 255, 0.18);
+	@media (min-width: 1280px) {
+		.site-header__nav {
+			position: absolute;
+			left: 50%;
+			top: 50%;
+			transform: translate(-50%, -50%);
+		}
+	}
+
+	.site-header__brand {
+		gap: 1.15rem;
+		min-width: 0;
+	}
+
+	.site-header__mobile-actions {
+		gap: 0.85rem;
+		min-width: 0;
+	}
+
+	.site-header__mobile-actions .work-with-us-button {
+		flex: 0 0 auto;
+	}
+
+	.site-header__mobile-actions .work-with-us-button__roll span {
+		font-size: inherit;
+		letter-spacing: 0.01em;
+		white-space: nowrap;
+	}
+
+	@media (max-width: 1023px) {
+		.site-header__bar {
+			display: flex;
+			align-items: center;
+		}
+
+		/* Logo and percent become direct flex items so the percent can sit midway. */
+		.site-header__brand {
+			display: contents;
+		}
+
+		.site-header__brand .site-header__scroll-pct {
+			font-size: 0.82rem;
+			margin-inline: auto;
+		}
+
+		.site-header__mobile-actions {
+			margin-left: 0;
+		}
+
+		/* Match the hero service links under the mobile header. */
+		.site-header__mobile-actions .work-with-us-button__roll {
+			font-size: 1rem;
+		}
+	}
+
+	@media (max-width: 767px) {
+		.site-header__logo-setin {
+			width: auto;
+			height: auto;
+			max-height: 32px;
+			max-width: min(34vw, 7.75rem);
+		}
+
+		.site-header__logo-setin.site-header__logo-lockup {
+			max-height: 24px;
+			max-width: min(32vw, 6.5rem);
+		}
+	}
+
+	@media (min-width: 768px) and (max-width: 1023px) {
+		.site-header__logo-setin {
+			max-width: min(28vw, 12rem);
+		}
+	}
+
+	@media (max-width: 389px) {
+		.site-header__logo-setin.site-header__logo-lockup {
+			max-height: 20px;
+			max-width: min(26vw, 5.6rem);
+		}
+	}
+
+	@media (max-width: 374px) {
+		.site-header__brand .site-header__scroll-pct {
+			font-size: 0.74rem;
+		}
+
+		.site-header__mobile-actions {
+			gap: 0.45rem;
+		}
+
+		.site-header__logo-setin {
+			max-width: min(30vw, 6.5rem);
+		}
+	}
+
+	@media (max-width: 359px) {
+		/* Keep equal gaps around the percent on the narrowest screens. */
+		.site-header.header-scrolled {
+			--header-inline: 12px;
+		}
+
+		.site-header__logo-setin {
+			max-height: 22px;
+			max-width: min(24vw, 4.4rem);
+		}
+
+		.site-header__logo-setin.site-header__logo-lockup {
+			max-height: 15px;
+			max-width: min(22vw, 3.7rem);
+		}
+
+		.site-header__mobile-actions {
+			gap: 0.3rem;
+		}
+
+		.site-header__brand .site-header__scroll-pct {
+			font-size: 0.7rem;
+		}
+	}
+
+	.site-header__scroll-pct {
+		margin: 0;
+		font-size: 0.95rem;
+		font-weight: 500;
+		line-height: 1;
+		letter-spacing: 0;
+		color: rgba(245, 245, 245, 0.45);
+		white-space: nowrap;
 		opacity: 0;
-		transform: scaleX(0.97);
-		transform-origin: center;
-		pointer-events: none;
+		visibility: hidden;
 		transition:
-			opacity 0.45s cubic-bezier(0.76, 0, 0.24, 1),
-			transform 0.55s cubic-bezier(0.76, 0, 0.24, 1),
-			margin-inline 0.55s cubic-bezier(0.76, 0, 0.24, 1),
-			background-color 0.35s ease;
+			opacity 0.35s ease,
+			visibility 0.35s ease;
 	}
 
-	.site-header.header-scrolled .site-header__rule {
+	.site-header.header-scrolled .site-header__scroll-pct {
 		opacity: 1;
-		transform: scaleX(1);
+		visibility: visible;
 	}
 
-	.site-header--light-bg .site-header__rule,
-	.site-header.header-over-light .site-header__rule {
-		background-color: rgba(0, 0, 0, 0.18);
+	.site-header.is-intro-pending .site-header__scroll-pct {
+		opacity: 0;
+		visibility: hidden;
 	}
 
-	.site-header--light-bg .site-header__logo-setin,
-	.site-header.header-over-light .site-header__logo-setin {
-		filter: brightness(0);
+	/* Full-bleed scroll progress under the navbar */
+	.site-header__progress {
+		height: 1px;
+		width: 100%;
+		background-color: rgba(255, 255, 255, 0.28);
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity 0.35s ease;
 	}
 
-	.site-header--light-bg .rolling-link,
-	.site-header--light-bg .rolling-link span,
-	.site-header.header-over-light .rolling-link,
-	.site-header.header-over-light .rolling-link span {
-		color: #000000 !important;
+	.site-header.header-scrolled .site-header__progress {
+		opacity: 1;
 	}
 
-	.site-header--light-bg .rolling-link--current,
-	.site-header--light-bg .rolling-link--current .rolling-link__line,
-	.site-header--light-bg .rolling-link--current span,
-	.site-header.header-over-light .rolling-link--current,
-	.site-header.header-over-light .rolling-link--current .rolling-link__line,
-	.site-header.header-over-light .rolling-link--current span {
-		color: rgba(0, 0, 0, 0.5) !important;
-	}
-
-	.site-header--light-bg .work-with-us-button,
-	.site-header--light-bg .work-with-us-button span,
-	.site-header.header-over-light .work-with-us-button,
-	.site-header.header-over-light .work-with-us-button span {
-		color: #000000 !important;
-	}
-
-	.site-header--light-bg .work-with-us-button__underline,
-	.site-header.header-over-light .work-with-us-button__underline {
-		background-color: #000000 !important;
-	}
-
-	body.mobile-nav-open .site-header--light-bg .site-header__logo-setin {
-		filter: none;
-	}
-
-	body.mobile-nav-open .site-header--light-bg .mobile-nav-toggle {
-		color: #f5f5f5;
+	.site-header__progress-fill {
+		display: block;
+		height: 100%;
+		width: 100%;
+		background-color: #ffffff;
+		transform: scaleX(0);
+		transform-origin: left center;
+		will-change: transform;
 	}
 
 	.mobile-nav-toggle {
@@ -435,7 +568,7 @@ const headerClass = waitForIntro ? 'is-intro-pending pointer-events-none' : '';
 		animation: mobile-nav-glow-c 9s cubic-bezier(0.45, 0.05, 0.25, 1) infinite;
 	}
 
-	@media (min-width: 768px) {
+	@media (min-width: 1024px) {
 		.mobile-nav-toggle__dot,
 		.mobile-nav-toggle__glow {
 			animation: none !important;
@@ -847,12 +980,7 @@ const headerClass = waitForIntro ? 'is-intro-pending pointer-events-none' : '';
 			transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
 	}
 
-	.site-header--light-bg .mobile-nav-toggle,
-	.site-header.header-over-light .mobile-nav-toggle {
-		color: #000000;
-	}
-
-	.site-header:not(.site-header--light-bg):not(.header-over-light) .mobile-nav-toggle {
+	.site-header .mobile-nav-toggle {
 		color: #f5f5f5;
 	}
 
@@ -897,6 +1025,9 @@ const headerClass = waitForIntro ? 'is-intro-pending pointer-events-none' : '';
 		padding-block: 1rem;
 		padding-inline: 0.5rem;
 		margin-inline: -0.5rem;
+		line-height: 1.25;
+		/* Global `a` sets 600 and wins over the layered `font-medium` utility. */
+		font-weight: 500;
 	}
 
 	.mobile-nav-panel {
@@ -1010,7 +1141,11 @@ const headerClass = waitForIntro ? 'is-intro-pending pointer-events-none' : '';
 
 	.mobile-nav-item__reveal {
 		display: block;
-		overflow: hidden;
+		/* Clip the horizontal slide only. Vertical overflow stays visible so accents, descenders, and the CTA underline are not cut. */
+		overflow-x: clip;
+		overflow-y: visible;
+		padding-block: 0.08em;
+		margin-block: -0.08em;
 	}
 
 	.mobile-nav-item__motion {
@@ -1116,6 +1251,7 @@ const headerClass = waitForIntro ? 'is-intro-pending pointer-events-none' : '';
 <script>
 	import { hasCompletedIntro } from '../scripts/introState.ts';
 	import {
+		getDocumentScrollY,
 		getLenis,
 		scrollToImmediate,
 		startSmoothScroll,
@@ -1537,40 +1673,89 @@ const headerClass = waitForIntro ? 'is-intro-pending pointer-events-none' : '';
 		const header = document.getElementById('site-header');
 		if (!header) return;
 
-		const isLightBg = header.dataset.theme === 'light-bg';
+		const alwaysSolid = header.dataset.alwaysSolid === 'true';
 		const headline = document.getElementById('hero-headline');
+		const progress = header.querySelector<HTMLElement>('[data-scroll-progress]');
+		const progressFill = header.querySelector<HTMLElement>('[data-scroll-progress-fill]');
+		const progressValues = [...header.querySelectorAll<HTMLElement>('[data-scroll-pct-value]')];
+		const progressLabels = [...header.querySelectorAll<HTMLElement>('[data-scroll-pct]')];
+
+		let progressRaf = 0;
+		let lastPctLabel = -1;
+		let lastRenderedProgress = -1;
+
+		function readScrollProgress() {
+			const lenis = getLenis();
+			const y = typeof lenis?.scroll === 'number' ? lenis.scroll : getDocumentScrollY();
+			const max = Math.max(
+				0,
+				(typeof lenis?.limit === 'number' ? lenis.limit : document.documentElement.scrollHeight) -
+					(typeof lenis?.limit === 'number' ? 0 : window.innerHeight),
+			);
+			const nextProgress = max <= 0 ? 0 : Math.min(1, Math.max(0, y / max));
+			return { y, progress: nextProgress };
+		}
+
+		function renderScrollProgress(value: number, y: number) {
+			if (value !== lastRenderedProgress) {
+				lastRenderedProgress = value;
+				if (progressFill) progressFill.style.transform = `scaleX(${value})`;
+			}
+			const pct = Math.round(value * 100);
+			if (pct !== lastPctLabel) {
+				lastPctLabel = pct;
+				for (const progressValue of progressValues) progressValue.textContent = `${pct}%`;
+				if (progress) progress.setAttribute('aria-valuenow', String(pct));
+			}
+			for (const progressLabel of progressLabels) {
+				progressLabel.setAttribute('aria-hidden', y > 0 ? 'false' : 'true');
+			}
+		}
+
+		function tickScrollProgress() {
+			const { y, progress: nextProgress } = readScrollProgress();
+			renderScrollProgress(nextProgress, y);
+			progressRaf = requestAnimationFrame(tickScrollProgress);
+		}
+
+		function updateScrollProgress() {
+			const { y, progress: nextProgress } = readScrollProgress();
+			renderScrollProgress(nextProgress, y);
+		}
 
 		function updateHeaderSolid() {
 			const menuOpen = document.body.classList.contains('mobile-nav-open');
-			const hasScrolled = window.scrollY > 12;
+			const scrollY = getDocumentScrollY();
+			const hasScrolled = scrollY > 0;
 			const headerHeight = header.offsetHeight;
 			const projectBody = document.querySelector<HTMLElement>('.project-page__body');
 			const overProjectLight =
 				!!projectBody && projectBody.getBoundingClientRect().top <= headerHeight + 1;
 
-			// Line + inset tighten as soon as scrolling starts.
+			// Progress bar + percent appear as soon as scrolling starts.
 			header.classList.toggle('header-scrolled', hasScrolled && !menuOpen);
+			updateScrollProgress();
 
 			// While mobile menu bars are up they are the header backdrop — no solid fill.
 			if (menuOpen) {
-				header.classList.remove('header-solid');
+				if (!alwaysSolid) header.classList.remove('header-solid');
 				header.classList.remove('header-over-light');
 				return;
 			}
 
-			const isLogoCompact = window.scrollY > 40;
-
-			if (isLightBg) {
-				header.classList.toggle('header-solid', isLogoCompact);
+			if (alwaysSolid) {
+				header.classList.add('header-solid');
 				header.classList.remove('header-over-light');
 				return;
 			}
+
+			const isLogoCompact = scrollY > 40;
 
 			// Project case pages: solid at 50% of hero height (not when headline/body hits the nav).
 			const projectHero = document.getElementById('project-hero');
 			if (projectHero || projectBody) {
 				const pastHalfHero = projectHero
-					? window.scrollY >= projectHero.offsetHeight * 0.5
+					? scrollY >= projectHero.offsetHeight * 0.5
 					: overProjectLight;
 				header.classList.toggle('header-solid', pastHalfHero || overProjectLight);
 				header.classList.remove('header-over-light');
@@ -1600,12 +1785,17 @@ const headerClass = waitForIntro ? 'is-intro-pending pointer-events-none' : '';
 		}
 
 		updateHeaderSolid();
+		progressRaf = requestAnimationFrame(tickScrollProgress);
 		window.addEventListener('scroll', onScroll, { passive: true });
 		window.addEventListener('resize', updateHeaderSolid, { passive: true });
+		const lenis = getLenis();
+		lenis?.on('scroll', onScroll);
 
 		headerScrollCleanup = () => {
 			window.removeEventListener('scroll', onScroll);
 			window.removeEventListener('resize', updateHeaderSolid);
+			getLenis()?.off('scroll', onScroll);
+			cancelAnimationFrame(progressRaf);
 		};
 
 		syncHeaderAppearance = updateHeaderSolid;
@@ -1689,18 +1879,23 @@ const headerClass = waitForIntro ? 'is-intro-pending pointer-events-none' : '';
 	function getHeaderNavRevealItems(header: HTMLElement): HTMLElement[] {
 		const logo = header.querySelector<HTMLElement>('.site-header__logo-link');
 		const toggle = header.querySelector<HTMLElement>('.mobile-nav-toggle');
+		const mobileCta = header.querySelector<HTMLElement>('.site-header__mobile-actions .work-with-us-button');
 		const nav = header.querySelector<HTMLElement>('.site-header__nav');
-		const isMobile = window.matchMedia('(max-width: 767px)').matches;
+		const tools = header.querySelector<HTMLElement>('.site-header__tools');
+		const isMobile = window.matchMedia('(max-width: 1023px)').matches;
 
 		if (isMobile) {
-			return [logo, toggle].filter((el): el is HTMLElement => !!el);
+			return [logo, mobileCta, toggle].filter((el): el is HTMLElement => !!el);
 		}
 
 		const navItems = nav
 			? Array.from(nav.children).filter((el): el is HTMLElement => el instanceof HTMLElement)
 			: [];
+		const toolItems = tools
+			? Array.from(tools.children).filter((el): el is HTMLElement => el instanceof HTMLElement)
+			: [];
 
-		return [logo, ...navItems].filter((el): el is HTMLElement => !!el);
+		return [logo, ...navItems, ...toolItems].filter((el): el is HTMLElement => !!el);
 	}
 
 	function revealHeaderNav(header: HTMLElement) {

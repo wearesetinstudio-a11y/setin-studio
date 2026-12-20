@@ -17,6 +17,8 @@ interface Props {
 	exact?: boolean;
 	/** When false, never mark as current (e.g. footer service anchors) */
 	markCurrent?: boolean;
+	/** Header nav: static [brackets], hover rolls only the inner label */
+	bracketed?: boolean;
 }
 
 const {
@@ -31,12 +33,15 @@ const {
 	current = false,
 	exact = false,
 	markCurrent = true,
+	bracketed = false,
 } = Astro.props;
 const locale = getLocaleFromPath(Astro.url.pathname);
 const localizedLabel = i18nKey ? t(locale, i18nKey) : label;
-const text = count !== undefined ? `${localizedLabel} [${count}]` : localizedLabel;
+const text =
+	!bracketed && count !== undefined ? `${localizedLabel} [${count}]` : localizedLabel;
 const isFooter = variant === 'footer';
 const isCurrent = markCurrent && current;
+const useCount = !bracketed && count !== undefined;
 
 const lineClass = isFooter
 	? 'site-footer__link-line rolling-link__line'
@@ -52,6 +57,7 @@ const underlineColor = inverted ? 'bg-black' : 'bg-white';
 	class:list={[
 		'rolling-link group relative inline-flex flex-col',
 		isCurrent && 'rolling-link--current',
+		bracketed && 'rolling-link--bracketed',
 		isFooter
 			? ['site-footer__link', underlined && 'site-footer__link--underlined']
 			: ['rolling-link--nav', inverted ? 'text-black' : 'text-setin-fg'],
@@ -62,27 +68,29 @@ const underlineColor = inverted ? 'bg-black' : 'bg-white';
 	target={external ? '_blank' : undefined}
 	rel={external ? 'noopener noreferrer' : undefined}
 >
+	{bracketed && <span class="rolling-link__bracket" aria-hidden="true">[</span>}
 	<div class:list={['rolling-link__mask', isFooter && 'rolling-link__mask--footer']}>
 		<div class="rolling-link__track">
 			<span
 				class={lineClass}
-				data-i18n-count={count !== undefined ? i18nKey : undefined}
-				data-count={count !== undefined ? String(count) : undefined}
-				data-i18n={count === undefined ? i18nKey : undefined}
+				data-i18n-count={useCount ? i18nKey : undefined}
+				data-count={useCount ? String(count) : undefined}
+				data-i18n={useCount ? undefined : i18nKey}
 			>
 				{text}
 			</span>
 			<span
 				class={lineClass}
 				aria-hidden="true"
-				data-i18n-count={count !== undefined ? i18nKey : undefined}
-				data-count={count !== undefined ? String(count) : undefined}
-				data-i18n={count === undefined ? i18nKey : undefined}
+				data-i18n-count={useCount ? i18nKey : undefined}
+				data-count={useCount ? String(count) : undefined}
+				data-i18n={useCount ? undefined : i18nKey}
 			>
 				{text}
 			</span>
 		</div>
 	</div>
+	{bracketed && <span class="rolling-link__bracket" aria-hidden="true">]</span>}
 
 	{
 		underlined && (
@@ -163,6 +171,27 @@ const underlineColor = inverted ? 'bg-black' : 'bg-white';
 	.rolling-link__line--nav {
 		font-size: 1.05rem;
 		color: inherit;
+	}
+
+	.rolling-link--bracketed {
+		flex-direction: row;
+		align-items: center;
+	}
+
+	.rolling-link--bracketed .rolling-link__line--nav,
+	.rolling-link--bracketed .rolling-link__bracket {
+		font-size: 1rem;
+		font-weight: 500;
+		letter-spacing: 0;
+		text-transform: lowercase;
+		color: inherit;
+	}
+
+	.rolling-link--bracketed .rolling-link__bracket {
+		display: flex;
+		align-items: center;
+		height: 1.5em;
+		line-height: 1;
 	}
 
 	.rolling-link__line--inverted {

@@ -34,11 +34,25 @@ function rewrapRevealLine(element: HTMLElement) {
 	const text = element.textContent ?? '';
 	element.textContent = '';
 
-	for (const char of text) {
-		const span = document.createElement('span');
-		span.className = 'reveal-char';
-		span.textContent = char === ' ' ? ' ' : char;
-		element.appendChild(span);
+	for (const part of text.split(/(\s+)/)) {
+		if (!part) continue;
+
+		if (/^\s+$/.test(part)) {
+			element.appendChild(document.createTextNode(part));
+			continue;
+		}
+
+		const word = document.createElement('span');
+		word.className = 'reveal-word';
+
+		for (const char of part) {
+			const span = document.createElement('span');
+			span.className = 'reveal-char';
+			span.textContent = char;
+			word.appendChild(span);
+		}
+
+		element.appendChild(word);
 	}
 }
 

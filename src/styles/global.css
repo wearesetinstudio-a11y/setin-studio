@@ -58,8 +58,12 @@ html {
 	scroll-behavior: auto;
 	background-color: #0A0A0B;
 	overflow-x: clip;
-	/* Keep layout width stable when intro/preloader locks overflow (no scrollbar jump). */
-	scrollbar-gutter: stable;
+	/* Hide the page scrollbar; wheel, trackpad, keyboard, and touch still scroll. */
+	scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+	display: none;
 }
 
 body {
@@ -173,28 +177,35 @@ label,
 	text-transform: uppercase;
 	line-height: 1.15;
 	letter-spacing: -0.01em;
-	font-size: 3rem;
+	font-size: 2rem;
 }
 
 @media (max-width: 767px) {
 	.text-subtitle-1,
 	.about-visual__eyebrow {
-		font-size: 2.2rem;
+		font-size: 1.5rem;
 	}
 }
 
-/* Subtitle 2 — section headings (match “Our story” size + weight) */
+/* Subtitle 2 — remaining large section headings */
 .text-subtitle-2,
-.clients-heading,
-.projects-heading,
-.testimonials-heading,
-.contact-heading,
 .section-headline {
 	font-weight: 600;
 	text-transform: uppercase;
 	line-height: 1.15;
 	letter-spacing: -0.01em;
 	font-size: 3rem;
+}
+
+.clients-heading,
+.projects-heading,
+.testimonials-heading,
+.contact-heading {
+	font-weight: 600;
+	text-transform: uppercase;
+	line-height: 1.15;
+	letter-spacing: -0.01em;
+	font-size: 2rem;
 }
 
 .about-studio-intro__heading {
@@ -225,13 +236,16 @@ label,
 
 @media (max-width: 767px) {
 	.text-subtitle-2,
-	.clients-heading,
-	.projects-heading,
-	.testimonials-heading,
-	.contact-heading,
 	.about-studio-intro__heading,
 	.section-headline {
 		font-size: 2.2rem;
+	}
+
+	.clients-heading,
+	.projects-heading,
+	.testimonials-heading,
+	.contact-heading {
+		font-size: 1.5rem;
 	}
 
 	.project-overview__heading,

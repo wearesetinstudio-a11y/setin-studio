@@ -31,20 +31,6 @@ const clientEntries = [
 	alts: getClientLogoAlts(client.name),
 	altsJson: JSON.stringify(getClientLogoAlts(client.name)),
 }));
-
-/** Full set per row (offset) so each track stays wider than the viewport on large screens. */
-function rotateClients<T>(items: T[], offset: number): T[] {
-	const length = items.length;
-	if (!length) return items;
-	const start = ((offset % length) + length) % length;
-	return [...items.slice(start), ...items.slice(0, start)];
-}
-
-const logoRows = [
-	{ direction: 'ltr' as const, clients: rotateClients(clientEntries, 0) },
-	{ direction: 'rtl' as const, clients: rotateClients(clientEntries, 7) },
-	{ direction: 'ltr' as const, clients: rotateClients(clientEntries, 14) },
-];
 ---
 
 <section id="clients-section" class="relative z-20 bg-[#0A0A0B] px-[var(--page-gutter)] py-[var(--section-padding-y)]">
@@ -57,44 +43,52 @@ const logoRows = [
 	</div>
 
 	<div id="clients-logos" class="clients-marquees mt-10 md:mt-20" aria-label="Client logos">
-		{
-			logoRows.map((row) => (
-				<div class={`clients-marquee clients-marquee--${row.direction}`} data-direction={row.direction}>
-					<div class="clients-marquee__track">
-						{[0, 1].map((copy) => (
-							<ul class="clients-marquee__group" aria-hidden={copy === 1 ? 'true' : undefined}>
-								{row.clients.map((client) => (
-									<li class="client-logo-item">
-										<img
-											src={client.src}
-											alt={copy === 0 ? client.alts.en : ''}
-											height={client.height}
-											style={`--logo-h: ${client.height}px`}
-											class="h-auto w-auto max-w-none object-contain object-center brightness-0 invert"
-											loading="eager"
-											decoding="async"
-											data-alts={copy === 0 ? client.altsJson : undefined}
-											aria-hidden={copy === 1 ? 'true' : undefined}
-										/>
-									</li>
-								))}
-							</ul>
-						))}
-					</div>
-				</div>
-			))
-		}
+		<div class="clients-marquee clients-marquee--ltr" data-direction="ltr">
+			<div class="clients-marquee__track">
+				{
+					[0, 1].map((copy) => (
+						<ul class="clients-marquee__group" aria-hidden={copy === 1 ? 'true' : undefined}>
+							{clientEntries.map((client) => (
+								<li class="client-logo-item">
+									<img
+										src={client.src}
+										alt={copy === 0 ? client.alts.en : ''}
+										height={client.height}
+										style={`--logo-h: ${client.height}px`}
+										class="h-auto w-auto max-w-none object-contain object-center brightness-0 invert"
+										loading="eager"
+										decoding="async"
+										data-alts={copy === 0 ? client.altsJson : undefined}
+										aria-hidden={copy === 1 ? 'true' : undefined}
+									/>
+								</li>
+							))}
+						</ul>
+					))
+				}
+			</div>
+		</div>
 	</div>
 </section>
 
 <style is:global>
 	.clients-heading {
 		line-height: 1.15;
+		text-wrap: balance;
 	}
 
 	.clients-heading__line {
 		display: block;
+		text-wrap: balance;
+	}
+
+	.clients-heading .reveal-word {
+		display: inline-block;
 		white-space: nowrap;
+	}
+
+	.clients-heading__line:empty {
+		display: none;
 	}
 
 	.clients-description {
@@ -114,7 +108,6 @@ const logoRows = [
 		--clients-marquee-gap: clamp(1.75rem, 4vw, 5rem);
 		display: flex;
 		flex-direction: column;
-		gap: 2.5rem;
 		margin-inline: calc(var(--page-gutter) * -1);
 		opacity: 0;
 		transform: translateY(8px);
@@ -217,11 +210,25 @@ const logoRows = [
 		const text = element.textContent ?? '';
 		element.textContent = '';
 
-		for (const char of text) {
-			const span = document.createElement('span');
-			span.className = 'reveal-char';
-			span.textContent = char === ' ' ? ' ' : char;
-			element.appendChild(span);
+		for (const part of text.split(/(\s+)/)) {
+			if (!part) continue;
+
+			if (/^\s+$/.test(part)) {
+				element.appendChild(document.createTextNode(part));
+				continue;
+			}
+
+			const word = document.createElement('span');
+			word.className = 'reveal-word';
+
+			for (const char of part) {
+				const span = document.createElement('span');
+				span.className = 'reveal-char';
+				span.textContent = char;
+				word.appendChild(span);
+			}
+
+			element.appendChild(word);
 		}
 	}
 

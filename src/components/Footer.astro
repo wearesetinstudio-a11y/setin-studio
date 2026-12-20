@@ -124,7 +124,7 @@ function formatLocationTime(timeZone: string, date = new Date()) {
 			<div class="site-footer__col site-footer__col--cta">
 				<h2
 					id="contact-heading"
-					class="contact-heading w-full max-w-full uppercase leading-[1.15] text-setin-fg md:max-w-[18rem] lg:max-w-[20rem]"
+					class="contact-heading w-full max-w-full uppercase leading-[1.15] text-setin-fg"
 				>
 					<span data-reveal-line data-i18n="contact.heading">{contactHeading}</span>
 				</h2>
@@ -474,12 +474,15 @@ function formatLocationTime(timeZone: string, date = new Date()) {
 
 	.contact-heading {
 		color: #f5f5f5;
-		overflow-wrap: anywhere;
-		word-break: break-word;
 	}
 
 	#contact-heading [data-reveal-line] {
 		white-space: normal;
+	}
+
+	#contact-heading .reveal-word {
+		display: inline-block;
+		white-space: nowrap;
 	}
 
 	#contact-heading .reveal-char {
@@ -863,11 +866,25 @@ function formatLocationTime(timeZone: string, date = new Date()) {
 		const text = element.textContent ?? '';
 		element.textContent = '';
 
-		for (const char of text) {
-			const span = document.createElement('span');
-			span.className = 'reveal-char';
-			span.textContent = char === ' ' ? ' ' : char;
-			element.appendChild(span);
+		for (const part of text.split(/(\s+)/)) {
+			if (!part) continue;
+
+			if (/^\s+$/.test(part)) {
+				element.appendChild(document.createTextNode(part));
+				continue;
+			}
+
+			const word = document.createElement('span');
+			word.className = 'reveal-word';
+
+			for (const char of part) {
+				const span = document.createElement('span');
+				span.className = 'reveal-char';
+				span.textContent = char;
+				word.appendChild(span);
+			}
+
+			element.appendChild(word);
 		}
 	}
 

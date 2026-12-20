@@ -517,6 +517,10 @@ const ogUrl = `${SITE_URL}/pitches/${pitchSlug}`;
 		z-index: 3;
 	}
 
+	.site-cursor.is-hovering:not(.is-pressed) .site-cursor__core {
+		transform: translate(-50%, -50%) scale(1.2);
+	}
+
 	.site-cursor.is-pressed .site-cursor__core {
 		transform: translate(-50%, -50%) scale(0.82);
 	}

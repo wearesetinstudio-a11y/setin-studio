@@ -27,7 +27,7 @@ const isDark = variant === 'dark';
 const textColor = isDark ? 'text-black' : 'text-setin-fg';
 const underlineColor = isDark ? 'bg-black' : 'bg-white';
 const textSize = size === 'large' ? 'text-[2rem]' : 'text-[1.2rem]';
-const lineClass = `flex h-[1.5em] items-center leading-[1.15] ${textSize} font-semibold uppercase ${textColor}`;
+const lineClass = `flex h-[1.5em] items-center leading-[1.15] font-semibold uppercase ${textColor}`;
 const isStatic = size === 'large';
 const displayLabel = count !== undefined ? `${localizedLabel} [${count}]` : localizedLabel;
 const useCount = count !== undefined;
@@ -47,7 +47,7 @@ const opensContact =
 		{
 			isStatic ? (
 				<span
-					class={lineClass}
+					class={`${lineClass} ${textSize}`}
 					data-i18n-count={useCount ? i18nKey : undefined}
 					data-count={useCount ? String(count) : undefined}
 					data-i18n={useCount ? undefined : i18nKey}
@@ -55,7 +55,7 @@ const opensContact =
 					{displayLabel}
 				</span>
 			) : (
-				<div class="flex h-[1.5em] flex-col overflow-hidden">
+				<div class={`work-with-us-button__roll flex h-[1.5em] flex-col overflow-hidden ${textSize}`}>
 					<div
 						class="flex flex-col transition-transform duration-300 ease-in group-hover:-translate-y-1/2 group-hover:duration-[450ms] group-hover:ease-out"
 					>

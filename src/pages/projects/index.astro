@@ -15,7 +15,7 @@ const locale = getLocaleFromPath(Astro.url.pathname);
 ---
 
 <Layout title={t(locale, 'nav.projects')} description={t(locale, 'projects.description')}>
-	<Header theme="light-bg" projectCount={projectCount} />
+	<Header projectCount={projectCount} alwaysSolid />
 
 	<main class="flex-1">
 		<ProjectsSection projects={projects} standalone />

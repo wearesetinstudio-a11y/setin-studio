@@ -9,6 +9,9 @@ const SPARK_SPAWN_MIN_MS = 48;
 const SPARK_SPAWN_MAX_MS = 110;
 const SPARK_MIN_INTENSITY = 0.12;
 
+const HOVER_PULSE_SPEED = 0.00235;
+const HOVER_MIX_LAG = 0.12;
+
 type CursorWindow = Window &
 	typeof globalThis & {
 		__setinSiteCursorReady?: boolean;
@@ -34,6 +37,59 @@ function prefersReducedMotion(): boolean {
 
 function canUseSiteCursor(): boolean {
 	return window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+}
+
+const CLICKABLE_SELECTOR = [
+	'a[href]',
+	'button',
+	'label',
+	'summary',
+	'select',
+	'[role="button"]',
+	'[role="link"]',
+	'[role="menuitem"]',
+	'[role="tab"]',
+	'[role="option"]',
+	'[role="checkbox"]',
+	'[role="radio"]',
+	'[role="switch"]',
+	'[role="menuitemcheckbox"]',
+	'[role="menuitemradio"]',
+	'[type="button"]',
+	'[type="submit"]',
+	'[type="reset"]',
+	'[type="checkbox"]',
+	'[type="radio"]',
+	'[type="file"]',
+].join(',');
+
+const TEXT_FIELD_SELECTOR = 'input, textarea, select, [contenteditable="true"]';
+const CLICKABLE_INPUT_TYPES = new Set(['button', 'submit', 'reset', 'checkbox', 'radio', 'file', 'image']);
+
+function isDisabledControl(el: Element): boolean {
+	if (
+		el instanceof HTMLButtonElement ||
+		el instanceof HTMLInputElement ||
+		el instanceof HTMLSelectElement ||
+		el instanceof HTMLTextAreaElement
+	) {
+		if (el.disabled) return true;
+	}
+	return el.getAttribute('aria-disabled') === 'true';
+}
+
+function isClickableTarget(node: EventTarget | null): boolean {
+	if (!(node instanceof Element)) return false;
+
+	const field = node.closest(TEXT_FIELD_SELECTOR);
+	if (field instanceof HTMLInputElement && !CLICKABLE_INPUT_TYPES.has(field.type)) return false;
+	if (field instanceof HTMLTextAreaElement) return false;
+	if (field instanceof HTMLElement && field.isContentEditable) return false;
+
+	const clickable = node.closest(CLICKABLE_SELECTOR);
+	if (!clickable || isDisabledControl(clickable)) return false;
+	if (clickable instanceof HTMLAnchorElement && !clickable.getAttribute('href')) return false;
+	return true;
 }
 
 function rand(min: number, max: number) {
@@ -86,6 +142,7 @@ export function initSiteCursor() {
 	let lastSpawnAt = 0;
 	let nextSpawnIn = rand(SPARK_SPAWN_MIN_MS, SPARK_SPAWN_MAX_MS);
 	let lastFrameAt = performance.now();
+	let hoverMix = 0;
 
 	const sparks: Spark[] = Array.from({ length: SPARK_POOL }, () => {
 		const el = document.createElement('span');
@@ -125,7 +182,18 @@ export function initSiteCursor() {
 		if (visible === next) return;
 		visible = next;
 		cursor.classList.toggle('is-visible', next);
-		if (!next) clearSparks();
+		if (!next) {
+			cursor.classList.remove('is-hovering');
+			hoverMix = 0;
+			core.style.boxShadow = '';
+			clearSparks();
+		}
+	}
+
+	function setHovering(next: boolean) {
+		const changed = cursor.classList.contains('is-hovering') !== next;
+		cursor.classList.toggle('is-hovering', next);
+		if (changed) start();
 	}
 
 	function spawnSpark(intensity: number, angleRad: number) {
@@ -206,6 +274,8 @@ export function initSiteCursor() {
 	function render(now = performance.now()) {
 		if (isSuppressed() || !visible) {
 			rafId = 0;
+			hoverMix = 0;
+			core.style.boxShadow = '';
 			clearSparks();
 			return;
 		}
@@ -240,18 +310,30 @@ export function initSiteCursor() {
 
 		cursor.style.transform = `translate3d(${coreX}px, ${coreY}px, 0)`;
 
-		const restSize = 34;
+		const hovering = cursor.classList.contains('is-hovering');
+		hoverMix += ((hovering ? 1 : 0) - hoverMix) * Math.min(1, HOVER_MIX_LAG * (dt / 16.67));
+		if (Math.abs((hovering ? 1 : 0) - hoverMix) < 0.01) hoverMix = hovering ? 1 : 0;
+
+		const pulse = hoverMix * (0.5 + 0.5 * Math.sin(now * HOVER_PULSE_SPEED));
+		const restSize = 34 + pulse * 6;
 		const moveLength = 26 + intensity * 50 + dragMag * 0.35;
 		const moveThickness = 16 + intensity * 12;
 		const trailWidth = restSize + (moveLength - restSize) * intensity;
 		const trailHeight = restSize + (moveThickness - restSize) * intensity;
 		const trailOffset = trailWidth * 0.42 * intensity;
-		const trailOpacity = 0.5 * (1 - intensity) + (0.1 + intensity * 0.42) * intensity;
+		const trailOpacity =
+			0.5 * (1 - intensity) + (0.1 + intensity * 0.42) * intensity + pulse * 0.16;
 
 		trail.style.width = `${trailWidth}px`;
 		trail.style.height = `${trailHeight}px`;
-		trail.style.opacity = String(trailOpacity);
+		trail.style.opacity = String(Math.min(0.82, trailOpacity));
 		trail.style.transform = `translate(-50%, -50%) rotate(${angleDeg + 180}deg) translateX(${trailOffset}px)`;
+
+		if (hoverMix > 0.01) {
+			core.style.boxShadow = `0 0 ${6 + pulse * 7}px rgba(255, 255, 255, ${0.35 + pulse * 0.22})`;
+		} else {
+			core.style.boxShadow = '';
+		}
 
 		const arcSize = 26 + intensity * 8;
 		flash.style.width = `${arcSize}px`;
@@ -268,11 +350,12 @@ export function initSiteCursor() {
 			Math.abs(coreX - trailX) < 0.2 &&
 			motion < MIN_SPEED;
 
-		if (!settled || hasAliveSparks) {
+		if (!settled || hasAliveSparks || hovering || hoverMix > 0.01) {
 			rafId = requestAnimationFrame(render);
 		} else {
 			rafId = 0;
 			flash.style.opacity = '0';
+			core.style.boxShadow = '';
 		}
 	}
 
@@ -291,6 +374,7 @@ export function initSiteCursor() {
 			targetX = event.clientX;
 			targetY = event.clientY;
 			setVisible(true);
+			setHovering(isClickableTarget(event.target));
 			start();
 		},
 		{ passive: true },
@@ -316,6 +400,7 @@ export function initSiteCursor() {
 	document.addEventListener(
 		'mouseleave',
 		() => {
+			setHovering(false);
 			setVisible(false);
 		},
 		{ passive: true },
