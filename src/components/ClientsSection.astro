@@ -31,8 +31,8 @@ const clientEntries = [
 <section id="clients-section" class="relative z-20 bg-[#0A0A0B] px-[var(--page-gutter)] py-[var(--section-padding-y)]">
 	<div class="grid gap-6 md:grid-cols-2 md:gap-16">
 		<h2 id="clients-heading" class="clients-heading uppercase leading-[1.15]">
-			<span class="clients-heading__line" data-reveal-line data-i18n="clients.heading1">{t(locale, 'clients.heading1')}</span>
-			<span class="clients-heading__line" data-reveal-line data-i18n="clients.heading2">{t(locale, 'clients.heading2')}</span>
+			<span class="clients-heading__line" data-i18n="clients.heading1">{t(locale, 'clients.heading1')}</span>
+			<span class="clients-heading__line" data-i18n="clients.heading2">{t(locale, 'clients.heading2')}</span>
 		</h2>
 		<p class="body-txt-1 clients-description max-w-md md:ml-auto" data-i18n="clients.description">{t(locale, 'clients.description')}</p>
 	</div>
@@ -70,16 +70,12 @@ const clientEntries = [
 	.clients-heading {
 		line-height: 1.15;
 		text-wrap: balance;
+		color: #ffffff;
 	}
 
 	.clients-heading__line {
 		display: block;
 		text-wrap: balance;
-	}
-
-	.clients-heading .reveal-word {
-		display: inline-block;
-		white-space: nowrap;
 	}
 
 	.clients-heading__line:empty {
@@ -88,15 +84,6 @@ const clientEntries = [
 
 	.clients-description {
 		color: #ffffff;
-	}
-
-	#clients-heading .reveal-char {
-		color: rgba(255, 255, 255, 0.15);
-		transition: color 0.35s ease-out;
-	}
-
-	#clients-heading .reveal-char.active {
-		color: rgba(255, 255, 255, 1);
 	}
 
 	.clients-marquees {
@@ -201,52 +188,6 @@ const clientEntries = [
 </style>
 
 <script>
-	function wrapLetters(element: HTMLElement) {
-		const text = element.textContent ?? '';
-		element.textContent = '';
-
-		for (const part of text.split(/(\s+)/)) {
-			if (!part) continue;
-
-			if (/^\s+$/.test(part)) {
-				element.appendChild(document.createTextNode(part));
-				continue;
-			}
-
-			const word = document.createElement('span');
-			word.className = 'reveal-word';
-
-			for (const char of part) {
-				const span = document.createElement('span');
-				span.className = 'reveal-char';
-				span.textContent = char;
-				word.appendChild(span);
-			}
-
-			element.appendChild(word);
-		}
-	}
-
-	function updateHeadingReveal() {
-		const heading = document.getElementById('clients-heading');
-		if (!heading) return;
-
-		const chars = heading.querySelectorAll('.reveal-char');
-		if (!chars.length) return;
-
-		const rect = heading.getBoundingClientRect();
-		const viewportHeight = window.innerHeight;
-		const startLine = viewportHeight * 0.88;
-		const endLine = viewportHeight * 0.45;
-		const range = startLine - endLine;
-		const progress = Math.min(1, Math.max(0, (startLine - rect.top) / range));
-		const activeCount = Math.ceil(progress * chars.length);
-
-		chars.forEach((char, index) => {
-			char.classList.toggle('active', index < activeCount);
-		});
-	}
-
 	function revealClientLogos() {
 		const logos = document.getElementById('clients-logos');
 		if (!logos || logos.dataset.revealed === 'true') return;
@@ -445,32 +386,8 @@ const clientEntries = [
 	}
 
 	function initClientsSection() {
-		const heading = document.getElementById('clients-heading');
-
-		if (heading && heading.dataset.revealInit !== 'true') {
-			heading.dataset.revealInit = 'true';
-			heading.querySelectorAll('[data-reveal-line]').forEach((line) => {
-				wrapLetters(line as HTMLElement);
-			});
-
-			updateHeadingReveal();
-			window.addEventListener('scroll', onScroll, { passive: true });
-			window.addEventListener('resize', updateHeadingReveal, { passive: true });
-		}
-
 		initLogosReveal();
 		initClientMarquees();
-	}
-
-	let ticking = false;
-
-	function onScroll() {
-		if (ticking) return;
-		ticking = true;
-		requestAnimationFrame(() => {
-			updateHeadingReveal();
-			ticking = false;
-		});
 	}
 
 	if (document.readyState === 'loading') {

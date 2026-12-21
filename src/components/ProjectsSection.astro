@@ -99,13 +99,13 @@ const filterCategories = standalone
 				!standalone && (
 					<div class="projects-intro order-0 flex flex-col gap-6 md:order-none md:gap-8">
 						<h2 id="projects-heading" class="projects-heading max-w-md uppercase leading-[1.15]">
-							<span data-reveal-line data-i18n="projects.heading">{t(locale, 'projects.heading')}</span>
+							<span data-i18n="projects.heading">{t(locale, 'projects.heading')}</span>
 						</h2>
 						<p
-							class="body-txt-1 projects-description max-w-md text-black/55"
-							data-i18n="projects.description"
+							id="projects-description"
+							class="projects-description projects-description--statement max-w-md"
 						>
-							{t(locale, 'projects.description')}
+							<span data-reveal-line data-i18n="projects.description">{t(locale, 'projects.description')}</span>
 						</p>
 					</div>
 				)
@@ -156,6 +156,37 @@ const filterCategories = standalone
 
 <style is:global>
 	.projects-heading {
+		color: #000000;
+	}
+
+	#projects-description.projects-description--statement {
+		margin: 0;
+		max-width: 100%;
+		overflow-wrap: break-word;
+		font-weight: 500;
+		text-transform: none;
+		line-height: 1.15;
+		letter-spacing: -0.01em;
+		font-size: 2.25rem;
+		color: #000000;
+	}
+
+	@media (max-width: 767px) {
+		#projects-description.projects-description--statement {
+			font-size: 1.5rem;
+		}
+
+		#projects-description [data-reveal-line] {
+			white-space: normal;
+		}
+	}
+
+	#projects-description .reveal-char {
+		color: rgba(0, 0, 0, 0.15);
+		transition: color 0.35s ease-out;
+	}
+
+	#projects-description .reveal-char.active {
 		color: #000000;
 	}
 
@@ -255,17 +286,7 @@ const filterCategories = standalone
 		}
 	}
 
-	#projects-heading .reveal-char {
-		color: rgba(0, 0, 0, 0.15);
-		transition: color 0.35s ease-out;
-	}
-
-	#projects-heading .reveal-char.active {
-		color: rgba(0, 0, 0, 1);
-	}
-
-	#work[data-projects-standalone='true'] #projects-heading,
-	#work[data-projects-standalone='true'] #projects-heading .reveal-char {
+	#work[data-projects-standalone='true'] #projects-heading {
 		color: #000000;
 	}
 
@@ -326,6 +347,7 @@ const filterCategories = standalone
 </style>
 
 <script>
+	import { initScrollLetterReveal } from '../scripts/initScrollLetterReveal.ts';
 	function initProjectCursor() {
 		const workSection = document.getElementById('work');
 		if (!workSection) {
@@ -478,73 +500,6 @@ const filterCategories = standalone
 		);
 	}
 
-	function wrapLetters(element: HTMLElement) {
-		const text = element.textContent ?? '';
-		element.textContent = '';
-
-		for (const char of text) {
-			const span = document.createElement('span');
-			span.className = 'reveal-char';
-			span.textContent = char === ' ' ? ' ' : char;
-			element.appendChild(span);
-		}
-	}
-
-	function updateProjectsHeadingReveal() {
-		const heading = document.getElementById('projects-heading');
-		if (!heading) return;
-
-		const chars = heading.querySelectorAll('.reveal-char');
-		if (!chars.length) return;
-
-		const rect = heading.getBoundingClientRect();
-		const viewportHeight = window.innerHeight;
-		const startLine = viewportHeight * 0.88;
-		const endLine = viewportHeight * 0.45;
-		const range = startLine - endLine;
-		const progress = Math.min(1, Math.max(0, (startLine - rect.top) / range));
-		const activeCount = Math.ceil(progress * chars.length);
-
-		chars.forEach((char, index) => {
-			char.classList.toggle('active', index < activeCount);
-		});
-	}
-
-	let scrollTicking = false;
-
-	function onProjectsScroll() {
-		if (scrollTicking) return;
-		scrollTicking = true;
-		requestAnimationFrame(() => {
-			updateProjectsHeadingReveal();
-			scrollTicking = false;
-		});
-	}
-
-	function initProjectsHeadingReveal() {
-		const heading = document.getElementById('projects-heading');
-		if (!heading || heading.dataset.revealInit === 'true') return;
-
-		heading.dataset.revealInit = 'true';
-
-		const standalone = document.getElementById('work')?.dataset.projectsStandalone === 'true';
-		// Projects page: title should already be solid black (no scroll-in gray).
-		if (standalone) return;
-
-		heading.querySelectorAll('[data-reveal-line]').forEach((line) => {
-			wrapLetters(line as HTMLElement);
-		});
-
-		updateProjectsHeadingReveal();
-
-		const scrollWindow = window as Window & { __setinProjectsScrollReady?: boolean };
-		if (scrollWindow.__setinProjectsScrollReady) return;
-
-		scrollWindow.__setinProjectsScrollReady = true;
-		window.addEventListener('scroll', onProjectsScroll, { passive: true });
-		window.addEventListener('resize', updateProjectsHeadingReveal, { passive: true });
-	}
-
 	function initProjectsFilters() {
 		const workSection = document.getElementById('work');
 		const filters = workSection?.querySelector<HTMLElement>('[data-projects-filters]');
@@ -624,8 +579,10 @@ const filterCategories = standalone
 
 	function initProjectsSection() {
 		initProjectCursor();
-		initProjectsHeadingReveal();
 		initProjectsFilters();
+		if (document.getElementById('projects-description')) {
+			initScrollLetterReveal('projects-description');
+		}
 	}
 
 	document.addEventListener('astro:page-load', initProjectsSection);

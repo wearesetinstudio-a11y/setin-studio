@@ -631,7 +631,14 @@ function formatHeroLocationTime(timeZone: string, date = new Date()) {
 
 	.home-main #clients-section,
 	.home-main #about-content {
-		padding-top: 80px;
+		padding-top: 20px;
+	}
+
+	@media (min-width: 768px) {
+		.home-main #clients-section,
+		.home-main #about-content {
+			padding-top: 80px;
+		}
 	}
 
 	/* Pixel fields overlap these bottoms, so the 100px stays clear above the squares. */
