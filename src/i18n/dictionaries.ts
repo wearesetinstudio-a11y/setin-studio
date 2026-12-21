@@ -54,8 +54,6 @@ export const dictionaries: Record<Locale, Dictionary> = {
 		'projects.new': 'New',
 
 		'about.eyebrow': '[Our story]',
-		'about.intro':
-			'We are two brothers who turned a shared passion into a studio dedicated to quality. We combine years of global experience to build digital products that truly last.',
 		'about.heading':
 			'We believe that a great brand is built on two things – a clear vision and a solid foundation.',
 		'about.body1':
@@ -231,8 +229,6 @@ export const dictionaries: Record<Locale, Dictionary> = {
 		'projects.new': 'Nowość',
 
 		'about.eyebrow': '[Nasza historia]',
-		'about.intro':
-			'Jesteśmy braćmi, którzy zamienili wspólną pasję w studio oddane jakości. Łączymy lata globalnego doświadczenia, by budować produkty cyfrowe, które naprawdę trwają.',
 		'about.heading':
 			'Wierzymy, że wielką markę budują dwie rzeczy – jasna wizja i solidne fundamenty.',
 		'about.body1':
@@ -408,8 +404,6 @@ export const dictionaries: Record<Locale, Dictionary> = {
 		'projects.new': 'Nuevo',
 
 		'about.eyebrow': '[Nuestra historia]',
-		'about.intro':
-			'Somos dos hermanos que convirtieron una pasión compartida en un estudio dedicado a la calidad. Combinamos años de experiencia global para crear productos digitales que realmente perduran.',
 		'about.heading':
 			'Creemos que una gran marca se construye sobre dos cosas: una visión clara y una base sólida.',
 		'about.body1':
