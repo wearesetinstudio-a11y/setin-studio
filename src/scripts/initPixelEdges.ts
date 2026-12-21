@@ -59,7 +59,7 @@ function cellNoise(col: number, row: number, salt: number): number {
 }
 
 /** Base zone heights: lower, upper, middle, upper. Each edge rearranges them. */
-const ZONE_HEIGHTS = [0.04, 0.94, 0.48, 0.86];
+const ZONE_HEIGHTS = [0.4, 0.66, 0.5, 0.62];
 
 function zoneHeightsFor(salt: number): number[] {
 	const heights = [...ZONE_HEIGHTS];
