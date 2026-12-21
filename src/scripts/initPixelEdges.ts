@@ -2,6 +2,7 @@ const CELL = 6;
 const FLICKER_MS = 220;
 const FLICKER_COUNT_MIN = 4;
 const FLICKER_COUNT_MAX = 9;
+const ENTRANCE_MS = 1400;
 
 type PixelMode = 'rise' | 'fall';
 
@@ -28,6 +29,11 @@ let running = false;
 let reduceMotion = false;
 let lastFrame = 0;
 let resizeBound = false;
+let entrance = 0;
+let entranceStart = 0;
+let entranceDone = false;
+let entranceStarted = false;
+let entranceToken = 0;
 
 function hash(col: number, row: number, salt: number): number {
 	let n = Math.imul(col + 1, 374761393) ^ Math.imul(row + 1, 668265263) ^ Math.imul(salt + 1, 1274126177);
@@ -51,22 +57,41 @@ function cellNoise(col: number, row: number, salt: number): number {
 	return center * 0.58 + right * 0.14 + down * 0.14 + left * 0.14;
 }
 
-/** Uneven skyline: wide hills, short chunks, and occasional taller spikes. */
-function columnRidge(col: number, salt: number): number {
-	let sum = 0;
-	let weight = 0;
+/** Base zone heights: lower, upper, middle, upper. Each edge rearranges them. */
+const ZONE_HEIGHTS = [0.04, 0.94, 0.48, 0.86];
 
-	for (let offset = -6; offset <= 6; offset += 1) {
-		const w = 1 - Math.abs(offset) / 7;
-		sum += hash(col + offset, 3, salt) * w;
-		weight += w;
-	}
+function zoneHeightsFor(salt: number): number[] {
+	const heights = [...ZONE_HEIGHTS];
+	const shift = salt % heights.length;
+	const arranged = heights.map((_, index) => heights[(index + shift) % heights.length]);
+	if (Math.floor(salt / heights.length) % 2 === 1) arranged.reverse();
+	return arranged;
+}
 
-	const broad = sum / weight;
+function zoneHeight(col: number, cols: number, salt: number): number {
+	const heights = zoneHeightsFor(salt);
+	const zoneCount = heights.length;
+	const width = Math.max(1, cols);
+	const position = (col + 0.5) / width;
+	// Blend across the span between zone centers so height changes ramp instead of stepping.
+	const scaled = position * zoneCount - 0.5;
+	const left = Math.floor(scaled);
+	const t = clamp(scaled - left, 0, 1);
+	const smooth = t * t * (3 - 2 * t);
+	const from = heights[clamp(left, 0, zoneCount - 1)];
+	const to = heights[clamp(left + 1, 0, zoneCount - 1)];
+	return from * (1 - smooth) + to * smooth;
+}
+
+/** Uneven skyline inside each zone: short chunks and occasional taller spikes. */
+function columnRidge(col: number, cols: number, salt: number): number {
+	const zone = zoneHeight(col, cols, salt);
 	const chunk = hash(Math.floor(col / 3), 7, salt + 11);
 	const spike = hash(col, 11, salt + 19);
-	const spikeBoost = spike > 0.78 ? (spike - 0.78) * 1.8 : 0;
-	return clamp(broad * 0.46 + chunk * 0.34 + spike * 0.2 + spikeBoost, 0, 1);
+	const spikeBoost = spike > 0.78 ? (spike - 0.78) * 1.4 : 0;
+	const local = clamp(chunk * 0.7 + spike * 0.3 + spikeBoost, 0, 1);
+	// Low zones stay low; taller zones keep more of the local breakup.
+	return clamp(zone * 0.88 + local * 0.12 * (0.25 + zone), 0, 1);
 }
 
 function rebuildEdge(edge: PixelEdge) {
@@ -87,7 +112,21 @@ function rebuildEdge(edge: PixelEdge) {
 	const ridge = new Float32Array(edge.cols);
 
 	for (let col = 0; col < edge.cols; col += 1) {
-		ridge[col] = columnRidge(col, edge.salt);
+		ridge[col] = columnRidge(col, edge.cols, edge.salt);
+	}
+
+	const rawRidge = ridge.slice();
+	for (let col = 0; col < edge.cols; col += 1) {
+		let sum = 0;
+		let weight = 0;
+		for (let offset = -4; offset <= 4; offset += 1) {
+			const sample = col + offset;
+			if (sample < 0 || sample >= edge.cols) continue;
+			const w = 1 - Math.abs(offset) / 5;
+			sum += rawRidge[sample] * w;
+			weight += w;
+		}
+		ridge[col] = sum / weight;
 	}
 
 	for (let row = 0; row < edge.rows; row += 1) {
@@ -115,7 +154,7 @@ function cellFill(edge: PixelEdge, col: number, row: number, progress: number): 
 	const rows = edge.rows;
 	const ridge = edge.ridge[col] ?? 0.5;
 	const reach = 0.28 + progress * 0.72;
-	const heightFactor = 0.18 + ridge * 0.82;
+	const heightFactor = 0.05 + ridge * 0.95;
 	const span = Math.max(2, rows - 2);
 	const mass = reach * heightFactor * span;
 
@@ -149,16 +188,29 @@ function cellFill(edge: PixelEdge, col: number, row: number, progress: number): 
 	return drift * (0.1 + progress * 0.22);
 }
 
+function cellRevealRank(edge: PixelEdge, col: number, row: number): number {
+	const rowSpan = Math.max(1, edge.rows - 1);
+	const fromBottom = (rowSpan - row) / rowSpan;
+	const scatter = hash(col, row, edge.salt + 41);
+	const chunk = hash(Math.floor(col / 2), row, edge.salt + 17);
+	// Bottom still leads, but each square jumps ahead or lags.
+	return clamp(fromBottom * 0.58 + scatter * 0.3 + chunk * 0.12, 0, 1);
+}
+
 function drawEdge(edge: PixelEdge) {
 	const { ctx, cols, rows, color } = edge;
 	const width = edge.canvas.clientWidth;
 	const height = edge.canvas.clientHeight;
 
 	ctx.clearRect(0, 0, width, height);
+	if (!entranceDone && entrance <= 0) return;
+
 	ctx.fillStyle = color;
 
 	for (let row = 0; row < rows; row += 1) {
 		for (let col = 0; col < cols; col += 1) {
+			if (!entranceDone && cellRevealRank(edge, col, row) > entrance) continue;
+
 			const index = row * cols + col;
 			const amount = cellFill(edge, col, row, edge.progress);
 			if (amount <= 0.02) continue;
@@ -169,10 +221,20 @@ function drawEdge(edge: PixelEdge) {
 			ctx.fillRect(col * CELL, row * CELL, CELL, CELL);
 		}
 	}
+
+	// Cover the seam where the solid field meets the next section.
+	if (entranceDone) {
+		if (edge.mode === 'rise') {
+			const sealFrom = Math.max(0, height - CELL * 2);
+			ctx.fillRect(0, sealFrom, width, height - sealFrom);
+		} else {
+			ctx.fillRect(0, 0, width, Math.min(height, CELL * 2));
+		}
+	}
 }
 
 function flickerEdge(edge: PixelEdge) {
-	if (!edge.visible || edge.cols === 0) return;
+	if (!entranceDone || !edge.visible || edge.cols === 0) return;
 
 	const count = edge.cols * edge.rows;
 	const candidates: number[] = [];
@@ -243,8 +305,16 @@ function frame(now: number) {
 	lastFrame = now;
 	const follow = reduceMotion ? 1 : 1 - Math.exp(-dt * 7);
 
+	if (!entranceDone) {
+		entrance = clamp((now - entranceStart) / ENTRANCE_MS, 0, 1);
+		if (entrance >= 1) {
+			entrance = 1;
+			entranceDone = true;
+		}
+	}
+
 	for (const edge of edges) {
-		if (!edge.visible && edge.progress === 0) continue;
+		if (entranceDone && !edge.visible && edge.progress === 0) continue;
 
 		const target = targetProgress(edge);
 		edge.progress += (target - edge.progress) * follow;
@@ -252,7 +322,11 @@ function frame(now: number) {
 		drawEdge(edge);
 	}
 
-	if (anyVisible() || edges.some((edge) => Math.abs(targetProgress(edge) - edge.progress) > 0.001)) {
+	if (
+		!entranceDone ||
+		anyVisible() ||
+		edges.some((edge) => Math.abs(targetProgress(edge) - edge.progress) > 0.001)
+	) {
 		rafId = window.requestAnimationFrame(frame);
 		return;
 	}
@@ -261,7 +335,7 @@ function frame(now: number) {
 }
 
 function startLoop() {
-	if (running) return;
+	if (running || !entranceStarted) return;
 	running = true;
 	lastFrame = performance.now();
 	rafId = window.requestAnimationFrame(frame);
@@ -292,7 +366,10 @@ function bindGlobalListeners() {
 
 	window.addEventListener('scroll', onScrollOrResize, { passive: true });
 	window.addEventListener('resize', () => {
-		for (const edge of edges) rebuildEdge(edge);
+		for (const edge of edges) {
+			rebuildEdge(edge);
+			drawEdge(edge);
+		}
 		onScrollOrResize();
 	}, { passive: true });
 	document.addEventListener('visibilitychange', () => {
@@ -302,6 +379,11 @@ function bindGlobalListeners() {
 
 function readEdges(): PixelEdge[] {
 	const roots = Array.from(document.querySelectorAll<HTMLElement>('[data-pixel-edge]'));
+
+	const pageSalt = Array.from(window.location.pathname).reduce(
+		(sum, char) => sum + char.charCodeAt(0),
+		0,
+	);
 
 	return roots.flatMap((root, index) => {
 		const canvas = root.querySelector<HTMLCanvasElement>('.pixel-edge__canvas');
@@ -328,23 +410,64 @@ function readEdges(): PixelEdge[] {
 			ridge: new Float32Array(),
 			progress: 0.22,
 			visible: false,
-			salt: 17 + index * 31,
+			salt: 17 + index * 31 + pageSalt,
 		};
 
 		rebuildEdge(edge);
 		edge.progress = targetProgress(edge);
-		drawEdge(edge);
+		edge.ctx.clearRect(0, 0, edge.canvas.clientWidth, edge.canvas.clientHeight);
 		return [edge];
 	});
 }
 
+function pageIsCovered(): boolean {
+	if (document.documentElement.classList.contains('intro-pending')) return true;
+
+	const phase =
+		(window as Window & { __setinPageTransitionPhase?: string }).__setinPageTransitionPhase ?? 'idle';
+	return phase === 'covering' || phase === 'covered' || phase === 'revealing';
+}
+
+function startEntrance() {
+	entranceStart = performance.now();
+	entrance = reduceMotion ? 1 : 0;
+	entranceDone = reduceMotion;
+	entranceStarted = true;
+	syncVisibility();
+	startLoop();
+}
+
+function scheduleEntrance() {
+	const token = ++entranceToken;
+
+	const start = () => {
+		if (token !== entranceToken) return;
+		startEntrance();
+	};
+
+	if (!pageIsCovered()) {
+		start();
+		return;
+	}
+
+	if (document.documentElement.classList.contains('intro-pending')) {
+		window.addEventListener('intro-complete', start, { once: true });
+		return;
+	}
+
+	window.addEventListener('page-transition-reveal-complete', start, { once: true });
+}
+
 export function initPixelEdges() {
 	stopLoop();
+	entranceToken += 1;
 	reduceMotion = prefersReducedMotion();
+	entrance = 0;
+	entranceDone = false;
+	entranceStarted = false;
 	edges = readEdges();
 	if (!edges.length) return;
 
 	bindGlobalListeners();
-	syncVisibility();
-	startLoop();
+	scheduleEntrance();
 }

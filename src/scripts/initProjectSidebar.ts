@@ -1,4 +1,12 @@
+function liftProjectMobileBar() {
+	const mobileContainer = document.querySelector<HTMLElement>('[data-project-sidebar-mobile]');
+	if (!mobileContainer || mobileContainer.parentElement === document.body) return;
+	document.body.appendChild(mobileContainer);
+}
+
 export function initProjectSidebar() {
+	liftProjectMobileBar();
+
 	const sidebarLinks = Array.from(
 		document.querySelectorAll<HTMLAnchorElement>('[data-section-target]'),
 	);
@@ -158,6 +166,7 @@ export function initProjectSidebar() {
 			observer.disconnect();
 			window.removeEventListener('scroll', onScroll);
 			document.removeEventListener('click', onDocumentClick);
+			document.querySelectorAll('body > [data-project-sidebar-mobile]').forEach((bar) => bar.remove());
 		},
 		{ once: true },
 	);

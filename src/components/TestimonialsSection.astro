@@ -38,7 +38,6 @@ const testimonials = [
 ];
 
 const total = testimonials.length;
-const first = testimonials[0];
 const totalLabel = String(total).padStart(2, '0');
 const testimonialsJson = JSON.stringify(
 	testimonials.map(({ quote, name, role }) => ({
@@ -47,6 +46,24 @@ const testimonialsJson = JSON.stringify(
 		role,
 	})),
 );
+
+const loopCards = [
+	...testimonials.slice(-2).map((item, offset) => ({
+		item,
+		index: total - 2 + offset,
+		clone: true,
+	})),
+	...testimonials.map((item, index) => ({
+		item,
+		index,
+		clone: false,
+	})),
+	...testimonials.slice(0, 2).map((item, index) => ({
+		item,
+		index,
+		clone: true,
+	})),
+];
 ---
 
 <section
@@ -56,337 +73,342 @@ const testimonialsJson = JSON.stringify(
 >
 	<div class="testimonials-layout">
 		<h2 id="testimonials-heading" class="testimonials-heading uppercase leading-[1.15]">
-			<span class="testimonials-heading__line" data-reveal-line data-i18n="testimonials.heading1"
-				>{t(locale, 'testimonials.heading1')}</span
-			>
-			<span class="testimonials-heading__line" data-reveal-line data-i18n="testimonials.heading2"
-				>{t(locale, 'testimonials.heading2')}</span
-			>
+			<span data-i18n="testimonials.heading1">{t(locale, 'testimonials.heading1')}</span>
 		</h2>
 
 		<div class="testimonials-nav" role="group" aria-label="Review navigation">
-			<div class="testimonials-nav__arrows">
-				<button
-					type="button"
-					class="testimonials-nav__btn"
-					data-testimonials-prev
-					aria-label={t(locale, 'testimonials.prev')}
-					data-i18n-aria="testimonials.prev"
+			<button
+				type="button"
+				class="testimonials-nav__btn"
+				data-testimonials-prev
+				aria-label={t(locale, 'testimonials.prev')}
+				data-i18n-aria="testimonials.prev"
+			>
+				<svg
+					class="testimonials-nav__arrow testimonials-nav__arrow--prev"
+					width="22"
+					height="16"
+					viewBox="0 0 22 16"
+					fill="none"
+					aria-hidden="true"
 				>
-					<img
-						src="/icons/simple-arrow.svg"
-						alt=""
-						width="22"
-						height="18"
-						class="testimonials-nav__arrow testimonials-nav__arrow--prev"
-						aria-hidden="true"
-						decoding="async"
-					/>
-				</button>
-				<button
-					type="button"
-					class="testimonials-nav__btn"
-					data-testimonials-next
-					aria-label={t(locale, 'testimonials.next')}
-					data-i18n-aria="testimonials.next"
-				>
-					<img
-						src="/icons/simple-arrow.svg"
-						alt=""
-						width="22"
-						height="18"
-						class="testimonials-nav__arrow"
-						aria-hidden="true"
-						decoding="async"
-					/>
-				</button>
-			</div>
+					<path
+						d="M21 8H1M1 8L8 1M1 8L8 15"
+						stroke="currentColor"
+						stroke-width="1.5"
+						stroke-linecap="round"
+						stroke-linejoin="round"></path>
+				</svg>
+			</button>
+
 			<p class="testimonials-nav__counter" aria-live="polite">
 				<span data-testimonials-current>01</span>
-				<span class="testimonials-nav__counter-sep"> / </span>
+				<span class="testimonials-nav__counter-sep" aria-hidden="true"> — </span>
 				<span data-testimonials-total>{totalLabel}</span>
 			</p>
+
+			<button
+				type="button"
+				class="testimonials-nav__btn"
+				data-testimonials-next
+				aria-label={t(locale, 'testimonials.next')}
+				data-i18n-aria="testimonials.next"
+			>
+				<svg
+					class="testimonials-nav__arrow"
+					width="22"
+					height="16"
+					viewBox="0 0 22 16"
+					fill="none"
+					aria-hidden="true"
+				>
+					<path
+						d="M1 8H21M21 8L14 1M21 8L14 15"
+						stroke="currentColor"
+						stroke-width="1.5"
+						stroke-linecap="round"
+						stroke-linejoin="round"></path>
+				</svg>
+			</button>
 		</div>
 
-		<figure class="testimonials-figure" aria-live="polite">
-			<blockquote class="testimonials-quote" data-testimonials-quote>
-				{first.quote}
-			</blockquote>
-
-			<figcaption class="testimonials-attribution" data-testimonials-attribution>
-				<p class="testimonials-attribution__name" data-testimonials-name>{first.name}</p>
-				<p class="testimonials-attribution__role" data-testimonials-role>{first.role}</p>
-			</figcaption>
-		</figure>
+		<div class="testimonials-viewport">
+			<div class="testimonials-track" data-testimonials-track>
+				{
+					loopCards.map(({ item, index, clone }) => (
+						<figure
+							class:list={['testimonials-card', !clone && index === 0 && 'is-active']}
+							data-testimonials-index={index}
+							data-clone={clone ? 'true' : undefined}
+							aria-hidden={clone || index !== 0 ? 'true' : undefined}
+						>
+							<blockquote class="testimonials-quote">{item.quote}</blockquote>
+							<figcaption class="testimonials-attribution">
+								<p class="testimonials-attribution__name">{item.name}</p>
+								<p class="testimonials-attribution__role">{item.role}</p>
+							</figcaption>
+						</figure>
+					))
+				}
+			</div>
+		</div>
 	</div>
 </section>
 
 <style is:global>
 	.testimonials-layout {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) auto;
+		grid-template-columns: minmax(0, 1fr);
 		grid-template-areas:
-			'heading nav'
-			'figure figure';
-		gap: 2.5rem 1rem;
-		align-items: center;
+			'heading'
+			'cards'
+			'nav';
+		gap: 1.75rem 0;
+		justify-items: stretch;
 	}
 
-	.testimonials-heading {
+	#testimonials-heading.testimonials-heading {
 		grid-area: heading;
+		margin: 0;
 		color: #000000;
-		max-width: 22rem;
-		padding-right: 0.75rem;
-	}
-
-	.testimonials-heading__line {
-		display: block;
-		white-space: nowrap;
-	}
-
-	#testimonials-heading .reveal-char {
-		color: rgba(0, 0, 0, 0.15);
-		transition: color 0.35s ease-out;
-	}
-
-	#testimonials-heading .reveal-char.active {
-		color: #000000;
+		font-size: 1.375rem;
+		text-align: center;
 	}
 
 	.testimonials-nav {
 		grid-area: nav;
 		display: flex;
-		flex-direction: column;
 		align-items: center;
-		justify-content: center;
-		gap: 0.75rem;
-	}
-
-	.testimonials-nav__arrows {
-		display: flex;
-		align-items: center;
-		gap: 0.5rem;
-		order: 1;
+		justify-content: space-between;
+		width: 100%;
+		min-height: 4.5rem;
+		padding: 0;
+		background: transparent;
 	}
 
 	.testimonials-nav__counter {
-		order: 2;
 		margin: 0;
-		font-size: 1.125rem;
+		font-size: 1rem;
 		font-weight: 500;
-		letter-spacing: 0.02em;
-		color: rgba(0, 0, 0, 0.35);
+		letter-spacing: 0.04em;
+		color: rgba(0, 0, 0, 0.4);
 		font-variant-numeric: tabular-nums;
 		text-align: center;
+	}
+
+	.testimonials-nav__counter [data-testimonials-current] {
+		color: #000000;
 	}
 
 	.testimonials-nav__btn {
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		width: 3rem;
-		height: 3rem;
+		width: 3.25rem;
+		height: 3.25rem;
 		padding: 0;
 		border: 0;
 		background: #ffffff;
 		color: #0a0a0b;
 		cursor: pointer;
-		transition:
-			transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-			background-color 0.25s ease;
+		transition: background-color 0.25s ease;
 	}
 
 	.testimonials-nav__btn:focus-visible {
 		outline: 2px solid #0a0a0b;
 		outline-offset: 3px;
-		background-color: #e8e8e8;
-	}
-
-	.testimonials-nav__arrow {
-		display: block;
-		width: auto;
-		height: 0.9rem;
-		flex-shrink: 0;
-		filter: brightness(0);
-		transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-	}
-
-	.testimonials-nav__arrow--prev {
-		transform: scaleX(-1);
-	}
-
-	.testimonials-nav__btn:focus-visible .testimonials-nav__arrow:not(.testimonials-nav__arrow--prev) {
-		transform: translateX(4px);
-	}
-
-	.testimonials-nav__btn:focus-visible .testimonials-nav__arrow--prev {
-		transform: scaleX(-1) translateX(4px);
+		background-color: #ececec;
 	}
 
 	@media (hover: hover) and (pointer: fine) {
 		.testimonials-nav__btn:hover {
-			background-color: #e8e8e8;
+			background-color: #ececec;
 		}
+	}
 
+	.testimonials-nav__arrow {
+		display: block;
+		width: 1.35rem;
+		height: auto;
+		flex-shrink: 0;
+		transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
 		.testimonials-nav__btn:hover .testimonials-nav__arrow:not(.testimonials-nav__arrow--prev) {
-			transform: translateX(4px);
+			transform: translateX(3px);
 		}
 
 		.testimonials-nav__btn:hover .testimonials-nav__arrow--prev {
-			transform: scaleX(-1) translateX(4px);
-		}
-
-		.testimonials-nav__btn:active {
-			transform: scale(0.96);
-			background-color: #dedede;
+			transform: translateX(-3px);
 		}
 	}
 
-	@media (hover: none), (pointer: coarse) {
-		.testimonials-nav__btn:active {
-			transform: scale(0.96);
-			background-color: #e8e8e8;
-		}
-
-		.testimonials-nav__btn:active .testimonials-nav__arrow:not(.testimonials-nav__arrow--prev) {
-			transform: translateX(4px);
-		}
-
-		.testimonials-nav__btn:active .testimonials-nav__arrow--prev {
-			transform: scaleX(-1) translateX(4px);
-		}
-	}
-
-	.testimonials-figure {
-		grid-area: figure;
-		align-self: start;
-		margin: 0;
-		min-width: 0;
-	}
-
-	.testimonials-figure.is-leaving .testimonials-quote,
-	.testimonials-figure.is-leaving .testimonials-attribution {
-		opacity: 0;
-		transition:
-			opacity 0.2s ease;
-	}
-
-	.testimonials-quote {
-		margin: 0;
-		font-size: 1.2rem;
-		font-weight: 500;
-		letter-spacing: var(--letter-spacing-body);
-		line-height: 1.55;
-		color: rgba(0, 0, 0, 0.72);
-		max-width: 42rem;
-	}
-
-	.testimonials-quote__line {
-		display: block;
+	.testimonials-viewport {
+		grid-area: cards;
+		container-type: inline-size;
 		overflow: hidden;
+		width: 100%;
+		touch-action: pan-y;
+		cursor: grab;
+		user-select: none;
 	}
 
-	.testimonials-quote__line-inner {
-		display: block;
-		transform: translate3d(0, 110%, 0);
+	.testimonials-viewport.is-dragging {
+		cursor: grabbing;
+	}
+
+	.testimonials-track {
+		--testimonials-gap: 0px;
+		--testimonials-card-size: 100cqi;
+		display: flex;
+		align-items: stretch;
+		gap: var(--testimonials-gap);
+		width: max-content;
+		transform: translate3d(
+			calc(-2 * (var(--testimonials-card-size) + var(--testimonials-gap))),
+			0,
+			0
+		);
 		transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-		transition-delay: calc(var(--line-i, 0) * 70ms);
+		will-change: transform;
 	}
 
-	.testimonials-quote.is-revealed .testimonials-quote__line-inner {
-		transform: translate3d(0, 0, 0);
+	.testimonials-card {
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: 3rem;
+		box-sizing: border-box;
+		flex: 0 0 var(--testimonials-card-size);
+		width: var(--testimonials-card-size);
+		margin: 0;
+		min-height: 22rem;
+		padding: 2rem 1.5rem 1.75rem;
+		background: #ffffff;
+	}
+
+	#testimonials .testimonials-quote {
+		margin: 0;
+		font-size: 1.25rem;
+		font-weight: 400;
+		letter-spacing: var(--letter-spacing-body);
+		line-height: 1.45;
+		color: rgba(0, 0, 0, 0.38);
+		transition: color 0.45s ease;
+	}
+
+	#testimonials .testimonials-card.is-active .testimonials-quote {
+		font-weight: 600;
+		color: #000000;
 	}
 
 	.testimonials-attribution {
-		margin-top: 2.5rem;
-		opacity: 0;
-		transform: translate3d(0, 0.6rem, 0);
-		transition:
-			opacity 0.45s ease,
-			transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-		transition-delay: 0ms;
+		margin: 0;
 	}
 
-	.testimonials-attribution.is-revealed {
-		opacity: 1;
-		transform: translate3d(0, 0, 0);
+	.testimonials-attribution__name,
+	.testimonials-attribution__role {
+		margin: 0;
+		font-size: 0.9375rem;
+		font-weight: 500;
+		line-height: 1.3;
+		transition: color 0.45s ease;
 	}
 
 	.testimonials-attribution__name {
-		margin: 0;
-		font-size: 1.0625rem;
-		font-weight: 400;
-		line-height: 1.3;
-		color: #0a0a0b;
+		color: rgba(0, 0, 0, 0.38);
+	}
+
+	.testimonials-card.is-active .testimonials-attribution__name {
+		color: #000000;
 	}
 
 	.testimonials-attribution__role {
-		margin: 0.3rem 0 0;
-		font-size: 0.9375rem;
-		font-weight: 500;
-		line-height: 1.35;
-		color: rgba(0, 0, 0, 0.4);
+		margin: 0.2rem 0 0;
+		color: rgba(0, 0, 0, 0.32);
+	}
+
+	.testimonials-card.is-active .testimonials-attribution__role {
+		color: rgba(0, 0, 0, 0.45);
 	}
 
 	@media (min-width: 1024px) {
 		.testimonials-layout {
-			grid-template-columns: auto minmax(0, 1fr) minmax(0, 36rem) auto;
-			grid-template-areas: 'heading . figure nav';
-			column-gap: 1.25rem;
-			row-gap: 4rem;
-			align-items: start;
+			grid-template-columns: minmax(0, 1fr) auto;
+			grid-template-areas:
+				'heading nav'
+				'cards cards';
+			align-items: center;
+			gap: 3.5rem 1.5rem;
 		}
 
-		.testimonials-heading {
-			max-width: 18rem;
+		#testimonials-heading.testimonials-heading {
+			font-size: 1.25rem;
+			text-align: left;
 		}
 
-		.testimonials-figure {
-			padding-right: 3.5rem;
+		#testimonials.testimonials {
+			padding-left: 0;
+			padding-right: 0;
+		}
+
+		#testimonials-heading.testimonials-heading,
+		.testimonials-nav {
+			padding-left: var(--page-gutter);
+			padding-right: var(--page-gutter);
 		}
 
 		.testimonials-nav {
-			gap: 0.85rem;
-			padding-top: 0.15rem;
+			width: auto;
+			min-height: 0;
+			padding-top: 0;
+			padding-bottom: 0;
+			background: transparent;
+			justify-content: flex-end;
+			gap: 1.25rem;
 		}
 
 		.testimonials-nav__counter {
-			font-size: 1.25rem;
+			min-width: 5.5rem;
+			font-size: 1.0625rem;
 		}
 
-		.testimonials-quote {
-			font-size: 1.45rem;
+		.testimonials-track {
+			--testimonials-gap: 0.5rem;
+			--testimonials-card-size: calc((100cqi - 1rem) / 3);
+		}
+
+		.testimonials-track {
+			transform: translate3d(
+				calc(-1 * (var(--testimonials-card-size) + var(--testimonials-gap))),
+				0,
+				0
+			);
+		}
+
+		.testimonials-card {
+			min-height: 24rem;
+			padding: 2.25rem 2rem 1.85rem;
+		}
+
+		.testimonials-card:not(.is-active) {
+			cursor: pointer;
+		}
+
+		#testimonials .testimonials-quote {
+			font-size: 1.2rem;
 			line-height: 1.5;
-			max-width: none;
-		}
-
-		.testimonials-attribution {
-			margin-top: 3rem;
-		}
-
-		.testimonials-attribution__name {
-			font-size: 1.125rem;
-		}
-
-		.testimonials-attribution__role {
-			font-size: 1rem;
 		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.testimonials-figure.is-leaving .testimonials-quote,
-		.testimonials-figure.is-leaving .testimonials-attribution,
-		.testimonials-quote__line-inner,
-		.testimonials-attribution,
-		.testimonials-nav__btn,
+		.testimonials-track,
+		#testimonials .testimonials-quote,
+		.testimonials-attribution__name,
+		.testimonials-attribution__role,
 		.testimonials-nav__arrow {
 			transition: none;
-			transform: none;
-			opacity: 1;
-		}
-
-		.testimonials-nav__arrow--prev {
-			transform: scaleX(-1);
 		}
 	}
 </style>
@@ -398,122 +420,12 @@ const testimonialsJson = JSON.stringify(
 		role: string;
 	};
 
-	function wrapLetters(element: HTMLElement) {
-		const text = element.textContent ?? '';
-		element.textContent = '';
-
-		for (const char of text) {
-			const span = document.createElement('span');
-			span.className = 'reveal-char';
-			span.textContent = char === ' ' ? ' ' : char;
-			element.appendChild(span);
-		}
-	}
-
-	function updateTestimonialsHeadingReveal() {
-		const heading = document.getElementById('testimonials-heading');
-		if (!heading) return;
-
-		const chars = heading.querySelectorAll('.reveal-char');
-		if (!chars.length) return;
-
-		const rect = heading.getBoundingClientRect();
-		const viewportHeight = window.innerHeight;
-		const startLine = viewportHeight * 0.88;
-		const endLine = viewportHeight * 0.45;
-		const range = startLine - endLine;
-		const progress = Math.min(1, Math.max(0, (startLine - rect.top) / range));
-		const activeCount = Math.ceil(progress * chars.length);
-
-		chars.forEach((char, index) => {
-			char.classList.toggle('active', index < activeCount);
-		});
-	}
-
-	let scrollTicking = false;
-
-	function onTestimonialsScroll() {
-		if (scrollTicking) return;
-		scrollTicking = true;
-		requestAnimationFrame(() => {
-			updateTestimonialsHeadingReveal();
-			scrollTicking = false;
-		});
-	}
-
-	function initTestimonialsHeadingReveal() {
-		const heading = document.getElementById('testimonials-heading');
-		if (!heading || heading.dataset.revealInit === 'true') return;
-
-		heading.dataset.revealInit = 'true';
-
-		heading.querySelectorAll('[data-reveal-line]').forEach((line) => {
-			wrapLetters(line as HTMLElement);
-		});
-
-		updateTestimonialsHeadingReveal();
-		window.addEventListener('scroll', onTestimonialsScroll, { passive: true });
-		window.addEventListener('resize', updateTestimonialsHeadingReveal, { passive: true });
-	}
-
 	function padIndex(index: number) {
 		return String(index + 1).padStart(2, '0');
 	}
 
-	function buildQuoteLines(quoteEl: HTMLElement, text: string) {
-		quoteEl.classList.remove('is-revealed');
-		quoteEl.textContent = '';
-
-		const measure = document.createElement('span');
-		measure.setAttribute('aria-hidden', 'true');
-		measure.style.display = 'inline';
-		quoteEl.appendChild(measure);
-
-		const tokens = text.split(/(\s+)/).filter((token) => token.length > 0);
-		const wordSpans: HTMLSpanElement[] = [];
-
-		for (const token of tokens) {
-			const span = document.createElement('span');
-			span.textContent = token;
-			measure.appendChild(span);
-			wordSpans.push(span);
-		}
-
-		const lines: string[] = [];
-		let currentLine = '';
-		let currentTop: number | null = null;
-
-		for (const span of wordSpans) {
-			const top = span.offsetTop;
-			const value = span.textContent ?? '';
-
-			if (currentTop === null || Math.abs(top - currentTop) <= 1) {
-				currentLine += value;
-				currentTop = top;
-			} else {
-				lines.push(currentLine);
-				currentLine = value;
-				currentTop = top;
-			}
-		}
-
-		if (currentLine) lines.push(currentLine);
-
-		quoteEl.textContent = '';
-
-		lines.forEach((lineText, lineIndex) => {
-			const line = document.createElement('span');
-			line.className = 'testimonials-quote__line';
-			line.style.setProperty('--line-i', String(lineIndex));
-
-			const inner = document.createElement('span');
-			inner.className = 'testimonials-quote__line-inner';
-			inner.textContent = lineText;
-			line.appendChild(inner);
-			quoteEl.appendChild(line);
-		});
-
-		return lines.length;
+	function wrapIndex(index: number, length: number) {
+		return ((index % length) + length) % length;
 	}
 
 	function initTestimonialsCarousel() {
@@ -534,138 +446,109 @@ const testimonialsJson = JSON.stringify(
 
 		section.dataset.carouselInit = 'true';
 
-		const figure = section.querySelector('.testimonials-figure') as HTMLElement | null;
-		const quoteEl = section.querySelector('[data-testimonials-quote]') as HTMLElement | null;
-		const attributionEl = section.querySelector(
-			'[data-testimonials-attribution]',
-		) as HTMLElement | null;
-		const nameEl = section.querySelector('[data-testimonials-name]') as HTMLElement | null;
-		const roleEl = section.querySelector('[data-testimonials-role]') as HTMLElement | null;
+		const viewport = section.querySelector('.testimonials-viewport') as HTMLElement | null;
+		const track = section.querySelector('[data-testimonials-track]') as HTMLElement | null;
 		const currentEl = section.querySelector('[data-testimonials-current]') as HTMLElement | null;
 		const prevBtn = section.querySelector('[data-testimonials-prev]') as HTMLButtonElement | null;
 		const nextBtn = section.querySelector('[data-testimonials-next]') as HTMLButtonElement | null;
 
-		if (
-			!figure ||
-			!quoteEl ||
-			!attributionEl ||
-			!nameEl ||
-			!roleEl ||
-			!currentEl ||
-			!prevBtn ||
-			!nextBtn
-		) {
+		if (!viewport || !track || !currentEl || !prevBtn || !nextBtn) {
 			return;
 		}
 
+		const cards = Array.from(track.querySelectorAll<HTMLElement>('.testimonials-card'));
+		const desktopQuery = window.matchMedia('(min-width: 1024px)');
+		const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		const leftClones = 2;
+
 		let index = 0;
 		let isAnimating = false;
-		let revealTimer = 0;
-		let resizeTimer = 0;
-		const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-		const lineStaggerMs = 70;
-		const lineDurationMs = 550;
+		let pendingSnap: number | null = null;
 
-		function applyMeta(item: TestimonialItem) {
-			nameEl!.textContent = item.name;
-			roleEl!.textContent = item.role;
-			currentEl!.textContent = padIndex(index);
+		function visibleCount() {
+			return desktopQuery.matches ? 3 : 1;
 		}
 
-		function lockFigureHeight() {
-			quoteEl!.style.minHeight = '';
-			figure!.style.minHeight = '';
-
-			const previousVisibility = figure!.style.visibility;
-			figure!.style.visibility = 'hidden';
-
-			let tallest = 0;
-			for (const item of items) {
-				applyMeta(item);
-				buildQuoteLines(quoteEl!, item.quote);
-				quoteEl!.classList.add('is-revealed');
-				attributionEl!.classList.add('is-revealed');
-				tallest = Math.max(tallest, figure!.getBoundingClientRect().height);
-			}
-
-			figure!.style.visibility = previousVisibility;
-			figure!.style.minHeight = tallest > 0 ? `${Math.ceil(tallest)}px` : '';
+		function trackIndexFor(logicalIndex: number) {
+			return leftClones + logicalIndex - (visibleCount() === 3 ? 1 : 0);
 		}
 
-		function revealQuote(animate: boolean) {
-			figure!.classList.remove('is-leaving');
-			const lineCount = quoteEl!.querySelectorAll('.testimonials-quote__line').length;
+		function setActive(activeIndex: number) {
+			cards.forEach((card) => {
+				const cardIndex = Number(card.dataset.testimonialsIndex);
+				const isClone = card.dataset.clone === 'true';
+				const active = cardIndex === activeIndex;
+				card.classList.toggle('is-active', active);
+				if (active && !isClone) card.removeAttribute('aria-hidden');
+				else card.setAttribute('aria-hidden', 'true');
+			});
+			currentEl!.textContent = padIndex(activeIndex);
+		}
 
+		function setPosition(logicalIndex: number, animate: boolean) {
+			const trackIndex = trackIndexFor(logicalIndex);
+			track!.style.transition = animate && !reducedMotion ? '' : 'none';
+			track!.style.transform = `translate3d(calc(${-trackIndex} * (var(--testimonials-card-size) + var(--testimonials-gap))), 0, 0)`;
 			if (!animate || reducedMotion) {
-				quoteEl!.classList.add('is-revealed');
-				attributionEl!.style.transitionDelay = '0ms';
-				attributionEl!.classList.add('is-revealed');
-				isAnimating = false;
-				return;
+				void track!.offsetWidth;
+				track!.style.transition = '';
 			}
-
-			void quoteEl!.offsetWidth;
-			quoteEl!.classList.add('is-revealed');
-
-			const attributionDelay = Math.max(140, (lineCount - 1) * lineStaggerMs + 180);
-			attributionEl!.style.transitionDelay = `${attributionDelay}ms`;
-			attributionEl!.classList.add('is-revealed');
-
-			window.clearTimeout(revealTimer);
-			revealTimer = window.setTimeout(
-				() => {
-					isAnimating = false;
-				},
-				attributionDelay + lineDurationMs,
-			);
-		}
-
-		function showItem(item: TestimonialItem, animate: boolean) {
-			applyMeta(item);
-			buildQuoteLines(quoteEl!, item.quote);
-
-			if (!animate || reducedMotion) {
-				revealQuote(false);
-				return;
-			}
-
-			requestAnimationFrame(() => revealQuote(true));
 		}
 
 		function goTo(nextIndex: number) {
 			if (isAnimating || !items.length) return;
 
-			const wrapped = ((nextIndex % items.length) + items.length) % items.length;
-			if (wrapped === index) return;
+			const delta = nextIndex - index;
+			if (delta === 0) return;
 
+			const wrapped = wrapIndex(nextIndex, items.length);
+			const crossesEdge = nextIndex < 0 || nextIndex >= items.length;
+
+			isAnimating = !reducedMotion;
 			index = wrapped;
-			const item = items[index];
+			setActive(wrapped);
 
 			if (reducedMotion) {
-				showItem(item, false);
+				setPosition(wrapped, false);
 				return;
 			}
 
-			isAnimating = true;
-			attributionEl!.style.transitionDelay = '0ms';
-			figure!.classList.add('is-leaving');
+			if (crossesEdge) {
+				pendingSnap = wrapped;
+				setPosition(nextIndex, true);
+				return;
+			}
 
-			window.setTimeout(() => {
-				attributionEl!.classList.remove('is-revealed');
-				quoteEl!.classList.remove('is-revealed');
-				showItem(item, true);
-			}, 200);
+			pendingSnap = null;
+			setPosition(wrapped, true);
 		}
 
-		function refreshLayout(animateCurrent = false) {
-			lockFigureHeight();
-			showItem(items[index], animateCurrent);
-		}
+		track.addEventListener('transitionend', (event) => {
+			if (event.target !== track || event.propertyName !== 'transform') return;
 
-		refreshLayout(false);
+			if (pendingSnap !== null) {
+				const snapIndex = pendingSnap;
+				pendingSnap = null;
+				setPosition(snapIndex, false);
+			}
+
+			isAnimating = false;
+		});
+
+		setActive(index);
+		setPosition(index, false);
 
 		prevBtn.addEventListener('click', () => goTo(index - 1));
 		nextBtn.addEventListener('click', () => goTo(index + 1));
+
+		track.addEventListener('click', (event) => {
+			const card = (event.target as HTMLElement | null)?.closest<HTMLElement>('.testimonials-card');
+			if (!card || !desktopQuery.matches) return;
+
+			const cardIndex = Number(card.dataset.testimonialsIndex);
+			if (cardIndex === wrapIndex(index - 1, items.length)) goTo(index - 1);
+			else if (cardIndex === wrapIndex(index + 1, items.length)) goTo(index + 1);
+		});
 
 		section.addEventListener('keydown', (event) => {
 			if (event.key === 'ArrowLeft') {
@@ -677,21 +560,143 @@ const testimonialsJson = JSON.stringify(
 			}
 		});
 
-		window.addEventListener(
-			'resize',
-			() => {
-				window.clearTimeout(resizeTimer);
-				resizeTimer = window.setTimeout(() => {
-					if (isAnimating) return;
-					refreshLayout(false);
-				}, 120);
+		desktopQuery.addEventListener('change', () => {
+			pendingSnap = null;
+			isAnimating = false;
+			setPosition(index, false);
+		});
+
+		let dragPointerId: number | null = null;
+		let dragStartX = 0;
+		let dragStartY = 0;
+		let dragDeltaX = 0;
+		let dragLocked = false;
+		let dragMoved = false;
+		let suppressClick = false;
+		let lastDragX = 0;
+		let lastDragTime = 0;
+		let dragVelocity = 0;
+
+		function stepSize() {
+			const card = cards[0];
+			if (!card) return viewport!.clientWidth;
+			const gap = Number.parseFloat(getComputedStyle(track!).columnGap || getComputedStyle(track!).gap) || 0;
+			return card.getBoundingClientRect().width + gap;
+		}
+
+		function setDragOffset(deltaX: number) {
+			const step = stepSize();
+			const maxDrag = step * 1.05;
+			const clamped = Math.max(-maxDrag, Math.min(maxDrag, deltaX));
+			const base = -trackIndexFor(index) * step;
+			track!.style.transition = 'none';
+			track!.style.transform = `translate3d(${base + clamped}px, 0, 0)`;
+
+			const previewIndex =
+				clamped <= -step * 0.5
+					? wrapIndex(index + 1, items.length)
+					: clamped >= step * 0.5
+						? wrapIndex(index - 1, items.length)
+						: index;
+			setActive(previewIndex);
+			return clamped;
+		}
+
+		function endDrag() {
+			if (dragPointerId === null) return;
+
+			const pointerId = dragPointerId;
+			dragPointerId = null;
+			viewport!.classList.remove('is-dragging');
+			if (viewport!.hasPointerCapture(pointerId)) viewport!.releasePointerCapture(pointerId);
+
+			if (!dragLocked) {
+				dragDeltaX = 0;
+				return;
+			}
+
+			const step = stepSize();
+			const threshold = Math.max(36, step * 0.18);
+			const flicked = Math.abs(dragVelocity) > 0.45;
+			let target = index;
+
+			if (dragDeltaX <= -threshold || (flicked && dragVelocity < 0)) target = index + 1;
+			else if (dragDeltaX >= threshold || (flicked && dragVelocity > 0)) target = index - 1;
+
+			suppressClick = dragMoved;
+			dragLocked = false;
+			dragMoved = false;
+
+			if (target === index) {
+				setActive(index);
+				setPosition(index, !reducedMotion);
+				if (!reducedMotion) isAnimating = true;
+				return;
+			}
+
+			goTo(target);
+		}
+
+		viewport.addEventListener('pointerdown', (event) => {
+			if (event.button !== 0 || isAnimating || dragPointerId !== null) return;
+
+			dragPointerId = event.pointerId;
+			dragStartX = event.clientX;
+			dragStartY = event.clientY;
+			dragDeltaX = 0;
+			dragLocked = false;
+			dragMoved = false;
+			suppressClick = false;
+			lastDragX = event.clientX;
+			lastDragTime = performance.now();
+			dragVelocity = 0;
+		});
+
+		viewport.addEventListener('pointermove', (event) => {
+			if (dragPointerId !== event.pointerId) return;
+
+			const deltaX = event.clientX - dragStartX;
+			const deltaY = event.clientY - dragStartY;
+
+			if (!dragLocked) {
+				if (Math.abs(deltaX) < 8 && Math.abs(deltaY) < 8) return;
+				if (Math.abs(deltaY) > Math.abs(deltaX)) {
+					dragPointerId = null;
+					return;
+				}
+				dragLocked = true;
+				viewport!.classList.add('is-dragging');
+				viewport!.setPointerCapture(event.pointerId);
+			}
+
+			event.preventDefault();
+			dragMoved = true;
+
+			const now = performance.now();
+			const elapsed = now - lastDragTime;
+			if (elapsed > 0) dragVelocity = (event.clientX - lastDragX) / elapsed;
+			lastDragX = event.clientX;
+			lastDragTime = now;
+
+			dragDeltaX = setDragOffset(deltaX);
+		}, { passive: false });
+
+		viewport.addEventListener('pointerup', endDrag);
+		viewport.addEventListener('pointercancel', endDrag);
+
+		track.addEventListener(
+			'click',
+			(event) => {
+				if (!suppressClick) return;
+				event.preventDefault();
+				event.stopPropagation();
+				suppressClick = false;
 			},
-			{ passive: true },
+			true,
 		);
 	}
 
 	function initTestimonialsSection() {
-		initTestimonialsHeadingReveal();
 		initTestimonialsCarousel();
 	}
 

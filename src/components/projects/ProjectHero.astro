@@ -67,7 +67,7 @@ const heroRawText = heroLines.join('\n').trim();
 		)
 	}
 
-	<div class="relative z-10 flex h-full items-end px-[var(--page-gutter)] pb-[calc(6.75rem+env(safe-area-inset-bottom,0px))] pt-28 md:pb-[72px]">
+	<div class="project-hero__copy relative z-10 flex h-full items-end px-[var(--page-gutter)] pt-28">
 		<div class="project-hero__row flex w-full flex-col gap-[40px] lg:flex-row lg:items-end lg:gap-[56px]">
 			<div class="project-hero__title-wrap min-w-0 flex-1">
 				<h3
@@ -108,6 +108,10 @@ const heroRawText = heroLines.join('\n').trim();
 
 	.project-hero-background {
 		object-position: center center;
+	}
+
+	.project-hero__copy {
+		padding-bottom: calc(var(--pixel-band, 96px) + var(--pixel-clearance, 1.5rem));
 	}
 
 	.project-hero__client-label {

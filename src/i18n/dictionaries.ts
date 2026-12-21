@@ -64,8 +64,8 @@ export const dictionaries: Record<Locale, Dictionary> = {
 			'Our work is a mix of two worlds. We look at the human side of your business to understand your goals, and then we use high-end technology to make them real. Because we are brothers, we work as one. This means your project is always consistent, from the first sketch to the final line of code. We are here to help you grow and leave a mark on the digital world.',
 		'about.readMore': 'Read more about us',
 
-		'testimonials.heading1': '[The Voice',
-		'testimonials.heading2': 'of clients]',
+		'testimonials.heading1': '[Client reviews]',
+		'testimonials.heading2': '',
 		'testimonials.description':
 			'Every digital landmark we create is a result of deep trust and precise execution.',
 		'testimonials.prev': 'Previous review',
@@ -241,8 +241,8 @@ export const dictionaries: Record<Locale, Dictionary> = {
 			'Nasza praca łączy dwa światy. Patrzymy na ludzką stronę Twojego biznesu, by zrozumieć cele, a potem używamy zaawansowanej technologii, by je zrealizować. Jesteśmy braćmi, więc działamy jako jeden zespół. Dzięki temu projekt jest spójny — od pierwszego szkicu po ostatnią linię kodu. Jesteśmy tu, by pomóc Ci rosnąć i zostawić ślad w cyfrowym świecie.',
 		'about.readMore': 'Więcej o nas',
 
-		'testimonials.heading1': '[Głos',
-		'testimonials.heading2': 'klientów]',
+		'testimonials.heading1': '[Opinie klientów]',
+		'testimonials.heading2': '',
 		'testimonials.description':
 			'Każdy cyfrowy punkt orientacyjny, który tworzymy, jest wynikiem głębokiego zaufania i precyzyjnej realizacji.',
 		'testimonials.prev': 'Poprzednia opinia',
@@ -418,8 +418,8 @@ export const dictionaries: Record<Locale, Dictionary> = {
 			'Nuestro trabajo une dos mundos. Miramos el lado humano de tu negocio para entender tus objetivos y luego usamos tecnología de alto nivel para hacerlos reales. Como somos hermanos, trabajamos como uno. Eso significa que tu proyecto siempre es coherente, desde el primer boceto hasta la última línea de código. Estamos aquí para ayudarte a crecer y dejar huella en el mundo digital.',
 		'about.readMore': 'Más sobre nosotros',
 
-		'testimonials.heading1': '[La voz',
-		'testimonials.heading2': 'de los clientes]',
+		'testimonials.heading1': '[Reseñas de clientes]',
+		'testimonials.heading2': '',
 		'testimonials.description':
 			'Cada hito digital que creamos es resultado de una confianza profunda y una ejecución precisa.',
 		'testimonials.prev': 'Reseña anterior',
