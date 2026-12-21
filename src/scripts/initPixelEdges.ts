@@ -54,7 +54,8 @@ function cellNoise(col: number, row: number, salt: number): number {
 	const right = hash(col + 1, row, salt);
 	const down = hash(col, row + 1, salt);
 	const left = hash(col - 1, row, salt);
-	return center * 0.58 + right * 0.14 + down * 0.14 + left * 0.14;
+	// Keep most of the decision on this square so neighbors can differ.
+	return center * 0.78 + right * 0.08 + down * 0.07 + left * 0.07;
 }
 
 /** Base zone heights: lower, upper, middle, upper. Each edge rearranges them. */
@@ -86,12 +87,13 @@ function zoneHeight(col: number, cols: number, salt: number): number {
 /** Uneven skyline inside each zone: short chunks and occasional taller spikes. */
 function columnRidge(col: number, cols: number, salt: number): number {
 	const zone = zoneHeight(col, cols, salt);
-	const chunk = hash(Math.floor(col / 3), 7, salt + 11);
+	const chunk = hash(Math.floor(col / 2), 7, salt + 11);
 	const spike = hash(col, 11, salt + 19);
-	const spikeBoost = spike > 0.78 ? (spike - 0.78) * 1.4 : 0;
-	const local = clamp(chunk * 0.7 + spike * 0.3 + spikeBoost, 0, 1);
-	// Low zones stay low; taller zones keep more of the local breakup.
-	return clamp(zone * 0.88 + local * 0.12 * (0.25 + zone), 0, 1);
+	const pair = hash(col + 1, 5, salt + 23);
+	const spikeBoost = spike > 0.72 ? (spike - 0.72) * 1.6 : 0;
+	const local = clamp(chunk * 0.42 + spike * 0.38 + pair * 0.2 + spikeBoost, 0, 1);
+	// Keep the large zone slope, and let neighboring squares step up and down.
+	return clamp(zone + (local - 0.48) * 0.34, 0, 1);
 }
 
 function rebuildEdge(edge: PixelEdge) {
@@ -113,20 +115,6 @@ function rebuildEdge(edge: PixelEdge) {
 
 	for (let col = 0; col < edge.cols; col += 1) {
 		ridge[col] = columnRidge(col, edge.cols, edge.salt);
-	}
-
-	const rawRidge = ridge.slice();
-	for (let col = 0; col < edge.cols; col += 1) {
-		let sum = 0;
-		let weight = 0;
-		for (let offset = -4; offset <= 4; offset += 1) {
-			const sample = col + offset;
-			if (sample < 0 || sample >= edge.cols) continue;
-			const w = 1 - Math.abs(offset) / 5;
-			sum += rawRidge[sample] * w;
-			weight += w;
-		}
-		ridge[col] = sum / weight;
 	}
 
 	for (let row = 0; row < edge.rows; row += 1) {
@@ -162,30 +150,30 @@ function cellFill(edge: PixelEdge, col: number, row: number, progress: number): 
 		if (row >= rows - 2) return 1;
 
 		const columnTop = rows - 2 - mass;
-		if (row >= columnTop + 1.35) return 1;
+		if (row >= columnTop + 2.4) return 1;
 
 		const above = columnTop - row;
-		if (above <= 1.8) {
-			return clamp(0.78 - above * 0.22, 0.18, 0.92);
+		if (above <= 2.6) {
+			return clamp(0.86 - above * 0.2, 0.12, 0.94);
 		}
 
 		// Loose squares and small clusters sit above the ragged rim.
-		const drift = Math.max(0, 1 - above / (2.5 + ridge * 6));
-		return drift * (0.1 + progress * 0.22);
+		const drift = Math.max(0, 1 - above / (3.2 + ridge * 7));
+		return drift * (0.16 + progress * 0.3);
 	}
 
 	if (row < 2) return 1;
 
 	const columnBottom = 1 + mass;
-	if (row <= columnBottom - 1.35) return 1;
+	if (row <= columnBottom - 2.4) return 1;
 
 	const below = row - columnBottom;
-	if (below <= 1.8) {
-		return clamp(0.78 - below * 0.22, 0.18, 0.92);
+	if (below <= 2.6) {
+		return clamp(0.86 - below * 0.2, 0.12, 0.94);
 	}
 
-	const drift = Math.max(0, 1 - below / (2.5 + ridge * 6));
-	return drift * (0.1 + progress * 0.22);
+	const drift = Math.max(0, 1 - below / (3.2 + ridge * 7));
+	return drift * (0.16 + progress * 0.3);
 }
 
 function cellRevealRank(edge: PixelEdge, col: number, row: number): number {
