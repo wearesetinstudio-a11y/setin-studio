@@ -1,5 +1,5 @@
 ---
-title: 'Bar Turysta Rebranding'
+title: 'Bar Turysta rebranding'
 client: 'Independent project'
 tags: ['Brand Design']
 thumbnail: '/portfolio/turysta/Cover.webm'

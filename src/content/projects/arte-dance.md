@@ -1,5 +1,5 @@
 ---
-title: "Arte de Baile — Brand Identity"
+title: "Arte de Baile — brand identity"
 client: "Arte de Baile"
 tags: ['Brand Design', 'Motion', 'AI Direction']
 thumbnail: '/portfolio/arte-dance/cover.webm'
@@ -52,7 +52,7 @@ sections:
       The project for Arte de Baile proves that expressiveness stems from reduction rather than excess. The combination of a minimalist palette, a fluid logotype, and a flexible operational framework allows the brand to effectively distance itself from mass standards. We deliver a visual platform respecting the founder's vision and setting a new benchmark for boutique movement studios.
 i18n:
   pl:
-    title: "Arte de Baile - Identity"
+    title: "Arte de Baile - identity"
     client: "Arte de Baile"
     heroSubtitle: "Projektowanie tożsamości wizualnej dla butikowego studia tańca"
     service: "Brand Design, Motion, AI Direction"
@@ -88,7 +88,7 @@ i18n:
         text: |-
           Projekt dla Arte de Baile dowodzi, że wyrazistość wynika z redukcji, a nie nadmiaru. Połączenie minimalistycznej palety, płynnego logotypu oraz elastycznej ramy operacyjnej pozwala marce skutecznie odciąć się od masowych standardów. Dostarczamy platformę wizualną, która szanuje wizję założycielki i wyznacza nowy punkt odniesienia dla butikowych studiów ruchu.
   es:
-    title: "Arte de Baile — Identidad de Marca"
+    title: "Arte de Baile — identidad de marca"
     client: "Arte de Baile"
     heroSubtitle: "Diseño de identidad visual para un estudio de danza boutique"
     service: "Brand Design, Motion, AI Direction"

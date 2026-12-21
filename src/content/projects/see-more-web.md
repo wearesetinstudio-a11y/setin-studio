@@ -1,5 +1,5 @@
 ---
-title: "See More Logistics Landing Page"
+title: "See More Logistics landing page"
 client: "See More Logistics"
 tags: ['Motion', 'Websites', 'Engineering', 'Product Design']
 thumbnail: '/portfolio/see-more-web/Cover.webm'
@@ -74,7 +74,7 @@ sections:
       The platform is integrated with Google Analytics to track traffic, conversion paths, and section engagement.
 i18n:
   pl:
-    title: "See More Logistics Landing Page"
+    title: "See More Logistics landing page"
     client: "See More Logistics"
     heroSubtitle: "Landing page dla panamskiego startupu logistycznego b2b."
     service: "UX/UI Design, AI-Code, Wdrożenie, Animacje"
@@ -137,7 +137,7 @@ i18n:
           
           Serwis zintegrowaliśmy z narzędziami analitycznymi Google Analytics. Weszliśmy w etap monitorowania ruchu, zachowań użytkowników na ścieżce konwersji oraz poziomu zaangażowania w poszczególnych sekcjach.
   es:
-    title: "See More Logistics Landing Page"
+    title: "See More Logistics landing page"
     client: "See More Logistics"
     heroSubtitle: "Landing Page B2B para empresa de transporte y logística en Panamá."
     service: "Diseño UX/UI, AI-Code, Desarrollo, Animación"

@@ -1,5 +1,5 @@
 ---
-title: "Arte de Baile Digital Flagship"
+title: "Arte de Baile digital flagship"
 client: "Arte de Baile"
 tags: ['Websites', 'Engineering', 'Product Design']
 thumbnail: '/portfolio/arte-dance-web/cover.webm'
@@ -47,7 +47,7 @@ sections:
       The website successfully bridges physical technique and digital craftsmanship. By combining performance first frontend engineering in Cursor, tailored micro interactions, and visual storytelling, the platform elevates the studio above mass market alternatives. It delivers a fast and optimized space honoring expertise and setting benchmarks for boutique studios.
 i18n:
   pl:
-    title: "Arte de Baile Digital Flagship"
+    title: "Arte de Baile digital flagship"
     client: "Arte de Baile"
     heroSubtitle: "Inżynieria wydajnego doświadczenia webowego dla butikowego studia ruchu"
     service: "Web Design, Engineering, Product Design"
@@ -79,7 +79,7 @@ i18n:
         text: |-
           Strona pomyślnie łączy technikę fizyczną z rzemiosłem cyfrowym. Łącząc inżynierię frontendu opartą na wydajności w Cursorze, dopasowane interakcje oraz opowiadanie historią wizualną, platforma wyróżnia studio spośród masowych alternatyw. Dostarcza szybką i zoptymalizowaną przestrzeń szanującą eksperckość i wyznaczającą standardy.
   es:
-    title: "Arte de Baile Digital Flagship"
+    title: "Arte de Baile digital flagship"
     client: "Arte de Baile"
     heroSubtitle: "Ingeniería de una experiencia web de alto rendimiento para un estudio de movimiento boutique"
     service: "Web Design, Engineering, Product Design"

@@ -1,5 +1,5 @@
 ---
-title: MexiMunchies Rebranding
+title: MexiMunchies rebranding
 client: MexiMunchies
 tags: ['Brand Design', 'Motion']
 thumbnail: '/portfolio/mexi-munchies/cover.webp'

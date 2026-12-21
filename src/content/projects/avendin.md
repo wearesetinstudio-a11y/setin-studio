@@ -1,5 +1,5 @@
 ---
-title: Avendin Branding
+title: Avendin branding
 client: Avendin
 tags: ['Brand Design', 'Motion']
 thumbnail: '/portfolio/avendin/Cover.webm'
@@ -49,7 +49,7 @@ sections:
       With clear offer structures and a cohesive digital presence, Avendin shortened negotiation cycles with property owners. The brand successfully built market authority in Panama by bridging high-tech vending equipment with straightforward business transparency.
 i18n:
   pl:
-    title: 'Avendin Branding'
+    title: 'Avendin branding'
     client: 'Avendin'
     heroSubtitle: 'Identyfikacja wizualna dla lidera smart vendingu w Panamie'
     service: 'Strategia, Identyfikacja, Branding'
@@ -90,7 +90,7 @@ i18n:
 
           Dzięki przejrzystej strukturze oferty i spójnej obecności cyfrowej zespół Avendin skrócił proces negocjacji z właścicielami nieruchomości. Marka zbudowała trwały autorytet na rynku panamskim, łącząc zaawansowaną technologię automatów z biznesową przejrzystością.
   es:
-    title: 'Avendin Branding'
+    title: 'Avendin branding'
     client: 'Avendin'
     heroSubtitle: 'Identidad visual para proveedor de vending inteligente en Panamá'
     service: 'Estrategia, Identidad, Branding'

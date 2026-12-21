@@ -1,5 +1,5 @@
 ---
-title: Agencia Panamá Pacífico Rebranding
+title: Agencia Panamá Pacífico rebranding
 client: Agencia Panamá Pacífico
 tags: ['Brand Design', 'Motion']
 thumbnail: '/portfolio/app/Cover.webm'
@@ -64,7 +64,7 @@ sections:
     afterGroup: 6
 i18n:
   pl:
-    title: 'Agencia Panamá Pacífico Rebranding'
+    title: 'Agencia Panamá Pacífico rebranding'
     client: 'Agencia Panamá Pacífico'
     heroSubtitle: 'Nowa tożsamość państwowej agencji zarządzającej największą strefą wolnocłową w Ameryce Łacińskiej'
     service: 'Rebranding'
@@ -114,7 +114,7 @@ i18n:
 
           W rezultacie dostarczyliśmy Agencia Panamá Pacífico spójny system tożsamości wizualnej i komunikacyjnej, który przekształcił urzędowy wizerunek w markę międzynarodowego centrum biznesowego. Projekt ugruntował pozycję agencji jako profesjonalnego, godnego zaufania partnera w regionie.
   es:
-    title: 'Agencia Panamá Pacífico Rebranding'
+    title: 'Agencia Panamá Pacífico rebranding'
     client: 'Agencia Panamá Pacífico'
     heroSubtitle: 'Nueva identidad para la agencia gubernamental que gestiona la zona franca líder en Panamá'
     service: 'Rebranding'

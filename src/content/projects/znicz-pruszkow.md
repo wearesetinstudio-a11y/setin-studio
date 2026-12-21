@@ -1,5 +1,5 @@
 ---
-title: Znicz Pruszków Rebranding
+title: Znicz Pruszków rebranding
 client: Znicz Pruszków
 tags: ['AI Direction', 'Brand Design', 'Motion']
 thumbnail: '/portfolio/znicz-pruszkow/cover.webm'
@@ -41,7 +41,7 @@ sections:
     afterGroup: 4
 i18n:
   pl:
-    title: Znicz Pruszków Rebranding
+    title: Znicz Pruszków rebranding
     client: Znicz Pruszków
     heroSubtitle: 'Znicz, który jednoczy. Nowoczesna wizja tradycji.'
     service: 'AI Direction, Brand Design, Motion'
@@ -73,7 +73,7 @@ i18n:
           Projekt objął także stworzenie pełnych zestawów strojów meczowych przygotowanych do produkcji. Komplet domowy operuje kremowo-czerwoną kolorystyką z tradycyjnymi pasami oraz autorskim hasłem umieszczonym po wewnętrznej stronie kołnierzyka. Zestaw wyjazdowy zaprojektowaliśmy w ciemnej, kontrastowej odsłonie o technicznym zacięciu. Przy użyciu zaawansowanego renderowania przygotowaliśmy precyzyjne wizualizacje oddające strukturę materiałów i układ szwów w warunkach meczowych. Gotowy koncept przesłaliśmy bezpośrednio do zarządu klubu Znicz Pruszków jako kompleksową propozycję wdrożeniową.
         afterGroup: 4
   es:
-    title: Znicz Pruszków Rebranding
+    title: Znicz Pruszków rebranding
     client: Znicz Pruszków
     heroSubtitle: 'El fuego que une. Una visión contemporánea de la tradición.'
     service: 'AI Direction, Brand Design, Motion'

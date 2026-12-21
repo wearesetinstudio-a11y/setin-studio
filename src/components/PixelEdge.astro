@@ -1,0 +1,65 @@
+---
+interface Props {
+	color: string;
+	/** rise: squares climb over the previous section. fall: squares drop onto the next section. */
+	mode?: 'rise' | 'fall';
+}
+
+const { color, mode = 'rise' } = Astro.props;
+---
+
+<div
+	class:list={['pixel-edge', mode === 'fall' ? 'pixel-edge--fall' : 'pixel-edge--rise']}
+	data-pixel-edge
+	data-pixel-color={color}
+	data-pixel-mode={mode}
+	aria-hidden="true"
+>
+	<canvas class="pixel-edge__canvas"></canvas>
+</div>
+
+<style is:global>
+	:root {
+		--pixel-cell: 6px;
+		--pixel-rows: 16;
+		--pixel-band: calc(var(--pixel-rows) * var(--pixel-cell));
+		--pixel-clearance: 1.5rem;
+	}
+
+	.pixel-edge {
+		position: relative;
+		z-index: 25;
+		height: var(--pixel-band);
+		pointer-events: none;
+		overflow: hidden;
+	}
+
+	.pixel-edge--rise {
+		margin-top: calc(var(--pixel-band) * -1);
+		margin-bottom: -1px;
+	}
+
+	.pixel-edge--fall {
+		margin-top: -1px;
+		margin-bottom: calc(var(--pixel-band) * -1);
+	}
+
+	.pixel-edge__canvas {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+
+	@media (min-width: 768px) {
+		:root {
+			--pixel-rows: 26;
+		}
+	}
+</style>
+
+<script>
+	import { initPixelEdges } from '../scripts/initPixelEdges.ts';
+
+	initPixelEdges();
+	document.addEventListener('astro:page-load', initPixelEdges);
+</script>

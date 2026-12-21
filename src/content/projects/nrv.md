@@ -1,5 +1,5 @@
 ---
-title: Web Platform for Control System Provider
+title: Web platform for control system provider
 client: "NRV Systems"
 tags: ['Motion', 'Websites', 'Engineering', 'Product Design']
 thumbnail: '/portfolio/nrv-web/cover.opt.webp'

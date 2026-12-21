@@ -6,6 +6,7 @@ import ProjectsSection from '../components/ProjectsSection.astro';
 import ClientsSection from '../components/ClientsSection.astro';
 import AboutSection from '../components/AboutSection.astro';
 import TestimonialsSection from '../components/TestimonialsSection.astro';
+import PixelEdge from '../components/PixelEdge.astro';
 import RollingLink from '../components/RollingLink.astro';
 import { getCollection } from 'astro:content';
 import { getSiteCounts } from '../utils/getSiteCounts.ts';
@@ -80,8 +81,8 @@ function formatHeroLocationTime(timeZone: string, date = new Date()) {
 
 	<Header projectCount={projectCount} waitForIntro={true} />
 
-	<main class="relative z-20 flex-1">
-		<section id="hero-section" class="hero-section relative pb-6 md:pb-10">
+	<main class="home-main relative z-20 flex-1">
+		<section id="hero-section" class="hero-section relative">
 			<div class="hero-section__primary relative z-10 w-full">
 				<div class="hero-section__pin" data-hero-pin>
 					<div class="hero-headline-wrap min-w-0" data-hero-headline-wrap>
@@ -334,6 +335,7 @@ function formatHeroLocationTime(timeZone: string, date = new Date()) {
 			});
 		</script>
 
+		<PixelEdge color="#0A0A0B" mode="rise" />
 		<ClientsSection />
 
 		<ProjectsSection projects={projects} />
@@ -341,7 +343,6 @@ function formatHeroLocationTime(timeZone: string, date = new Date()) {
 		<AboutSection />
 
 		<TestimonialsSection />
-
 	</main>
 
 	<Footer />
@@ -611,6 +612,28 @@ function formatHeroLocationTime(timeZone: string, date = new Date()) {
 		word-break: normal;
 	}
 
+	.hero-section {
+		/* Keep hero copy above the logo pixel field. */
+		padding-bottom: calc(var(--pixel-band, 96px) + var(--pixel-clearance, 1.5rem));
+	}
+
+	.about-visual__content {
+		padding-bottom: calc(var(--pixel-band, 96px) + var(--pixel-clearance, 1.5rem));
+	}
+
+	.home-main #clients-section,
+	.home-main #work,
+	.home-main #about-content,
+	.home-main #testimonials {
+		padding-top: 100px;
+		padding-bottom: 100px;
+	}
+
+	/* Pixel fields overlap these bottoms, so the 100px stays clear above the squares. */
+	.home-main #testimonials {
+		padding-bottom: calc(100px + var(--pixel-band, 96px));
+	}
+
 	.hero-section__primary {
 		position: relative;
 		/* svh stays stable when mobile browser chrome shows/hides (dvh jumps) */
@@ -828,7 +851,7 @@ function formatHeroLocationTime(timeZone: string, date = new Date()) {
 
 	@media (max-width: 767px) {
 		.hero-monument {
-			font-size: clamp(2.6rem, 11vw, 3.35rem);
+			font-size: 14vw;
 		}
 	}
 

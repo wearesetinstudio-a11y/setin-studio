@@ -39,14 +39,14 @@ export const dictionaries: Record<Locale, Dictionary> = {
 		'hero.service.development': 'Development',
 		'hero.servicesAria': 'Services',
 
-		'clients.heading1': '[the clients we worked with]',
+		'clients.heading1': '[our clients]',
 		'clients.heading2': '',
 		'clients.description':
-			"From local innovators to global visionaries, we've helped plenty of brands find their edge and own their space in the digital landscape.",
+			'Since 15 years, we are creating the brands and products that solves the real business problems.',
 
-		'projects.heading': '[Our finest work]',
+		'projects.heading': '[Selected projects]',
 		'projects.description':
-			"We don't follow trends, we set the tone. These are the collaborations that redefined the standard for our partners.",
+			'At Setin Studio we do not follow trends. We set them.',
 		'projects.seeAll': 'More projects',
 		'projects.view': 'view',
 		'projects.soon': 'soon',
@@ -216,14 +216,14 @@ export const dictionaries: Record<Locale, Dictionary> = {
 		'hero.service.development': 'Development',
 		'hero.servicesAria': 'Usługi',
 
-		'clients.heading1': 'Nasi klienci',
+		'clients.heading1': '[nasi klienci]',
 		'clients.heading2': '',
 		'clients.description':
-			'Spędziliśmy lata tworząc marki i produkty, które rozwiązują realne wyzwania biznesowe.',
+			'Od 15 lat tworzymy marki i produkty, które rozwiązują realne wyzwania biznesowe.',
 
-		'projects.heading': '[Nasze najlepsze prace]',
+		'projects.heading': '[Wybrane projekty]',
 		'projects.description':
-			'Nie podążamy za trendami — wyznaczamy ton. To współprace, które podniosły standard dla naszych partnerów.',
+			'W Setin Studio nie podążamy za trendami. My je wyznaczamy.',
 		'projects.seeAll': 'Więcej projektów',
 		'projects.view': 'zobacz',
 		'projects.soon': 'wkrótce',
@@ -393,14 +393,14 @@ export const dictionaries: Record<Locale, Dictionary> = {
 		'hero.service.development': 'Desarrollo',
 		'hero.servicesAria': 'Servicios',
 
-		'clients.heading1': 'Quienes están',
-		'clients.heading2': 'con nosotros',
+		'clients.heading1': '[nuestros clientes]',
+		'clients.heading2': '',
 		'clients.description':
-			'Desde innovadores locales hasta visionarios globales, hemos ayudado a muchas marcas a encontrar su ventaja y ocupar su lugar en el panorama digital.',
+			'Desde hace 15 años creamos marcas y productos que resuelven problemas reales de los negocios.',
 
-		'projects.heading': '[Nuestro mejor trabajo]',
+		'projects.heading': '[Proyectos seleccionados]',
 		'projects.description':
-			'No seguimos tendencias, marcamos el tono. Estas son las colaboraciones que redefinieron el estándar para nuestros socios.',
+			'En Setin Studio no seguimos tendencias. Las marcamos.',
 		'projects.seeAll': 'Más proyectos',
 		'projects.view': 'ver',
 		'projects.soon': 'pronto',

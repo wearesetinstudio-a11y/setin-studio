@@ -151,35 +151,10 @@ const CLIENT_LOGO_ALTS: Record<string, LocalizedAlt> = {
 		es: 'Logo de WCR Kraków — cliente de branding de Setin Studio',
 		pl: 'Logo WCR Kraków — klient brandingu Setin Studio',
 	},
-	Visioneer: {
-		en: 'Visioneer logo — branding client of Setin Studio',
-		es: 'Logo de Visioneer — cliente de branding de Setin Studio',
-		pl: 'Logo Visioneer — klient brandingu Setin Studio',
-	},
-	ACLA: {
-		en: 'ACLA logo — branding client of Setin Studio',
-		es: 'Logo de ACLA — cliente de branding de Setin Studio',
-		pl: 'Logo ACLA — klient brandingu Setin Studio',
-	},
-	Nesta: {
-		en: 'Nesta logo — branding client of Setin Studio',
-		es: 'Logo de Nesta — cliente de branding de Setin Studio',
-		pl: 'Logo Nesta — klient brandingu Setin Studio',
-	},
-	'Pioneer Polska': {
-		en: 'Pioneer Polska logo — branding client of Setin Studio',
-		es: 'Logo de Pioneer Polska — cliente de branding de Setin Studio',
-		pl: 'Logo Pioneer Polska — klient brandingu Setin Studio',
-	},
-	Hokofast: {
-		en: 'Hokofast logo — branding client of Setin Studio',
-		es: 'Logo de Hokofast — cliente de branding de Setin Studio',
-		pl: 'Logo Hokofast — klient brandingu Setin Studio',
-	},
-	'Med Tracker IO': {
-		en: 'Med Tracker IO logo — health-tech UI/UX and branding client of Setin Studio',
-		es: 'Logo de Med Tracker IO — cliente de UI/UX y branding health-tech de Setin Studio',
-		pl: 'Logo Med Tracker IO — klient UI/UX i brandingu health-tech Setin Studio',
+	'Embajada de Polonia': {
+		en: 'Embassy of Poland logo — branding client of Setin Studio',
+		es: 'Logo de Embajada de Polonia — cliente de branding de Setin Studio',
+		pl: 'Logo Ambasady Polski — klient brandingu Setin Studio',
 	},
 };
 

@@ -208,6 +208,13 @@ const hasMeta = rows.length > 0;
 		line-height: 1.65;
 	}
 
+	@media (max-width: 767px) {
+		.project-overview__visual {
+			width: calc(100% + (2 * var(--page-gutter)));
+			margin-inline: calc(-1 * var(--page-gutter));
+		}
+	}
+
 	/* Desktop GPU decode paints a ~10px chroma fringe on the top edge. */
 	@media (min-width: 1024px) {
 		.project-overview__frame video {

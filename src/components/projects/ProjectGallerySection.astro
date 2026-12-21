@@ -145,11 +145,13 @@ let mediaIndex = startIndex;
 	@media (max-width: 767px) {
 		.project-gallery {
 			padding-block: 0;
+			width: calc(100% + (2 * var(--page-gutter)));
+			margin-inline: calc(-1 * var(--page-gutter));
 		}
 
 		.project-gallery__stack,
 		.project-gallery__row--grid {
-			gap: 2rem;
+			gap: 1rem;
 		}
 
 		.project-gallery__row :global(.project-gallery__item img),

@@ -1,5 +1,6 @@
 ---
 import RollingLink from './RollingLink.astro';
+import PixelEdge from './PixelEdge.astro';
 import { t, type Locale } from '../i18n/dictionaries.ts';
 import { buildLocalePath, getLocaleFromPath, stripLocalePrefix } from '../i18n/seo.ts';
 import { isActiveNavHref, normalizeNavPath } from '../utils/isActiveNavHref.ts';
@@ -118,6 +119,7 @@ function formatLocationTime(timeZone: string, date = new Date()) {
 ---
 
 <footer id="contact" class="site-footer relative z-20">
+	<PixelEdge color="footer" mode="rise" />
 	<div class="site-footer__inner relative z-[1] px-[var(--page-gutter)] pt-[var(--band-padding-y)] pb-8 md:pb-10">
 		<div class="site-footer__grid">
 			{/* —— Col 1: CTA + socials —— */}
@@ -322,6 +324,22 @@ function formatLocationTime(timeZone: string, date = new Date()) {
 <style is:global>
 	.site-footer {
 		background-color: var(--theme-color, #0A0A0B);
+	}
+
+	#testimonials,
+	#work[data-projects-standalone='true'],
+	.services-page,
+	.project-page__body,
+	.pitch-main {
+		padding-bottom: calc(var(--section-padding-y) + var(--pixel-band, 96px));
+	}
+
+	.project-page__body {
+		padding-bottom: calc(5rem + var(--pixel-band, 96px));
+	}
+
+	.pitch-main {
+		padding-bottom: var(--pixel-band, 96px);
 	}
 
 	.site-footer__grid {

@@ -1,5 +1,5 @@
 ---
-title: Snacks Lovers Rebranding
+title: Snacks Lovers rebranding
 client: Snacks Lovers
 tags: ['Brand Design', 'Motion']
 thumbnail: '/portfolio/snacks-lovers/snacks-lovers-cover.webp'
