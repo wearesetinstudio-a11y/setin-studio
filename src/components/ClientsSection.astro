@@ -28,16 +28,13 @@ const clientEntries = [
 }));
 ---
 
-<section id="clients-section" class="relative z-20 bg-[#0A0A0B] px-[var(--page-gutter)] py-[var(--section-padding-y)]">
-	<div class="grid gap-6 md:grid-cols-2 md:gap-16">
-		<h2 id="clients-heading" class="clients-heading uppercase leading-[1.15]">
-			<span class="clients-heading__line" data-i18n="clients.heading1">{t(locale, 'clients.heading1')}</span>
-			<span class="clients-heading__line" data-i18n="clients.heading2">{t(locale, 'clients.heading2')}</span>
-		</h2>
-		<p class="body-txt-1 clients-description max-w-md md:ml-auto" data-i18n="clients.description">{t(locale, 'clients.description')}</p>
-	</div>
+<section id="clients-section" class="relative z-20 bg-[#0A0A0B] px-[var(--page-gutter)] pt-[var(--section-padding-y)] pb-[60px] md:pb-[var(--section-padding-y)]">
+	<h2 id="clients-heading" class="clients-heading uppercase leading-[1.15]">
+		<span class="clients-heading__line" data-i18n="clients.heading1">{t(locale, 'clients.heading1')}</span>
+		<span class="clients-heading__line" data-i18n="clients.heading2">{t(locale, 'clients.heading2')}</span>
+	</h2>
 
-	<div id="clients-logos" class="clients-marquees mt-10 md:mt-20" aria-label="Client logos">
+	<div id="clients-logos" class="clients-marquees mt-[30px] md:mt-[3.75rem]" aria-label="Client logos">
 		<div class="clients-marquee clients-marquee--ltr" data-direction="ltr">
 			<div class="clients-marquee__track">
 				{
@@ -80,10 +77,6 @@ const clientEntries = [
 
 	.clients-heading__line:empty {
 		display: none;
-	}
-
-	.clients-description {
-		color: #ffffff;
 	}
 
 	.clients-marquees {

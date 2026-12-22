@@ -17,6 +17,7 @@ import {
 	stripLocalePrefix,
 } from '../i18n/seo.ts';
 import { applyProjectCopy } from './initProjectCopy.ts';
+import { dismissMobileNavInstantly } from './mobileNavDismiss.ts';
 
 export const LANG_STORAGE_KEY = 'setin-lang';
 
@@ -54,14 +55,6 @@ function rewrapRevealLine(element: HTMLElement) {
 
 		element.appendChild(word);
 	}
-}
-
-function closeMobileNavIfOpen() {
-	const toggle = document.getElementById('mobile-nav-toggle');
-	const panel = document.getElementById('mobile-nav-panel');
-	if (!toggle || !panel || !panel.classList.contains('is-open')) return;
-
-	toggle.click();
 }
 
 function syncLocaleUrl(locale: Locale) {
@@ -334,8 +327,8 @@ export async function changeLanguage(nextLocale: string) {
 	win.__setinLangChanging = true;
 
 	try {
-		closeMobileNavIfOpen();
 		await animatePageTransitionCover();
+		dismissMobileNavInstantly();
 
 		try {
 			window.localStorage.setItem(LANG_STORAGE_KEY, nextLocale);

@@ -83,7 +83,6 @@ blockquote,
 .prose-setin,
 .prose-setin p,
 .hero-description,
-.clients-description,
 .projects-description,
 .testimonials-description,
 	.contact-description,
@@ -198,7 +197,8 @@ label,
 .projects-heading,
 .testimonials-heading,
 .contact-heading,
-.about-visual__eyebrow {
+.about-visual__eyebrow,
+.project-hero__client-label {
 	font-weight: 600;
 	text-transform: uppercase;
 	line-height: 1.15;
@@ -247,6 +247,15 @@ label,
 	.about-content__heading {
 		font-size: 1.5rem;
 	}
+
+	.clients-heading,
+	.projects-heading,
+	.testimonials-heading,
+	.contact-heading,
+	.about-visual__eyebrow,
+	.project-hero__client-label {
+		font-size: 1rem;
+	}
 }
 
 .project-card__title {
@@ -258,6 +267,7 @@ label,
 .testimonials-heading,
 .contact-heading,
 .about-visual__eyebrow,
+.project-hero__client-label,
 .about-studio-intro__heading,
 .about-team-member__heading,
 .about-content__heading,
@@ -280,6 +290,7 @@ label,
 .about-content__heading,
 .about-studio-intro__heading,
 .about-visual__eyebrow,
+.project-hero__client-label,
 .project-content-block__heading,
 .project-overview__heading,
 .section-headline {

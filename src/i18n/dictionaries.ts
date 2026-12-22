@@ -11,7 +11,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
 		'nav.projects': 'Projects',
 		'nav.services': 'Services',
 		'nav.about': 'About us',
-		'nav.workWithUs': 'Work with us',
+		'nav.workWithUs': 'Contact',
 		'nav.homeAria': 'Setin Studio — home',
 		'nav.mainAria': 'Main',
 		'nav.mobileAria': 'Mobile',
@@ -32,17 +32,15 @@ export const dictionaries: Record<Locale, Dictionary> = {
 		'hero.monument.2': 'The digital',
 		'hero.monument.3': 'Leaders',
 		'hero.description':
-			'Setin is a creative studio rooted in Slavic culture. We help ambitious brands and founders turn ideas into sharp design, clean code, and clear stories.',
+			'We build brands and products focused on a clear outcome. Every decision starts with business goals.',
 		'hero.service.branding': 'Branding',
 		'hero.service.uxResearch': 'UX Research',
 		'hero.service.uxUi': 'UX/UI Design',
 		'hero.service.development': 'Development',
 		'hero.servicesAria': 'Services',
 
-		'clients.heading1': '[our clients]',
+		'clients.heading1': '[Clients]',
 		'clients.heading2': '',
-		'clients.description':
-			'Since 15 years, we are creating the brands and products that solves the real business problems.',
 
 		'projects.heading': '[Selected projects]',
 		'projects.description':
@@ -53,25 +51,25 @@ export const dictionaries: Record<Locale, Dictionary> = {
 		'projects.comingSoon': 'Coming soon',
 		'projects.new': 'New',
 
-		'about.eyebrow': '[Our story]',
+		'about.eyebrow': '[About us]',
 		'about.heading':
-			'We believe that a great brand is built on two things – a clear vision and a solid foundation.',
+			'Effective solutions come from clear goals and hard data.',
 		'about.body1':
-			"In our studio, we create digital spaces that tell your story. With 15 years of combined experience, we've worked with brands from Poland to the LatAm, helping them stand out.",
+			'As a small studio, we give clients full attention, cross market knowledge, and investment security backed by experience. Instead of multiple contractors, you get one team delivering complete solutions from design to launch.',
 		'about.body2':
-			'Our work is a mix of two worlds. We look at the human side of your business to understand your goals, and then we use high-end technology to make them real. Because we are brothers, we work as one. This means your project is always consistent, from the first sketch to the final line of code. We are here to help you grow and leave a mark on the digital world.',
+			'We founded Setin as brothers to connect the creative and technical worlds and translate both into business terms. That created a studio that meets the needs of small and midsize businesses without heavy structures or scattered teams.',
 		'about.readMore': 'Read more about us',
 
-		'testimonials.heading1': '[Client reviews]',
+		'testimonials.heading1': '[Reviews]',
 		'testimonials.heading2': '',
 		'testimonials.description':
 			'Every digital landmark we create is a result of deep trust and precise execution.',
 		'testimonials.prev': 'Previous review',
 		'testimonials.next': 'Next review',
 
-		'contact.heading': '[Start your legacy]',
+		'contact.heading': "[Let's talk]",
 		'contact.description':
-			"Every great brand begins with a single conversation. Whether you're building from the ground up or redefining your edge, let's create something that lasts.",
+			'Every project starts with a conversation. Write to us and let us design your success.',
 		'contact.email': 'Work with us',
 		'contact.modal.title': 'Get in touch',
 		'contact.modal.firstName': 'First name',
@@ -186,7 +184,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
 		'nav.projects': 'Projekty',
 		'nav.services': 'Usługi',
 		'nav.about': 'O nas',
-		'nav.workWithUs': 'Napisz do nas',
+		'nav.workWithUs': 'Kontakt',
 		'nav.homeAria': 'Setin Studio — strona główna',
 		'nav.mainAria': 'Główne',
 		'nav.mobileAria': 'Mobilne',
@@ -207,17 +205,15 @@ export const dictionaries: Record<Locale, Dictionary> = {
 		'hero.monument.2': 'Cyfrowych',
 		'hero.monument.3': 'Liderów',
 		'hero.description':
-			'Setin to niezależne studio kreatywne zakorzenione w słowiańskiej kulturze. Pomagamy ambitnym markom przekształcać idee w unikalny design, czysty kod i klarowne opowieści.',
+			'Budujemy marki i produkty pod konkretny wynik. Każda decyzja zaczyna się od założeń biznesu.',
 		'hero.service.branding': 'Branding',
 		'hero.service.uxResearch': 'Badania UX',
 		'hero.service.uxUi': 'Projektowanie UX/UI',
 		'hero.service.development': 'Development',
 		'hero.servicesAria': 'Usługi',
 
-		'clients.heading1': '[nasi klienci]',
+		'clients.heading1': '[Klienci]',
 		'clients.heading2': '',
-		'clients.description':
-			'Od 15 lat tworzymy marki i produkty, które rozwiązują realne wyzwania biznesowe.',
 
 		'projects.heading': '[Wybrane projekty]',
 		'projects.description':
@@ -228,25 +224,25 @@ export const dictionaries: Record<Locale, Dictionary> = {
 		'projects.comingSoon': 'Wkrótce',
 		'projects.new': 'Nowość',
 
-		'about.eyebrow': '[Nasza historia]',
+		'about.eyebrow': '[O nas]',
 		'about.heading':
-			'Wierzymy, że wielką markę budują dwie rzeczy – jasna wizja i solidne fundamenty.',
+			'Skuteczne rozwiązania powstają tam, gdzie decyzje opierają się na twardych danych i jasnych celach.',
 		'about.body1':
-			'Tworzymy cyfrowe przestrzenie, które opowiadają Twoją historię. Dzięki 15 latom wspólnego doświadczenia pracowaliśmy z markami od Polski po LatAm, pomagając im się wyróżnić.',
+			'Jako niewielkie studio dajemy klientom pełną uwagę, znajomość różnych rynków i bezpieczeństwo inwestycji oparte na doświadczeniu. Zamiast kilku podwykonawców dostajesz jeden zespół, który dowozi pełne rozwiązania od projektu po wdrożenie.',
 		'about.body2':
-			'Nasza praca łączy dwa światy. Patrzymy na ludzką stronę Twojego biznesu, by zrozumieć cele, a potem używamy zaawansowanej technologii, by je zrealizować. Jesteśmy braćmi, więc działamy jako jeden zespół. Dzięki temu projekt jest spójny — od pierwszego szkicu po ostatnią linię kodu. Jesteśmy tu, by pomóc Ci rosnąć i zostawić ślad w cyfrowym świecie.',
+			'Założyliśmy Setin jako bracia, żeby połączyć świat kreatywny i techniczny oraz przełożyć oba na język biznesu. Tak powstało studio, które odpowiada na potrzeby małych i średnich firm bez rozbudowanych struktur czy rozproszonego zespołu.',
 		'about.readMore': 'Więcej o nas',
 
-		'testimonials.heading1': '[Opinie klientów]',
+		'testimonials.heading1': '[Opinie]',
 		'testimonials.heading2': '',
 		'testimonials.description':
 			'Każdy cyfrowy punkt orientacyjny, który tworzymy, jest wynikiem głębokiego zaufania i precyzyjnej realizacji.',
 		'testimonials.prev': 'Poprzednia opinia',
 		'testimonials.next': 'Następna opinia',
 
-		'contact.heading': '[Zacznij dziedzictwo]',
+		'contact.heading': '[Porozmawiajmy]',
 		'contact.description':
-			'Każda wielka marka zaczyna się od jednej rozmowy. Niezależnie czy budujesz od zera, czy redefiniujesz swoją przewagę — stwórzmy coś, co przetrwa.',
+			'Każdy projekt zaczyna się od rozmowy. Napisz do nas i zaprojektujmy Twój sukces.',
 		'contact.email': 'Napisz do nas',
 		'contact.modal.title': 'Napisz do nas',
 		'contact.modal.firstName': 'Imię',
@@ -361,7 +357,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
 		'nav.projects': 'Proyectos',
 		'nav.services': 'Servicios',
 		'nav.about': 'Nosotros',
-		'nav.workWithUs': 'Contáctanos',
+		'nav.workWithUs': 'Contacto',
 		'nav.homeAria': 'Setin Studio — inicio',
 		'nav.mainAria': 'Principal',
 		'nav.mobileAria': 'Móvil',
@@ -382,17 +378,15 @@ export const dictionaries: Record<Locale, Dictionary> = {
 		'hero.monument.2': 'Líderes',
 		'hero.monument.3': 'Digitales',
 		'hero.description':
-			'En Setin Studio ayudamos a marcas ambiciosas y fundadores a transformar ideas en diseño único, código limpio y relatos contundentes.',
+			'Construimos marcas y productos enfocados en un resultado claro. Cada decisión empieza en los objetivos de negocio.',
 		'hero.service.branding': 'Branding',
 		'hero.service.uxResearch': 'Investigación UX',
 		'hero.service.uxUi': 'Diseño UX/UI',
 		'hero.service.development': 'Desarrollo',
 		'hero.servicesAria': 'Servicios',
 
-		'clients.heading1': '[nuestros clientes]',
+		'clients.heading1': '[Clientes]',
 		'clients.heading2': '',
-		'clients.description':
-			'Desde hace 15 años creamos marcas y productos que resuelven problemas reales de los negocios.',
 
 		'projects.heading': '[Proyectos seleccionados]',
 		'projects.description':
@@ -403,25 +397,25 @@ export const dictionaries: Record<Locale, Dictionary> = {
 		'projects.comingSoon': 'Viene pronto',
 		'projects.new': 'Nuevo',
 
-		'about.eyebrow': '[Nuestra historia]',
+		'about.eyebrow': '[Nosotros]',
 		'about.heading':
-			'Creemos que una gran marca se construye sobre dos cosas: una visión clara y una base sólida.',
+			'Las soluciones eficaces nacen de metas claras y datos concretos.',
 		'about.body1':
-			'En nuestro estudio creamos espacios digitales que cuentan tu historia. Con 15 años de experiencia combinada, hemos trabajado con marcas desde Polonia hasta LatAm, ayudándolas a destacar.',
+			'Como estudio pequeño, damos a los clientes atención plena, criterio en distintos mercados y seguridad en la inversión respaldada por la experiencia. En lugar de varios proveedores, tienes un equipo que entrega soluciones completas desde el diseño hasta el lanzamiento.',
 		'about.body2':
-			'Nuestro trabajo une dos mundos. Miramos el lado humano de tu negocio para entender tus objetivos y luego usamos tecnología de alto nivel para hacerlos reales. Como somos hermanos, trabajamos como uno. Eso significa que tu proyecto siempre es coherente, desde el primer boceto hasta la última línea de código. Estamos aquí para ayudarte a crecer y dejar huella en el mundo digital.',
+			'Fundamos Setin como hermanos para unir el mundo creativo y el técnico y traducir ambos al lenguaje de negocio. Así nació un estudio que responde a las necesidades de pymes sin estructuras pesadas ni equipos dispersos.',
 		'about.readMore': 'Más sobre nosotros',
 
-		'testimonials.heading1': '[Reseñas de clientes]',
+		'testimonials.heading1': '[Reseñas]',
 		'testimonials.heading2': '',
 		'testimonials.description':
 			'Cada hito digital que creamos es resultado de una confianza profunda y una ejecución precisa.',
 		'testimonials.prev': 'Reseña anterior',
 		'testimonials.next': 'Reseña siguiente',
 
-		'contact.heading': '[Empieza tu legado]',
+		'contact.heading': '[Hablemos]',
 		'contact.description':
-			'Toda gran marca comienza con una sola conversación. Ya sea que construyas desde cero o redefines tu ventaja, creemos algo que dure.',
+			'Cada proyecto empieza con una conversación. Escríbenos y diseñemos tu éxito.',
 		'contact.email': 'Contáctanos',
 		'contact.modal.title': 'Hablemos',
 		'contact.modal.firstName': 'Nombre',
