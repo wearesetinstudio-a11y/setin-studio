@@ -1,7 +1,7 @@
 ---
 /**
- * Independent shell for hidden pitch / proposal pages.
- * Pitch content uses its own type stack; Header + Footer match the main site 1:1.
+ * Independent shell for custom case-study pages (Toros de Chiriquí).
+ * Content uses its own type stack; Header + Footer match the main site 1:1.
  */
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
@@ -11,7 +11,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ContactModal from '../components/ContactModal.astro';
 import { isLocale, type Locale } from '../i18n/dictionaries.ts';
-import { SITE_URL, htmlLang } from '../i18n/seo.ts';
+import { SITE_URL, absoluteUrl, htmlLang } from '../i18n/seo.ts';
 import { getSiteCounts } from '../utils/getSiteCounts.ts';
 import { withPublicAssetVersion } from '../utils/withPublicAssetVersion.ts';
 import { pitchThemes, DEFAULT_THEME_COLOR, type PitchSlug } from '../data/pitchThemes.ts';
@@ -52,7 +52,7 @@ interface Props {
 
 const {
 	title,
-	description = 'Private proposal — Setin Studio',
+	description = 'Toros de Chiriquí rebranding — Setin Studio',
 	lang = 'es',
 	locale: localeProp,
 	bodyClass = '',
@@ -111,7 +111,8 @@ const resolvedOgPath = (() => {
 
 const ogImage = resolvedOgPath ? `${SITE_URL}${withPublicAssetVersion(resolvedOgPath)}` : '';
 const ogAlt = (ogImageAlt || pageTitle).trim();
-const ogUrl = `${SITE_URL}/pitches/${pitchSlug}`;
+const canonicalPath = originPathname.replace(/\/$/, '') || '/';
+const ogUrl = absoluteUrl(canonicalPath === '/' ? '/' : `${canonicalPath}/`);
 ---
 
 <!doctype html>
@@ -119,9 +120,7 @@ const ogUrl = `${SITE_URL}/pitches/${pitchSlug}`;
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		{/* Hard-locked: pitch pages must never be indexed */}
-		<meta name="robots" content="noindex, nofollow" />
-		<meta name="googlebot" content="noindex, nofollow" />
+		<link rel="canonical" id="canonical-url" href={ogUrl} />
 		<meta name="description" content={description} />
 		<meta property="og:type" content="website" />
 		<meta property="og:site_name" content="Setin Studio" />

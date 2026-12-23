@@ -1,0 +1,15 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ProjectPage from './ProjectPage.astro';
+import TorosProjectPage from './TorosProjectPage.astro';
+
+interface Props {
+	project: CollectionEntry<'projects'>;
+	projectCount: number;
+}
+
+const { project, projectCount } = Astro.props;
+const isToros = project.id === 'toros-dechiriqui';
+---
+
+{isToros ? <TorosProjectPage /> : <ProjectPage project={project} projectCount={projectCount} />}

@@ -1,8 +1,8 @@
 ---
-import PitchLayout from '../../layouts/PitchLayout.astro';
-import PitchSectionLabel from '../../components/pitches/PitchSectionLabel.astro';
-import PitchSidebar from '../../components/pitches/PitchSidebar.astro';
-import PitchSimbolo from '../../components/pitches/PitchSimbolo.astro';
+import PitchLayout from '../layouts/PitchLayout.astro';
+import PitchSectionLabel from '../components/pitches/PitchSectionLabel.astro';
+import PitchSidebar from '../components/pitches/PitchSidebar.astro';
+import PitchSimbolo from '../components/pitches/PitchSimbolo.astro';
 
 const asset = (file: string) => `/pitches/toros-dechiriqui/${file}`;
 
@@ -84,8 +84,8 @@ const pitchNav = [
 ---
 
 <PitchLayout
-	title="Toros de Chiriquí — Propuesta de Rebranding"
-	description="Propuesta privada de rebranding para Toros de Chiriquí por Setin Studio."
+	title="Toros de Chiriquí — Rebranding"
+	description="Rebranding de Toros de Chiriquí por Setin Studio."
 	lang="es"
 	bodyClass="toros-pitch"
 	navLogoSrc="/pitches/toros-dechiriqui/nav-lockup.svg"
@@ -786,12 +786,12 @@ const pitchNav = [
 	{/* /.toros-body */}
 
 	<script>
-		import { initTorosNav } from '../../scripts/initTorosNav.ts';
-		import { initTorosVideos } from '../../scripts/initTorosVideos.ts';
-		import { initPitchBlurReveal } from '../../scripts/initPitchBlurReveal.ts';
-		import { initSimboloSwap } from '../../scripts/initSimboloSwap.ts';
-		import { initTorosSidebar } from '../../scripts/initTorosSidebar.ts';
-		import { initPitchHeroParallax } from '../../scripts/initPitchHeroParallax.ts';
+		import { initTorosNav } from '../scripts/initTorosNav.ts';
+		import { initTorosVideos } from '../scripts/initTorosVideos.ts';
+		import { initPitchBlurReveal } from '../scripts/initPitchBlurReveal.ts';
+		import { initSimboloSwap } from '../scripts/initSimboloSwap.ts';
+		import { initTorosSidebar } from '../scripts/initTorosSidebar.ts';
+		import { initPitchHeroParallax } from '../scripts/initPitchHeroParallax.ts';
 
 		initTorosNav();
 		initTorosVideos();

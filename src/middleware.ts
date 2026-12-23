@@ -13,6 +13,9 @@ export const onRequest = defineMiddleware(async (context, next) => {
 	if (barePath === '/pitches/turysta' || barePath === '/pitches/turysta/') {
 		return context.redirect(`${prefix}/projects/turysta${search}`, 308);
 	}
+	if (barePath === '/pitches/toros-dechiriqui' || barePath === '/pitches/toros-dechiriqui/') {
+		return context.redirect(`${prefix}/projects/toros-dechiriqui${search}`, 308);
+	}
 	if (barePath === '/projects/nrv-web' || barePath === '/projects/nrv-web/') {
 		return context.rewrite(new URL(`${prefix}/projects/nrv/${search}`, origin));
 	}

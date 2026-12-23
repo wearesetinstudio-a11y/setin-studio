@@ -78,6 +78,11 @@ const PROJECT_IMAGE_ALTS: Record<string, LocalizedAlt> = {
 		es: 'Rebranding del club Znicz Pruszków — branding deportivo, rediseño de escudo e identidad de uniforme en Polonia',
 		pl: 'Rebranding klubu Znicz Pruszków — branding sportowy, redesign herbu i identyfikacja strojów w Polsce',
 	},
+	'toros-dechiriqui': {
+		en: 'Toros de Chiriquí basketball club rebranding — sports branding, crest redesign and kit identity in Panama',
+		es: 'Rebranding del club Toros de Chiriquí — branding deportivo, rediseño de escudo e identidad de uniforme en Panamá',
+		pl: 'Rebranding klubu Toros de Chiriquí — branding sportowy, redesign herbu i identyfikacja strojów w Panamie',
+	},
 };
 
 const CLIENT_LOGO_ALTS: Record<string, LocalizedAlt> = {

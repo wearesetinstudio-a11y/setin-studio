@@ -11,7 +11,13 @@
 		{ "source": "/pl/pitches/turysta", "destination": "/pl/projects/turysta", "permanent": true },
 		{ "source": "/pl/pitches/turysta/", "destination": "/pl/projects/turysta", "permanent": true },
 		{ "source": "/es/pitches/turysta", "destination": "/es/projects/turysta", "permanent": true },
-		{ "source": "/es/pitches/turysta/", "destination": "/es/projects/turysta", "permanent": true }
+		{ "source": "/es/pitches/turysta/", "destination": "/es/projects/turysta", "permanent": true },
+		{ "source": "/pitches/toros-dechiriqui", "destination": "/projects/toros-dechiriqui", "permanent": true },
+		{ "source": "/pitches/toros-dechiriqui/", "destination": "/projects/toros-dechiriqui", "permanent": true },
+		{ "source": "/pl/pitches/toros-dechiriqui", "destination": "/pl/projects/toros-dechiriqui", "permanent": true },
+		{ "source": "/pl/pitches/toros-dechiriqui/", "destination": "/pl/projects/toros-dechiriqui", "permanent": true },
+		{ "source": "/es/pitches/toros-dechiriqui", "destination": "/es/projects/toros-dechiriqui", "permanent": true },
+		{ "source": "/es/pitches/toros-dechiriqui/", "destination": "/es/projects/toros-dechiriqui", "permanent": true }
 	],
 	"rewrites": [
 		{ "source": "/projects/nrv-web", "destination": "/projects/nrv" },
