@@ -99,6 +99,7 @@ const themeColorMapJson = JSON.stringify(themeColorMap).replace(/</g, '\\u003c')
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content={pageThemeColor} />
 		<script is:inline>
 			(function () {
 				try {
@@ -232,7 +233,7 @@ const themeColorMapJson = JSON.stringify(themeColorMap).replace(/</g, '\\u003c')
 			}
 
 			html.intro-pending:not(.intro-revealing) .page-transition-overlay:not(.is-revealing) .page-transition-bar {
-				transform: translateY(0);
+				transform: translate3d(0, 0, 0);
 			}
 
 			html.intro-pending body {
@@ -318,8 +319,8 @@ const themeColorMapJson = JSON.stringify(themeColorMap).replace(/</g, '\\u003c')
 		</script>
 	</head>
 	<body
-		class="relative flex min-h-screen max-w-[100vw] flex-col overflow-x-clip bg-[#0A0A0B] font-sans text-base text-setin-fg antialiased"
-		style={`--theme-color: ${pageThemeColor};`}
+		class="relative flex min-h-screen max-w-[100vw] flex-col overflow-x-clip font-sans text-base text-setin-fg antialiased"
+		style={`--theme-color: ${pageThemeColor}; background-color: ${pageThemeColor};`}
 		data-theme-color={pageThemeColor}
 	>
 		<script is:inline set:html={`window.__setinThemeColors = ${themeColorMapJson};`} />
@@ -378,7 +379,9 @@ const themeColorMapJson = JSON.stringify(themeColorMap).replace(/</g, '\\u003c')
 			import { initCookieConsent } from '../scripts/initCookieConsent.ts';
 			import { initCurrentNavLinks } from '../scripts/initCurrentNavLinks.ts';
 			import { initTabTitleIdle } from '../scripts/initTabTitleIdle.ts';
+			import { initIosOverscrollLock } from '../scripts/initIosOverscrollLock.ts';
 
+			initIosOverscrollLock();
 			initSmoothScroll();
 			initPageTransitionOverlay();
 			initI18n();

@@ -353,7 +353,15 @@ function bindGlobalListeners() {
 	resizeBound = true;
 
 	window.addEventListener('scroll', onScrollOrResize, { passive: true });
+	let lastWidth = window.innerWidth;
 	window.addEventListener('resize', () => {
+		// iOS fires resize when the URL bar collapses. Rebuilding canvases then
+		// hitches the page even though the edge width did not change.
+		if (window.innerWidth === lastWidth) {
+			onScrollOrResize();
+			return;
+		}
+		lastWidth = window.innerWidth;
 		for (const edge of edges) {
 			rebuildEdge(edge);
 			drawEdge(edge);

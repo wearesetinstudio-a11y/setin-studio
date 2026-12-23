@@ -32,7 +32,11 @@ export function applyTransitionThemeColor(color: string) {
 
 export function applyDocumentThemeColor(color: string) {
 	const value = color?.trim() || DEFAULT_THEME_COLOR;
+	document.documentElement.style.backgroundColor = value;
 	document.documentElement.style.setProperty('--theme-color', value);
 	document.body?.style.setProperty('--theme-color', value);
+	document.body?.style.setProperty('background-color', value);
+	const themeMeta = document.querySelector('meta[name="theme-color"]');
+	if (themeMeta) themeMeta.setAttribute('content', value);
 	applyTransitionThemeColor(value);
 }

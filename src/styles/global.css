@@ -56,8 +56,9 @@
 
 html {
 	scroll-behavior: auto;
-	background-color: #0A0A0B;
+	background-color: var(--theme-color, #0A0A0B);
 	overflow-x: clip;
+	overscroll-behavior-y: none;
 	/* Hide the page scrollbar; wheel, trackpad, keyboard, and touch still scroll. */
 	scrollbar-width: none;
 }
@@ -67,10 +68,11 @@ html::-webkit-scrollbar {
 }
 
 body {
-	background-color: #0A0A0B;
+	background-color: var(--theme-color, #0A0A0B);
 	font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
 	letter-spacing: var(--letter-spacing-body);
 	overflow-x: clip;
+	overscroll-behavior-y: none;
 	max-width: 100%;
 	@apply text-setin-fg antialiased;
 }

@@ -5,6 +5,7 @@ import { getProjectImageAlts } from '../utils/projectImageAlt';
 import { normalizeProjectCategories } from '../utils/projectCategories';
 import { resolveCoverPoster } from '../utils/resolveCoverPoster';
 import { withPublicAssetVersion } from '../utils/withPublicAssetVersion';
+import { readPublicImageSize } from '../utils/readPublicImageSize';
 import { t } from '../i18n/dictionaries.ts';
 import { getLocaleFromPath, localizeInternalHref } from '../i18n/seo.ts';
 
@@ -26,6 +27,9 @@ const thumbnailSrc = withPublicAssetVersion(thumbnail);
 const videoSrc = video ? withPublicAssetVersion(video) : '';
 const posterSrc = resolveCoverPoster(resolveProjectFolderName(project));
 const isRiveCover = thumbnail.toLowerCase().endsWith('.riv');
+const coverSize =
+	readPublicImageSize(posterSrc || thumbnailSrc) ??
+	readPublicImageSize(thumbnail) ?? { width: 1160, height: 840 };
 const cardClass = 'project-card project-card__cursor-target group flex h-full flex-col';
 const titlesJson = JSON.stringify(titles);
 const locale = getLocaleFromPath(Astro.url.pathname);
@@ -52,8 +56,8 @@ const imageAltsJson = JSON.stringify(imageAlts);
 							<img
 								src={posterSrc}
 								alt=""
-								width="960"
-								height="600"
+								width={coverSize.width}
+								height={coverSize.height}
 								class="project-card__poster"
 								decoding="async"
 								loading="lazy"
@@ -71,6 +75,8 @@ const imageAltsJson = JSON.stringify(imageAlts);
 					<video
 						src={videoSrc}
 						poster={posterSrc || undefined}
+						width={coverSize.width}
+						height={coverSize.height}
 						class="block h-auto w-full object-contain"
 						muted
 						loop
@@ -83,8 +89,8 @@ const imageAltsJson = JSON.stringify(imageAlts);
 					<img
 						src={thumbnailSrc}
 						alt={coverAlt}
-						width="960"
-						height="600"
+						width={coverSize.width}
+						height={coverSize.height}
 						class="block h-auto w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.02]"
 						loading="lazy"
 						decoding="async"
@@ -136,8 +142,8 @@ const imageAltsJson = JSON.stringify(imageAlts);
 							<img
 								src={posterSrc}
 								alt=""
-								width="960"
-								height="600"
+								width={coverSize.width}
+								height={coverSize.height}
 								class="project-card__poster"
 								decoding="async"
 								loading="lazy"
@@ -155,6 +161,8 @@ const imageAltsJson = JSON.stringify(imageAlts);
 					<video
 						src={videoSrc}
 						poster={posterSrc || undefined}
+						width={coverSize.width}
+						height={coverSize.height}
 						class="block h-auto w-full object-contain"
 						muted
 						loop
@@ -167,8 +175,8 @@ const imageAltsJson = JSON.stringify(imageAlts);
 					<img
 						src={thumbnailSrc}
 						alt={coverAlt}
-						width="960"
-						height="600"
+						width={coverSize.width}
+						height={coverSize.height}
 						class="block h-auto w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.02]"
 						loading="lazy"
 						data-project-media-alt

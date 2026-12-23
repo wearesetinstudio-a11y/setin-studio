@@ -120,6 +120,7 @@ const ogUrl = absoluteUrl(canonicalPath === '/' ? '/' : `${canonicalPath}/`);
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content={themeColor} />
 		<link rel="canonical" id="canonical-url" href={ogUrl} />
 		<meta name="description" content={description} />
 		<meta property="og:type" content="website" />
@@ -171,7 +172,7 @@ const ogUrl = absoluteUrl(canonicalPath === '/' ? '/' : `${canonicalPath}/`);
 			}
 
 			html.intro-pending:not(.intro-revealing) .page-transition-overlay:not(.is-revealing) .page-transition-bar {
-				transform: translateY(0);
+				transform: translate3d(0, 0, 0);
 			}
 
 			html.intro-pending body {
@@ -256,11 +257,13 @@ const ogUrl = absoluteUrl(canonicalPath === '/' ? '/' : `${canonicalPath}/`);
 			import { initSiteCursor } from '../scripts/initSiteCursor.ts';
 			import { initPitchPreloader } from '../scripts/initPitchPreloader.ts';
 			import { initPitchMediaAhead } from '../scripts/initPitchMediaAhead.ts';
+			import { initIosOverscrollLock } from '../scripts/initIosOverscrollLock.ts';
 
 			/* Pitch chrome matches the page locale — don't rewrite the pitch URL or clobber user lang prefs. */
 			const raw = document.body.dataset.pitchLocale;
 			const pitchLocale: Locale = isLocale(raw) ? raw : 'es';
 			applyTranslations(pitchLocale, { syncUrl: false, persist: false });
+			initIosOverscrollLock();
 			initSmoothScroll();
 			initPitchPreloader();
 			initPitchMediaAhead();

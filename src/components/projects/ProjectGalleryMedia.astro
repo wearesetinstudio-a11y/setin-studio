@@ -1,6 +1,7 @@
 ---
 import type { GalleryMediaItem } from '../../utils/getProjectGallery';
 import type { LocalizedAlt } from '../../utils/projectImageAlt';
+import { readPublicImageSize } from '../../utils/readPublicImageSize';
 
 interface Props {
 	item: GalleryMediaItem;
@@ -17,6 +18,7 @@ const altsJson = JSON.stringify(alts);
 const isClickPlayVideo =
 	item.type === 'video' && item.filename.toLowerCase().endsWith('.mp4');
 const clickPlaySrc = isClickPlayVideo ? `${item.src}#t=0.1` : item.src;
+const imageSize = item.type === 'image' ? readPublicImageSize(item.src) : null;
 ---
 
 {
@@ -25,8 +27,8 @@ const clickPlaySrc = isClickPlayVideo ? `${item.src}#t=0.1` : item.src;
 			<img
 				src={item.src}
 				alt={label}
-				width="1600"
-				height="1000"
+				width={imageSize?.width ?? 1600}
+				height={imageSize?.height ?? 1000}
 				class="block h-auto w-full"
 				loading={index < 1 ? 'eager' : 'lazy'}
 				decoding="async"

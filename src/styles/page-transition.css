@@ -2,20 +2,40 @@
 
 @keyframes preloader-bar-cover {
 	from {
-		transform: translateY(-100%);
+		transform: translate3d(0, -100%, 0);
 	}
 	to {
-		transform: translateY(0);
+		transform: translate3d(0, 0, 0);
 	}
 }
 
 @keyframes preloader-bar-reveal {
 	from {
-		transform: translateY(0);
+		transform: translate3d(0, 0, 0);
 	}
 	to {
-		transform: translateY(100%);
+		transform: translate3d(0, 100%, 0);
 	}
+}
+
+.page-transition-overlay {
+	transform: translateZ(0);
+	-webkit-backface-visibility: hidden;
+	backface-visibility: hidden;
+}
+
+/*
+ * Safari drops frames of transform animations that travel into an
+ * overflow:hidden box. Clip only while the covers are parked.
+ */
+.page-transition-overlay.is-covering,
+.page-transition-overlay.is-revealing,
+.page-transition-overlay.is-sliding {
+	overflow: visible;
+}
+
+.page-transition-overlay.is-sliding .page-transition-bar {
+	animation: none !important;
 }
 
 .page-transition-bars {
@@ -31,7 +51,9 @@
 	margin-right: -1px;
 	/* Destination page sets --page-transition-bg / --theme-color before cover. */
 	background-color: var(--page-transition-bg, var(--theme-color, #0A0A0B));
-	transform: translateY(-100%);
+	transform: translate3d(0, -100%, 0);
+	-webkit-backface-visibility: hidden;
+	backface-visibility: hidden;
 }
 
 .page-transition-overlay.is-active .page-transition-bar,
@@ -111,7 +133,7 @@
 }
 
 .page-transition-overlay.is-covered .page-transition-bar {
-	transform: translateY(0);
+	transform: translate3d(0, 0, 0);
 }
 
 .page-transition-overlay.is-covering .page-transition-bar {
@@ -129,10 +151,10 @@
 	}
 
 	.page-transition-overlay.is-covered .page-transition-bar {
-		transform: translateY(0);
+		transform: translate3d(0, 0, 0);
 	}
 
 	.page-transition-overlay:not(.is-covered):not(.is-active) .page-transition-bar {
-		transform: translateY(-100%);
+		transform: translate3d(0, -100%, 0);
 	}
 }

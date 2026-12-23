@@ -10,6 +10,10 @@ import {
 
 export const PAGE_TRANSITION_OVERLAY_ID = 'page-transition-overlay';
 const BAR_STAGGER_MS = 75;
+const BAR_EASING = 'cubic-bezier(0.85, 0, 0.15, 1)';
+const BAR_FROM_TOP = 'translate3d(0, -100%, 0)';
+const BAR_COVERED = 'translate3d(0, 0, 0)';
+const BAR_TO_BOTTOM = 'translate3d(0, 100%, 0)';
 
 export function getPageTransitionOverlay(): HTMLElement | null {
 	return document.getElementById(PAGE_TRANSITION_OVERLAY_ID);
@@ -20,6 +24,7 @@ function getBars(overlay: HTMLElement): HTMLElement[] {
 }
 
 let motionGeneration = 0;
+let runningBarAnimations: Animation[] = [];
 
 function beginOverlayMotion(): number {
 	motionGeneration += 1;
@@ -30,15 +35,28 @@ function isCurrentOverlayMotion(token: number): boolean {
 	return token === motionGeneration;
 }
 
+function cancelBarAnimations() {
+	for (const animation of runningBarAnimations) {
+		try {
+			animation.cancel();
+		} catch {
+			/* already finished */
+		}
+	}
+	runningBarAnimations = [];
+}
+
 /** Drop an in-flight cover or reveal so it cannot reset the overlay later. */
 export function invalidateOverlayMotion(): void {
 	motionGeneration += 1;
+	cancelBarAnimations();
 }
 
 function lockBarsClosed(overlay: HTMLElement) {
+	cancelBarAnimations();
 	for (const bar of getBars(overlay)) {
 		bar.style.animation = 'none';
-		bar.style.transform = 'translateY(0)';
+		bar.style.transform = BAR_COVERED;
 	}
 }
 
@@ -50,6 +68,7 @@ function releaseBarStyles(overlay: HTMLElement) {
 }
 
 function clearBarAnimations(overlay: HTMLElement) {
+	cancelBarAnimations();
 	const bars = getBars(overlay);
 	for (const bar of bars) {
 		bar.style.animation = 'none';
@@ -61,12 +80,55 @@ function clearBarAnimations(overlay: HTMLElement) {
 	}
 }
 
+function barDelayMs(bar: HTMLElement, index: number): number {
+	const raw = getComputedStyle(bar).getPropertyValue('--bar-delay').trim();
+	if (raw.endsWith('ms')) return Number.parseFloat(raw) || 0;
+	if (raw.endsWith('s')) return (Number.parseFloat(raw) || 0) * 1000;
+	return index * BAR_STAGGER_MS;
+}
+
+/**
+ * iOS Safari often skips painting CSS transform animations that enter an
+ * overflow:hidden layer, so the covers appear only after the slide ends.
+ * Drive the bars with the Web Animations API and keep the last frame inline.
+ */
+async function playBarSlide(overlay: HTMLElement, from: string, to: string): Promise<boolean> {
+	const bars = getBars(overlay);
+	if (!bars.length || typeof bars[0].animate !== 'function') return false;
+
+	cancelBarAnimations();
+	overlay.classList.add('is-sliding');
+
+	const animations = bars.map((bar, index) => {
+		bar.style.animation = 'none';
+		bar.style.transform = from;
+		return bar.animate([{ transform: from }, { transform: to }], {
+			duration: PANEL_SLIDE_MS,
+			delay: barDelayMs(bar, index),
+			easing: BAR_EASING,
+			fill: 'forwards',
+		});
+	});
+	runningBarAnimations = animations;
+
+	await Promise.all(animations.map((animation) => animation.finished.then(() => undefined).catch(() => undefined)));
+
+	if (runningBarAnimations !== animations) return true;
+
+	for (const bar of bars) {
+		bar.style.transform = to;
+	}
+	cancelBarAnimations();
+	overlay.classList.remove('is-sliding');
+	return true;
+}
+
 /**
  * Pin the bars fully shut. Inline transform survives the view-transition
  * snapshot, so the panel cannot jump when scroll is restored on the way home.
  */
 export function holdOverlayCover(overlay: HTMLElement) {
-	overlay.classList.remove('is-covering', 'is-revealing');
+	overlay.classList.remove('is-covering', 'is-revealing', 'is-sliding');
 	overlay.classList.add('is-active', 'is-covered');
 	overlay.style.pointerEvents = 'auto';
 	lockBarsClosed(overlay);
@@ -91,7 +153,8 @@ async function waitForBars(
 }
 
 export function resetPageTransitionOverlay(overlay: HTMLElement) {
-	overlay.classList.remove('is-covering', 'is-revealing', 'is-covered', 'is-active');
+	cancelBarAnimations();
+	overlay.classList.remove('is-covering', 'is-revealing', 'is-covered', 'is-active', 'is-sliding');
 	overlay.style.pointerEvents = 'none';
 	releaseBarStyles(overlay);
 	void overlay.offsetWidth;
@@ -121,9 +184,12 @@ export async function slidePanelIn(overlay: HTMLElement): Promise<void> {
 	clearBarAnimations(overlay);
 	void overlay.offsetWidth;
 	overlay.classList.add('is-covering');
-	await waitForBars(overlay, 'preloader-bar-cover', PANEL_SLIDE_MS);
+	const usedWaapi = await playBarSlide(overlay, BAR_FROM_TOP, BAR_COVERED);
+	if (!usedWaapi) {
+		await waitForBars(overlay, 'preloader-bar-cover', PANEL_SLIDE_MS);
+	}
 	if (!isCurrentOverlayMotion(token)) return;
-	overlay.classList.remove('is-covering');
+	overlay.classList.remove('is-covering', 'is-sliding');
 	overlay.classList.add('is-covered');
 	lockBarsClosed(overlay);
 }
@@ -147,7 +213,10 @@ export async function slidePanelOut(overlay: HTMLElement): Promise<void> {
 
 	releaseBarStyles(overlay);
 	overlay.classList.add('is-revealing');
-	await waitForBars(overlay, 'preloader-bar-reveal', PANEL_SLIDE_MS);
+	const usedWaapi = await playBarSlide(overlay, BAR_COVERED, BAR_TO_BOTTOM);
+	if (!usedWaapi) {
+		await waitForBars(overlay, 'preloader-bar-reveal', PANEL_SLIDE_MS);
+	}
 	if (!isCurrentOverlayMotion(token)) return;
 	resetPageTransitionOverlay(overlay);
 }
@@ -166,7 +235,7 @@ export function applyOverlayCover(overlay: HTMLElement): void {
 	const sygnet = findSygnetFlip(overlay);
 	if (sygnet) resetSygnetFlip(sygnet);
 
-	overlay.classList.remove('is-covering', 'is-revealing');
+	overlay.classList.remove('is-covering', 'is-revealing', 'is-sliding');
 	overlay.classList.add('is-active', 'is-covered');
 	overlay.style.pointerEvents = 'auto';
 	lockBarsClosed(overlay);
