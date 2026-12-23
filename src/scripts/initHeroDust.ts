@@ -61,7 +61,7 @@ let pointerY = 0;
 let pointerActive = false;
 
 function prefersReducedMotion(): boolean {
-	return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	return false;
 }
 
 function clamp(value: number, min: number, max: number): number {

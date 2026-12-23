@@ -246,9 +246,11 @@ const services = serviceIds.map((id, index) => {
 	.services-page__copy h2 {
 		width: 100%;
 		max-width: none;
-		font-size: clamp(1.8rem, 3vw, 3.2rem);
+		font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
+		font-size: 2.4rem;
 		font-weight: 500;
 		line-height: 1.15;
+		letter-spacing: -0.01em;
 		text-transform: none;
 	}
 
@@ -262,6 +264,10 @@ const services = serviceIds.map((id, index) => {
 		width: 100%;
 		max-width: none;
 		margin-top: 2rem;
+		font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
+		font-size: var(--body-txt-1-size);
+		font-weight: 500;
+		letter-spacing: var(--letter-spacing-body);
 		color: rgb(245 245 245 / 0.6);
 		line-height: 1.65;
 		white-space: pre-line;
@@ -278,6 +284,10 @@ const services = serviceIds.map((id, index) => {
 		gap: 0.5rem 2rem;
 		padding-block: 1.25rem;
 		border-top: 1px solid rgb(245 245 245 / 0.12);
+		font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
+		font-size: var(--body-txt-1-size);
+		font-weight: 500;
+		letter-spacing: var(--letter-spacing-body);
 		line-height: 1.55;
 	}
 
@@ -425,6 +435,10 @@ const services = serviceIds.map((id, index) => {
 
 		.services-page__copy {
 			margin-top: 0;
+		}
+
+		.services-page__copy h2 {
+			font-size: 1.6rem;
 		}
 
 		.services-page__point {

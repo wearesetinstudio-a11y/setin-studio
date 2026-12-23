@@ -32,7 +32,7 @@ type Spark = {
 };
 
 function prefersReducedMotion(): boolean {
-	return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	return false;
 }
 
 function canUseSiteCursor(): boolean {

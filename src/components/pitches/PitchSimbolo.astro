@@ -233,7 +233,7 @@ const hasMedia = Astro.slots.has('default');
 		margin-top: 3rem;
 	}
 
-	@media (prefers-reduced-motion: reduce) {
+	@media (prefers-reduced-motion: reduce) and (max-width: 0px) {
 		.toros-simbolo__step,
 		.toros-simbolo__visual {
 			transition: none;

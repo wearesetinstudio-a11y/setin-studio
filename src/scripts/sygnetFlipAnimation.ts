@@ -1,9 +1,9 @@
+import { prefersReducedMotion, scheduleMotionFrame } from './prefersReducedMotion.ts';
+
+export { prefersReducedMotion };
+
 export const SYGNET_FLIP_MS = 1400;
 export const PANEL_SLIDE_MS = 900;
-
-export function prefersReducedMotion(): boolean {
-	return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-}
 
 export function wait(ms: number): Promise<void> {
 	return new Promise((resolve) => window.setTimeout(resolve, ms));
@@ -51,11 +51,14 @@ export async function playSygnetFlip(sygnet: HTMLElement): Promise<void> {
 		const c = Math.min(1, Math.max(0, t));
 		return c < 0.5 ? 4 * c * c * c : 1 - Math.pow(-2 * c + 2, 3) / 2;
 	};
-	const started = performance.now();
+	let last = performance.now();
+	let elapsed = 0;
 
 	await new Promise<void>((resolve) => {
 		const tick = (now: number) => {
-			const progress = Math.min(1, (now - started) / SYGNET_FLIP_MS);
+			elapsed += Math.min(34, Math.max(0, now - last));
+			last = now;
+			const progress = Math.min(1, elapsed / SYGNET_FLIP_MS);
 			const rotate = `rotateY(${ease(progress) * 360}deg)`;
 			sygnet.style.transform = rotate;
 			sygnet.style.webkitTransform = rotate;
@@ -63,9 +66,9 @@ export async function playSygnetFlip(sygnet: HTMLElement): Promise<void> {
 				resolve();
 				return;
 			}
-			requestAnimationFrame(tick);
+			scheduleMotionFrame(tick);
 		};
-		requestAnimationFrame(tick);
+		scheduleMotionFrame(tick);
 	});
 
 	sygnet.classList.remove('is-flipping');

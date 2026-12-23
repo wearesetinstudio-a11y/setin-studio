@@ -35,7 +35,7 @@ const ORIGIN_X = '50%';
 const ORIGIN_Y = '46%';
 
 function prefersReducedMotion(): boolean {
-	return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	return false;
 }
 
 function clamp(value: number, min: number, max: number): number {

@@ -46,7 +46,7 @@ function clamp(value: number, min: number, max: number): number {
 }
 
 function prefersReducedMotion(): boolean {
-	return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	return false;
 }
 
 function cellNoise(col: number, row: number, salt: number): number {

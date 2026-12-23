@@ -311,7 +311,7 @@ const headerClass = [
 		transition-delay: calc(var(--nav-reveal-i, 0) * 75ms);
 	}
 
-	@media (prefers-reduced-motion: reduce) {
+	@media (prefers-reduced-motion: reduce) and (max-width: 0px) {
 		.site-header__logo-link,
 		.site-header__nav > *,
 		.site-header__tools > *,
@@ -1294,7 +1294,7 @@ const headerClass = [
 		overscroll-behavior: none;
 	}
 
-	@media (prefers-reduced-motion: reduce) {
+	@media (prefers-reduced-motion: reduce) and (max-width: 0px) {
 		.mobile-nav-toggle,
 		.mobile-nav-toggle__dot,
 		.mobile-nav-toggle__glow,
@@ -1424,7 +1424,7 @@ const headerClass = [
 	const MOBILE_NAV_ITEM_LEAD_MS = 220;
 
 	function prefersReducedMotion() {
-		return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		return false;
 	}
 
 	function getMobileNavItemsOutMs(panel: HTMLElement) {

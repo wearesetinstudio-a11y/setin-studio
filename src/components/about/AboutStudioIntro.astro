@@ -26,6 +26,8 @@ const locale = getLocaleFromPath(Astro.url.pathname);
 		overflow-wrap: break-word;
 		line-height: 1.15;
 		max-width: 100%;
+		font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
+		letter-spacing: -0.01em;
 	}
 
 	.about-studio-intro__heading.about-studio-intro__heading--sentence {
@@ -33,9 +35,15 @@ const locale = getLocaleFromPath(Astro.url.pathname);
 		font-weight: 500;
 	}
 
-	.about-studio-intro__body {
+	.about-studio-intro__body,
+	.about-studio-intro__body p {
 		max-width: 100%;
 		overflow-wrap: break-word;
+		font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
+		font-size: var(--body-txt-1-size);
+		font-weight: 500;
+		letter-spacing: var(--letter-spacing-body);
+		line-height: 1.4;
 	}
 </style>
 

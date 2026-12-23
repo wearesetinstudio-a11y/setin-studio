@@ -1,3 +1,5 @@
+import { scheduleMotionFrame } from './prefersReducedMotion.ts';
+
 const EASE = cubicBezier(0.85, 0, 0.15, 1);
 
 function cubicBezier(x1: number, y1: number, x2: number, y2: number) {
@@ -58,7 +60,8 @@ export function animateBarSlide(
 	}
 
 	const delays = bars.map((bar, index) => readDelayMs(bar, delayProperty, index * 75));
-	const started = performance.now();
+	let last = performance.now();
+	let elapsed = 0;
 	const totalMs = durationMs + Math.max(0, ...delays);
 
 	return new Promise((resolve) => {
@@ -68,7 +71,8 @@ export function animateBarSlide(
 				return;
 			}
 
-			const elapsed = now - started;
+			elapsed += Math.min(34, Math.max(0, now - last));
+			last = now;
 			bars.forEach((bar, index) => {
 				const local = Math.min(1, Math.max(0, (elapsed - delays[index]) / durationMs));
 				const eased = local <= 0 ? 0 : EASE(local);
@@ -84,9 +88,9 @@ export function animateBarSlide(
 				return;
 			}
 
-			requestAnimationFrame(tick);
+			scheduleMotionFrame(tick);
 		};
 
-		requestAnimationFrame(tick);
+		scheduleMotionFrame(tick);
 	});
 }

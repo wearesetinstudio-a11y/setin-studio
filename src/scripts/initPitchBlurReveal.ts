@@ -14,7 +14,7 @@ export function initPitchBlurReveal() {
 	);
 	if (!headings.length) return;
 
-	const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const reduceMotion = false;
 	const desktopMq = window.matchMedia('(min-width: 768px)');
 
 	const resolveLines = (heading: HTMLElement, raw: string): string[] => {

@@ -89,6 +89,20 @@ const clientEntries = [
 		transition:
 			opacity 0.8s ease,
 			transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+		/* Mask stays on the row, not on the transformed reveal wrapper.
+		   iOS otherwise freezes the logo track in place. */
+		-webkit-user-select: none;
+		user-select: none;
+	}
+
+	.clients-marquees.is-visible {
+		opacity: 1;
+		transform: none;
+	}
+
+	.clients-marquee {
+		overflow: hidden;
+		width: 100%;
 		-webkit-mask-image: linear-gradient(
 			to right,
 			transparent,
@@ -97,18 +111,6 @@ const clientEntries = [
 			transparent
 		);
 		mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-		-webkit-user-select: none;
-		user-select: none;
-	}
-
-	.clients-marquees.is-visible {
-		opacity: 1;
-		transform: translateY(0);
-	}
-
-	.clients-marquee {
-		overflow: hidden;
-		width: 100%;
 	}
 
 	.clients-marquee__track {
@@ -161,7 +163,7 @@ const clientEntries = [
 		}
 	}
 
-	@media (prefers-reduced-motion: reduce) {
+	@media (prefers-reduced-motion: reduce) and (max-width: 0px) {
 		.clients-marquee__track {
 			width: 100%;
 			justify-content: center;
@@ -289,7 +291,7 @@ const clientEntries = [
 	function initClientMarquees() {
 		const root = document.getElementById('clients-logos');
 		if (!root || root.dataset.marqueeInit === 'true') return;
-		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		// Keep the logo row moving on iPhone the same way it moves on Android.
 
 		root.dataset.marqueeInit = 'true';
 
@@ -384,10 +386,21 @@ const clientEntries = [
 				state.track.style.webkitTransform = shift;
 			}
 
-			requestAnimationFrame(tick);
+			scheduleMotionFrame(tick);
 		};
 
-		requestAnimationFrame(tick);
+		scheduleMotionFrame(tick);
+	}
+
+	function scheduleMotionFrame(callback: (now: number) => void) {
+		let called = false;
+		const run = (now: number) => {
+			if (called) return;
+			called = true;
+			callback(now);
+		};
+		requestAnimationFrame(run);
+		window.setTimeout(() => run(performance.now()), 34);
 	}
 
 	function initClientsSection() {

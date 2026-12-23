@@ -27,7 +27,7 @@ export function initCinemaPureNoise(
 	const container = canvas.parentElement;
 	if (!ctx || !container) return null;
 
-	const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const prefersReducedMotion = false;
 	const isMobile = window.matchMedia('(max-width: 767px)').matches;
 
 	const NOISE_DENSITY = options.density ?? (isMobile ? 0.07 : 0.09);

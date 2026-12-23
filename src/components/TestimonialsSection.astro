@@ -407,7 +407,7 @@ const loopCards = [
 		}
 	}
 
-	@media (prefers-reduced-motion: reduce) {
+	@media (prefers-reduced-motion: reduce) and (max-width: 0px) {
 		.testimonials-track,
 		#testimonials .testimonials-quote,
 		.testimonials-attribution__name,
@@ -463,7 +463,7 @@ const loopCards = [
 
 		const cards = Array.from(track.querySelectorAll<HTMLElement>('.testimonials-card'));
 		const desktopQuery = window.matchMedia('(min-width: 1024px)');
-		const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		const reducedMotion = false;
 		const leftClones = 2;
 
 		let index = 0;

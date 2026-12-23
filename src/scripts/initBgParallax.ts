@@ -29,7 +29,7 @@ export function initBgParallax(options: BgParallaxOptions): void {
 	const { root, visual, shift, travel: travelOverride } = options;
 	if (visual.dataset.parallaxInit === 'true') return;
 
-	const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const reduceMotion = false;
 	if (reduceMotion) return;
 
 	visual.dataset.parallaxInit = 'true';

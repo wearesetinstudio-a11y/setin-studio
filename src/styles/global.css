@@ -213,7 +213,7 @@ label,
 	text-transform: uppercase;
 	line-height: 1.15;
 	letter-spacing: -0.01em;
-	font-size: 3rem;
+	font-size: 2.25rem;
 }
 
 .project-overview__heading,
@@ -236,9 +236,12 @@ label,
 
 @media (max-width: 767px) {
 	.text-subtitle-2,
-	.about-studio-intro__heading,
 	.section-headline {
 		font-size: 2.2rem;
+	}
+
+	.about-studio-intro__heading {
+		font-size: 1.5rem;
 	}
 
 	.project-overview__heading,
@@ -353,7 +356,7 @@ body.intro-active {
 	}
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) and (max-width: 0px) {
 	.sygnet-flip-x {
 		animation: none !important;
 	}
@@ -415,7 +418,7 @@ body.intro-active {
 	}
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) and (max-width: 0px) {
 	.bg-parallax__shift {
 		transform: translate3d(0, 0, 0) !important;
 		will-change: auto;

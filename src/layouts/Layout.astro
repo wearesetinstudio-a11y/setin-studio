@@ -507,7 +507,7 @@ const themeColorMapJson = JSON.stringify(themeColorMap).replace(/</g, '\\u003c')
 		}
 	}
 
-	@media (prefers-reduced-motion: reduce) {
+	@media (prefers-reduced-motion: reduce) and (max-width: 0px) {
 		.site-cursor {
 			display: none !important;
 		}

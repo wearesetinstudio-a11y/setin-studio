@@ -128,7 +128,7 @@
 	animation: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) and (max-width: 0px) {
 	.page-transition-overlay.is-covering .page-transition-bar,
 	.page-transition-overlay.is-revealing .page-transition-bar {
 		animation: none !important;

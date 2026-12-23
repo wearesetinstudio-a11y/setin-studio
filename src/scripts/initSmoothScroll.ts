@@ -218,7 +218,7 @@ export function initSmoothScroll() {
 			duration: 1.15,
 			easing: (t: number) => 1 - Math.pow(1 - t, 2.6),
 		},
-		respectReducedMotion: true,
+		respectReducedMotion: false,
 		wheelMultiplier: 0.9,
 	});
 
