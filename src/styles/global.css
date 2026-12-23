@@ -341,7 +341,7 @@ body.intro-active {
 }
 
 .sygnet-flip-x.is-flipping {
-	animation: sygnet-flip-x 1400ms cubic-bezier(0.85, 0, 0.15, 1) forwards;
+	animation: none;
 }
 
 @keyframes sygnet-flip-x {

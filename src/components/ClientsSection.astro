@@ -115,6 +115,8 @@ const clientEntries = [
 		display: flex;
 		width: max-content;
 		will-change: transform;
+		transform: translate3d(0, 0, 0);
+		backface-visibility: hidden;
 	}
 
 	.clients-marquee__group {
@@ -310,7 +312,9 @@ const clientEntries = [
 			}
 
 			state.offset = wrapOffset(state.offset, state.loopWidth);
-			state.track.style.transform = `translate3d(${state.offset}px, 0, 0)`;
+			const shift = `translate3d(${state.offset}px, 0, 0)`;
+			state.track.style.transform = shift;
+			state.track.style.webkitTransform = shift;
 		};
 
 		rows.forEach((row) => {
@@ -332,12 +336,15 @@ const clientEntries = [
 			measureState(state);
 			states.push(state);
 
-			row.addEventListener('mouseenter', () => {
-				state.paused = true;
-			});
-			row.addEventListener('mouseleave', () => {
-				state.paused = false;
-			});
+			const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+			if (canHover) {
+				row.addEventListener('mouseenter', () => {
+					state.paused = true;
+				});
+				row.addEventListener('mouseleave', () => {
+					state.paused = false;
+				});
+			}
 		});
 
 		const remeasureAll = () => {
@@ -359,7 +366,10 @@ const clientEntries = [
 			lastTime = now;
 
 			for (const state of states) {
-				if (!state.loopWidth) continue;
+				if (!state.loopWidth) {
+					measureState(state);
+					continue;
+				}
 
 				const desired = state.paused ? 0 : state.targetSpeed * state.direction;
 				state.velocity += (desired - state.velocity) * VELOCITY_LERP;
@@ -369,7 +379,9 @@ const clientEntries = [
 				}
 
 				state.offset = wrapOffset(state.offset + state.velocity * dt, state.loopWidth);
-				state.track.style.transform = `translate3d(${state.offset}px, 0, 0)`;
+				const shift = `translate3d(${state.offset}px, 0, 0)`;
+				state.track.style.transform = shift;
+				state.track.style.webkitTransform = shift;
 			}
 
 			requestAnimationFrame(tick);

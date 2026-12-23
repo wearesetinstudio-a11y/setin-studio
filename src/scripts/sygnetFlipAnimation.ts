@@ -44,12 +44,29 @@ export async function playSygnetFlip(sygnet: HTMLElement): Promise<void> {
 	if (prefersReducedMotion()) return;
 
 	resetSygnetFlip(sygnet);
-	void sygnet.offsetWidth;
-	sygnet.style.animation = '';
-	sygnet.style.transform = '';
+	sygnet.style.animation = 'none';
 	sygnet.classList.add('is-flipping');
 
-	await waitForAnimation(sygnet, 'sygnet-flip-x', SYGNET_FLIP_MS);
+	const ease = (t: number) => {
+		const c = Math.min(1, Math.max(0, t));
+		return c < 0.5 ? 4 * c * c * c : 1 - Math.pow(-2 * c + 2, 3) / 2;
+	};
+	const started = performance.now();
+
+	await new Promise<void>((resolve) => {
+		const tick = (now: number) => {
+			const progress = Math.min(1, (now - started) / SYGNET_FLIP_MS);
+			const rotate = `rotateY(${ease(progress) * 360}deg)`;
+			sygnet.style.transform = rotate;
+			sygnet.style.webkitTransform = rotate;
+			if (progress >= 1) {
+				resolve();
+				return;
+			}
+			requestAnimationFrame(tick);
+		};
+		requestAnimationFrame(tick);
+	});
 
 	sygnet.classList.remove('is-flipping');
 	resetSygnetFlip(sygnet);

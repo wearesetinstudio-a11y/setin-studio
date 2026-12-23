@@ -1,3 +1,4 @@
+import { animateBarSlide } from './animateBarSlide.ts';
 import {
 	findSygnetFlip,
 	PANEL_SLIDE_MS,
@@ -5,7 +6,6 @@ import {
 	prefersReducedMotion,
 	resetSygnetFlip,
 	wait,
-	waitForAnimation,
 } from './sygnetFlipAnimation.ts';
 
 export const PAGE_TRANSITION_OVERLAY_ID = 'page-transition-overlay';
@@ -38,7 +38,7 @@ export function invalidateOverlayMotion(): void {
 function lockBarsClosed(overlay: HTMLElement) {
 	for (const bar of getBars(overlay)) {
 		bar.style.animation = 'none';
-		bar.style.transform = 'translateY(0)';
+		bar.style.transform = 'translate3d(0, 0, 0)';
 	}
 }
 
@@ -72,24 +72,6 @@ export function holdOverlayCover(overlay: HTMLElement) {
 	lockBarsClosed(overlay);
 }
 
-async function waitForBars(
-	overlay: HTMLElement,
-	animationName: string,
-	baseMs: number,
-): Promise<void> {
-	const bars = getBars(overlay);
-	if (!bars.length) {
-		await wait(baseMs);
-		return;
-	}
-
-	await Promise.all(
-		bars.map((bar, index) =>
-			waitForAnimation(bar, animationName, baseMs + index * BAR_STAGGER_MS),
-		),
-	);
-}
-
 export function resetPageTransitionOverlay(overlay: HTMLElement) {
 	overlay.classList.remove('is-covering', 'is-revealing', 'is-covered', 'is-active');
 	overlay.style.pointerEvents = 'none';
@@ -121,7 +103,9 @@ export async function slidePanelIn(overlay: HTMLElement): Promise<void> {
 	clearBarAnimations(overlay);
 	void overlay.offsetWidth;
 	overlay.classList.add('is-covering');
-	await waitForBars(overlay, 'preloader-bar-cover', PANEL_SLIDE_MS);
+	await animateBarSlide(getBars(overlay), -100, 0, PANEL_SLIDE_MS, '--bar-delay', () =>
+		isCurrentOverlayMotion(token),
+	);
 	if (!isCurrentOverlayMotion(token)) return;
 	overlay.classList.remove('is-covering');
 	overlay.classList.add('is-covered');
@@ -147,7 +131,9 @@ export async function slidePanelOut(overlay: HTMLElement): Promise<void> {
 
 	releaseBarStyles(overlay);
 	overlay.classList.add('is-revealing');
-	await waitForBars(overlay, 'preloader-bar-reveal', PANEL_SLIDE_MS);
+	await animateBarSlide(getBars(overlay), 0, 100, PANEL_SLIDE_MS, '--bar-delay', () =>
+		isCurrentOverlayMotion(token),
+	);
 	if (!isCurrentOverlayMotion(token)) return;
 	resetPageTransitionOverlay(overlay);
 }

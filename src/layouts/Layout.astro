@@ -232,7 +232,9 @@ const themeColorMapJson = JSON.stringify(themeColorMap).replace(/</g, '\\u003c')
 				pointer-events: auto;
 			}
 
-			html.intro-pending:not(.intro-revealing) .page-transition-overlay:not(.is-revealing) .page-transition-bar {
+			html.intro-pending:not(.intro-revealing)
+				.page-transition-overlay:not(.is-revealing):not(.is-covering)
+				.page-transition-bar {
 				transform: translateY(0);
 			}
 
