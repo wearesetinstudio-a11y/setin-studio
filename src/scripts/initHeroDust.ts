@@ -1,4 +1,5 @@
 import { getLenis } from './initSmoothScroll.ts';
+import { isMobileViewport, stableViewportHeight } from './stableViewport.ts';
 
 type DustWindow = Window &
 	typeof globalThis & {
@@ -79,7 +80,8 @@ function easeInOutCubic(t: number): number {
 function getScrollProgress(): number {
 	if (!heroEl) return 0;
 	const rect = heroEl.getBoundingClientRect();
-	const scrollable = Math.max(1, heroEl.offsetHeight - window.innerHeight);
+	const viewportH = isMobileViewport() ? stableViewportHeight() : window.innerHeight;
+	const scrollable = Math.max(1, heroEl.offsetHeight - viewportH);
 	const scrolled = clamp(-rect.top, 0, scrollable);
 	return easeInOutCubic(scrolled / scrollable);
 }
@@ -311,9 +313,12 @@ export function initHeroDust() {
 	if (!dustWindow.__setinHeroDustReady) {
 		dustWindow.__setinHeroDustReady = true;
 		window.addEventListener('scroll', onScrollOrResize, { passive: true });
+		let lastWidth = window.innerWidth;
 		window.addEventListener(
 			'resize',
 			() => {
+				if (isMobileViewport() && window.innerWidth === lastWidth) return;
+				lastWidth = window.innerWidth;
 				resize();
 				onScrollOrResize();
 			},

@@ -1,4 +1,5 @@
 import { getLenis } from './initSmoothScroll.ts';
+import { stableViewportHeight } from './stableViewport.ts';
 
 /** Desktop travel factor. */
 export const BG_PARALLAX_TRAVEL_DESKTOP = 0.2;
@@ -69,7 +70,9 @@ export function initBgParallax(options: BgParallaxOptions): void {
 			return;
 		}
 
-		const viewportH = root.ownerDocument.documentElement.clientHeight;
+		const viewportH = mobileQuery.matches
+			? stableViewportHeight()
+			: root.ownerDocument.documentElement.clientHeight;
 		const start = viewportH;
 		const end = -rect.height;
 		const range = start - end;
@@ -146,11 +149,30 @@ export function initBgParallax(options: BgParallaxOptions): void {
 		}
 	};
 
+	const pinMobileShift = () => {
+		if (!mobileQuery.matches) {
+			shift.style.removeProperty('top');
+			shift.style.removeProperty('height');
+			shift.style.removeProperty('width');
+			return;
+		}
+
+		const height = visual.clientHeight;
+		const width = visual.clientWidth;
+		if (height <= 0 || width <= 0) return;
+
+		// Pixel bleed so iOS cannot rescale the cover crop when the URL bar moves.
+		shift.style.top = `${Math.round(height * -0.2)}px`;
+		shift.style.height = `${Math.round(height * 1.4)}px`;
+		shift.style.width = `${width}px`;
+	};
+
 	const applyMode = () => {
 		stopDesktop();
 		clearBindings();
 		mobileTickScheduled = false;
 		shift.style.removeProperty('transform');
+		pinMobileShift();
 
 		if (mobileQuery.matches) {
 			startMobile();
@@ -162,11 +184,17 @@ export function initBgParallax(options: BgParallaxOptions): void {
 	applyMode();
 	mobileQuery.addEventListener('change', applyMode);
 
-	/* Desktop resize only — mobile address-bar resize causes layout thrash. */
+	let lastWidth = window.innerWidth;
 	window.addEventListener(
 		'resize',
 		() => {
-			if (mobileQuery.matches) return;
+			if (window.innerWidth === lastWidth) return;
+			lastWidth = window.innerWidth;
+			pinMobileShift();
+			if (mobileQuery.matches) {
+				syncMobile();
+				return;
+			}
 			readTarget();
 			current = target;
 		},

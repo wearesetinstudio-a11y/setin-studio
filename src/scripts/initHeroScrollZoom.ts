@@ -1,4 +1,5 @@
 import { getLenis } from './initSmoothScroll.ts';
+import { isMobileViewport, stableViewportHeight } from './stableViewport.ts';
 
 type ScrollZoomWindow = Window &
 	typeof globalThis & {
@@ -55,7 +56,8 @@ function easeDawn(t: number): number {
 function getProgress(): number {
 	if (!heroEl) return 0;
 	const rect = heroEl.getBoundingClientRect();
-	const scrollable = Math.max(1, heroEl.offsetHeight - window.innerHeight);
+	const viewportH = isMobileViewport() ? stableViewportHeight() : window.innerHeight;
+	const scrollable = Math.max(1, heroEl.offsetHeight - viewportH);
 	const scrolled = clamp(-rect.top, 0, scrollable);
 	return easeInOutCubic(scrolled / scrollable);
 }
@@ -142,7 +144,17 @@ export function initHeroScrollZoom() {
 	if (!scrollWindow.__setinHeroScrollZoomReady) {
 		scrollWindow.__setinHeroScrollZoomReady = true;
 		window.addEventListener('scroll', onScrollOrResize, { passive: true });
-		window.addEventListener('resize', onScrollOrResize, { passive: true });
+		let lastWidth = window.innerWidth;
+		window.addEventListener(
+			'resize',
+			() => {
+				// iOS URL-bar resize must not rescale the hero photo.
+				if (isMobileViewport() && window.innerWidth === lastWidth) return;
+				lastWidth = window.innerWidth;
+				onScrollOrResize();
+			},
+			{ passive: true },
+		);
 	}
 
 	lenisUnsub?.();

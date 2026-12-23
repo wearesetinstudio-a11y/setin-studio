@@ -112,7 +112,6 @@ const headerClass = [
 							label={item.label}
 							i18nKey={item.i18nKey}
 							current={isActiveNavHref(item.href, barePath)}
-							bracketed
 						/>
 					))
 				}
@@ -201,7 +200,7 @@ const headerClass = [
 							<a
 								href={localizeInternalHref(locale, item.href)}
 								class:list={[
-									'mobile-nav-link mobile-nav-item text-[1.4rem] font-medium lowercase text-setin-fg',
+									'mobile-nav-link mobile-nav-item text-[1.4rem] font-medium uppercase text-setin-fg',
 									current && 'mobile-nav-link--current',
 								]}
 								style={`--nav-i: ${index}`}
@@ -213,7 +212,7 @@ const headerClass = [
 									<span class="mobile-nav-link__row">
 										<span class="mobile-nav-item__motion mobile-nav-link__index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
 										<span class="mobile-nav-item__motion mobile-nav-link__label">
-											<span aria-hidden="true">[</span><span data-i18n={item.i18nKey}>{item.label}</span><span aria-hidden="true">]</span>
+											<span data-i18n={item.i18nKey}>{item.label}</span>
 										</span>
 									</span>
 								</span>

@@ -344,7 +344,7 @@ const services = serviceIds.map((id, index) => {
 		gap: 0;
 		overflow-y: auto;
 		/* Keep first/last text where they were when gap was 18px */
-		padding: calc(1rem - 9px) 0 calc(1.25rem - 9px);
+		padding: calc(1rem - 17px) 0 calc(1.25rem - 17px);
 	}
 
 	.services-mobile-nav__link,
@@ -362,13 +362,17 @@ const services = serviceIds.map((id, index) => {
 
 	.services-mobile-nav__link {
 		display: block;
-		/* Former 18px gap -> padding so hit area fills the space */
-		padding-block: 9px;
+		/* 34px between items: 17px padding on each side of the divider */
+		padding-block: 17px;
 		padding-inline: 0.5rem;
 		margin-inline: -0.5rem;
 		white-space: nowrap;
 		color: rgb(255 255 255 / 0.4);
 		transition: color 180ms ease;
+	}
+
+	.services-mobile-nav__link + .services-mobile-nav__link {
+		border-top: 1px solid rgb(245 245 245 / 0.16);
 	}
 
 	.services-mobile-nav__link.is-active {

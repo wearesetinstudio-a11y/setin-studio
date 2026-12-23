@@ -240,11 +240,7 @@ function formatHeroLocationTime(timeZone: string, date = new Date()) {
 				if (!force && lockedHeroBgHeight > 0) return;
 
 				const viewportHeight = Math.round(
-					Math.max(
-						window.innerHeight,
-						document.documentElement.clientHeight,
-						window.visualViewport?.height ?? 0,
-					),
+					Math.max(window.innerHeight, document.documentElement.clientHeight),
 				);
 
 				// Keep the largest height seen so URL-bar show/hide doesn't resize the layer.
@@ -656,7 +652,6 @@ function formatHeroLocationTime(timeZone: string, date = new Date()) {
 		position: relative;
 		/* svh stays stable when mobile browser chrome shows/hides (dvh jumps) */
 		min-height: 90svh;
-		min-height: 90dvh;
 		padding-top: 7rem;
 	}
 

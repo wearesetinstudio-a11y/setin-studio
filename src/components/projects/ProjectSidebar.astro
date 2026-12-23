@@ -60,7 +60,7 @@ function displayLabel(label: string): string {
 	>
 		<div class="project-sidebar-mobile__dropdown-inner overflow-hidden">
 			<nav
-				class="project-sidebar-mobile__nav flex max-h-[60vh] flex-col overflow-y-auto pb-5 pt-4"
+				class="project-sidebar-mobile__nav flex max-h-[60vh] flex-col overflow-y-auto"
 				aria-label="Spis sekcji projektu (mobile)"
 			>
 				{
@@ -140,7 +140,7 @@ function displayLabel(label: string): string {
 	.project-sidebar-mobile__nav {
 		display: flex;
 		flex-direction: column;
-		gap: 28px;
+		gap: 0;
 	}
 
 	.project-sidebar__link {
@@ -192,12 +192,17 @@ function displayLabel(label: string): string {
 	}
 
 	.project-sidebar__link--mobile {
-		padding-block: 0;
+		/* 36px between items: 18px padding on each side of the divider */
+		padding-block: 18px;
 		font-size: 1rem;
 	}
 
 	.project-sidebar__link--mobile::after {
 		display: none;
+	}
+
+	.project-sidebar-mobile .project-sidebar__link--mobile + .project-sidebar__link--mobile {
+		border-top: 1px solid rgb(245 245 245 / 0.16);
 	}
 
 	.project-sidebar-mobile {
