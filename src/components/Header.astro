@@ -1142,9 +1142,7 @@ const headerClass = [
 		height: 100%;
 		margin-right: -1px;
 		background-color: var(--theme-color, #0A0A0B);
-		transform: translate3d(0, -100%, 0);
-		-webkit-backface-visibility: hidden;
-		backface-visibility: hidden;
+		transform: translateY(-100%);
 	}
 
 	.mobile-nav-bar:last-child {
@@ -1196,7 +1194,7 @@ const headerClass = [
 	.mobile-nav-panel.is-open .mobile-nav-bar,
 	.mobile-nav-panel.is-covered .mobile-nav-bar,
 	.mobile-nav-panel.is-closing .mobile-nav-bar {
-		transform: translate3d(0, 0, 0);
+		transform: translateY(0);
 	}
 
 	.mobile-nav-panel.is-covering .mobile-nav-bar {
@@ -1209,19 +1207,19 @@ const headerClass = [
 
 	@keyframes mobile-nav-bar-cover {
 		from {
-			transform: translate3d(0, -100%, 0);
+			transform: translateY(-100%);
 		}
 		to {
-			transform: translate3d(0, 0, 0);
+			transform: translateY(0);
 		}
 	}
 
 	@keyframes mobile-nav-bar-hide {
 		from {
-			transform: translate3d(0, 0, 0);
+			transform: translateY(0);
 		}
 		to {
-			transform: translate3d(0, -100%, 0);
+			transform: translateY(-100%);
 		}
 	}
 
@@ -1352,11 +1350,11 @@ const headerClass = [
 		.mobile-nav-panel.is-covering .mobile-nav-bar,
 		.mobile-nav-panel.is-open .mobile-nav-bar,
 		.mobile-nav-panel.is-covered .mobile-nav-bar {
-			transform: translate3d(0, 0, 0);
+			transform: translateY(0);
 		}
 
 		.mobile-nav-panel.is-revealing .mobile-nav-bar {
-			transform: translate3d(0, -100%, 0);
+			transform: translateY(-100%);
 		}
 
 		.mobile-nav-panel.is-covering .mobile-nav-item__motion,
